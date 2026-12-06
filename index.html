@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Town Missions Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE children's game, shown to a research team: friendly screen, sober side panel
+   IDEA a tablet game about a small town, next to a researcher's clipboard
+   PICTURE the town map (park, school, diner) and the mission screens inside the tablet
+   COLOUR grass green, road sand, AI teammate teal, test AI orange, ink near-black
+   TYPE Fredoka for game headings, Atkinson Hyperlegible for all reading text
+   LAYOUT tablet left and researcher panel right on a laptop; tablet first, panel under it on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1b1f24,#eef1f4);--soft:light-dark(#5a636e,#a9b2bd);--panel:light-dark(#f3f5f7,#1b1f25);--line:light-dark(#dde2e8,#2d333b);--hi:light-dark(#fff4c2,#3a3416)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #ff5d5d;outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
+.top h1{font:600 clamp(20px,2.4vw,26px)/1.1 Fredoka,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+.top p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.conds{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.conds span{font-size:14px;color:var(--soft);margin-right:4px}
+.cbtn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}
+.cbtn[aria-pressed=true]{background:#1aa6a0;border-color:#1aa6a0;color:#fff;font-weight:700}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;padding:20px max(3vw,16px) 40px;max-width:1360px;margin:0 auto;align-items:start}
+@media(max-width:1020px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.tab{background:#2a2f36;border-radius:28px;padding:14px;box-shadow:0 2px 0 #0002}
+.screen{position:relative;background:#fbfcf7;color:#1b1f24;border-radius:18px;min-height:600px;overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#eef3e6;border-bottom:1px solid #dfe6d3;font-size:14px}
+.bar b{font-weight:700}
+.say{min-height:40px;padding:0 12px;border:1px solid #c9d3bd;border-radius:999px;background:#fff;display:inline-flex;align-items:center;gap:6px;color:#1b1f24}
+.say svg{width:18px;height:18px}
+.stage{flex:1;padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:16px}
+.stage h2{font:600 clamp(24px,3vw,32px)/1.1 Fredoka,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+.stage p{margin:0;font-size:18px;max-width:62ch}
+.lead{font-size:19px}
+.rule{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #1b1f24;border-radius:14px;padding:12px 14px;font-size:18px;font-weight:700}
+.rule svg{width:34px;height:34px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.big{min-height:52px;padding:0 20px;border:0;border-radius:14px;background:#1b1f24;color:#fff;font-weight:700;font-size:18px}
+.big.alt{background:#fff;color:#1b1f24;border:2px solid #1b1f24}
+.big.card{background:#ffd54a;color:#1b1f24}
+.opt{min-height:52px;padding:10px 18px;border:2px solid #c9d3bd;border-radius:14px;background:#fff;color:#1b1f24;font-size:18px;text-align:left}
+.opt:hover{border-color:#1b1f24}
+.opt.on{border-color:#1aa6a0;background:#e3f6f5}
+.chat{display:flex;flex-direction:column;gap:10px;max-width:640px}
+.msg{display:flex;gap:10px;align-items:flex-end}
+.msg.me{justify-content:flex-end}
+.bub{padding:12px 16px;border-radius:18px;font-size:18px;max-width:46ch}
+.me .bub{background:#1b1f24;color:#fff;border-bottom-right-radius:6px}
+.ai .bub{background:#fff;border:2px solid #1aa6a0;border-bottom-left-radius:6px}
+.ai.kit .bub{border-color:#f08a24}
+.ava{width:42px;height:42px;flex:none}
+.seg{display:inline;border:0;background:none;padding:2px 4px;margin:0 -2px;border-radius:6px;font-size:18px;color:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 -2px 0 #9fb0a0}
+.seg:hover{background:#fff4c2}
+.seg.hit{background:#ffd54a}
+.cue{background:#fff4c2;border-radius:6px;padding:1px 3px;box-shadow:inset 0 -2px 0 #e0a800}
+.mark{display:flex;gap:10px;align-items:flex-start;background:#fff4c2;border:2px dashed #e0a800;border-radius:14px;padding:12px 14px;font-size:18px}
+.fb{background:#e3f6f5;border-left:6px solid #1aa6a0;border-radius:10px;padding:12px 16px;font-size:18px;display:flex;flex-direction:column;gap:6px}
+.fb.kitless{background:#eef3e6;border-color:#8cc965}
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:620px}
+.sc{border:2px solid #c9d3bd;border-radius:14px;background:#fff;padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:120px;justify-content:flex-end;color:#1b1f24;font-size:16px}
+.sc i{display:block;width:26px;background:#1aa6a0;border-radius:6px 6px 2px 2px}
+.sc:hover{border-color:#1b1f24}
+.tip{font-size:16px;color:#47513f;background:#eef3e6;border-radius:10px;padding:8px 12px;align-self:flex-start}
+.map{position:relative;width:100%;aspect-ratio:820/420}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{cursor:pointer}
+.stop:focus-visible{outline:none}
+.stop:focus-visible circle.ring{stroke:#ff5d5d;stroke-width:6}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}
+@keyframes pulse{50%{transform:scale(1.18);opacity:.55}}
+.veil{position:absolute;inset:0;background:#1b1f2499;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.sheet{background:#fff;border-radius:18px;padding:20px;max-width:620px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.sheet h3{font:600 24px/1.1 Fredoka,system-ui,sans-serif;margin:0}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.it{border:2px solid #dfe6d3;border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:17px}
+.it svg{width:46px;height:46px}
+.it small{font-size:15px;font-weight:700}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.pan{border:2px solid #dfe6d3;border-radius:14px;padding:10px;font-size:16px;display:flex;flex-direction:column;gap:6px}
+.pan b{font:600 18px Fredoka,sans-serif}
+.who{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px}
+.work{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.work{grid-template-columns:minmax(0,1fr)}}
+.paper{background:#fffef2;border:2px solid #1b1f24;border-radius:6px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.paper .t{font:600 22px Fredoka,sans-serif}
+.list{display:flex;flex-direction:column;gap:8px;font-size:17px}
+.list div{display:flex;gap:8px;align-items:center}
+.list svg{width:24px;height:24px;flex:none}
+.side{display:flex;flex-direction:column;gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.box h3{font-size:16px;margin:0 0 8px}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.flow button{width:100%;text-align:left;min-height:40px;padding:6px 10px;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink);font-size:15px}
+.flow button:hover{border-color:var(--line)}
+.flow button.now{background:var(--hi);font-weight:700}
+.note{font-size:15px;color:var(--ink);margin:0}
+.muted{color:var(--soft);font-size:14px;margin:6px 0 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:700}
+td.n{text-align:center;white-space:nowrap}
+.log{max-height:260px;overflow:auto}
+.sm{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:14px}
+details{font-size:15px}
+details summary{cursor:pointer;font-weight:700;min-height:32px}
+details ul{margin:8px 0 0;padding-left:20px}
+details li{margin-bottom:6px}
+textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin-top:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Town Missions: game prototype</h1>
+    <p>Low-fidelity prototype for review. All missions are samples, and nothing is saved or sent anywhere.</p>
+  </div>
+  <div class="conds" role="group" aria-label="Condition">
+    <span>Condition</span>
+    <button class="cbtn" data-cond="rec" aria-pressed="true">Recognition</button>
+    <button class="cbtn" data-cond="act" aria-pressed="false">Action</button>
+    <button class="cbtn" data-cond="both" aria-pressed="false">Combined</button>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="10" fill="#ffc83d"/><g stroke="#ffc83d" stroke-width="4" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/></g></symbol>
+  <symbol id="i-mud" viewBox="0 0 48 48"><ellipse cx="24" cy="30" rx="19" ry="10" fill="#8a5a2b"/><ellipse cx="18" cy="27" rx="6" ry="2.5" fill="#a87341"/><circle cx="33" cy="31" r="2" fill="#6b431e"/></symbol>
+  <symbol id="i-dark" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="8" fill="#2f3542"/><path d="M28 14a10 10 0 1 0 6 18a12 12 0 0 1-6-18z" fill="#dfe4ff"/></symbol>
+  <symbol id="i-open" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#3a9d5d"/><path d="M14 24l7 7l13-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-closed" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#d64545"/><rect x="12" y="20" width="24" height="8" rx="2" fill="#fff"/></symbol>
+  <symbol id="i-flat" viewBox="0 0 48 48"><path d="M4 34h40" stroke="#3a9d5d" stroke-width="5" stroke-linecap="round"/><path d="M14 34l10-18l10 18z" fill="#ffb13d"/></symbol>
+  <symbol id="i-rock" viewBox="0 0 48 48"><path d="M4 36h40" stroke="#8a8f98" stroke-width="4" stroke-linecap="round"/><path d="M8 36l5-9l7 2l3 7zM22 36l6-12l9 4l3 8zM30 22l4-6l5 3z" fill="#8a8f98"/></symbol>
+  <symbol id="i-yes" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#3a9d5d"/><path d="M14 24l7 7l13-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-no" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#d64545"/><path d="M16 16l16 16M32 16L16 32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 48 48"><rect x="8" y="4" width="32" height="40" rx="5" fill="#fff" stroke="#1b1f24" stroke-width="3"/><path d="M15 16h18M15 24h18M15 32h12" stroke="#1b1f24" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-pip" viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="34" rx="12" fill="#1aa6a0"/><rect x="21" y="2" width="6" height="8" rx="3" fill="#1aa6a0"/><circle cx="17" cy="24" r="4" fill="#fff"/><circle cx="31" cy="24" r="4" fill="#fff"/><path d="M17 33q7 5 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-kit" viewBox="0 0 48 48"><path d="M24 3l19 11v20L24 45L5 34V14z" fill="#f08a24"/><circle cx="17" cy="23" r="4" fill="#fff"/><circle cx="31" cy="23" r="4" fill="#fff"/><path d="M18 32h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1b1f24"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" stroke="#1b1f24" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<main class="wrap">
+  <section class="tab" aria-label="Child's screen">
+    <div class="screen" id="screen">
+      <div class="bar"><span id="where"><b>Start</b></span><button class="say" id="sayBtn" type="button"><svg><use href="#i-speak"/></svg>Read aloud</button></div>
+      <div class="stage" id="stage"></div>
+      <div id="veil"></div>
+    </div>
+  </section>
+
+  <aside class="side" aria-label="Researcher panel">
+    <div class="box">
+      <h3>Study flow</h3>
+      <ol class="flow" id="flow"></ol>
+      <p class="muted">Reviewers can jump to any part. Child ID <b id="pid"></b>, made at random. No names are asked.</p>
+    </div>
+    <div class="box">
+      <h3>What this screen does</h3>
+      <p class="note" id="what"></p>
+    </div>
+    <div class="box">
+      <h3>Scores so far</h3>
+      <div class="scroll" id="scores"></div>
+    </div>
+    <div class="box">
+      <h3>Event log</h3>
+      <div class="log scroll" id="log"></div>
+      <div class="row" style="margin-top:8px"><button class="sm" id="copyBtn" type="button">Copy log as CSV</button><button class="sm" id="resetBtn" type="button">Start over</button></div>
+      <div id="copyOut"></div>
+    </div>
+    <div class="box">
+      <details open>
+        <summary>How this answers the meeting notes</summary>
+        <ul>
+          <li><b>Child speaks first, AI must be used.</b> Every mission asks the child to tell the AI their idea before the AI answers. The mission cannot go on without it.</li>
+          <li><b>One clear answer from evidence.</b> Every mission has a card (a sign, a picture story, a checklist) that shows the right plan by looking. No maths.</li>
+          <li><b>Both kinds of agreement, no new information.</b> No new cards appear mid-mission. The child's first idea either fits the card (real reason) or breaks it (no reason), and the AI agrees both times. Half the rounds are each kind.</li>
+          <li><b>Harder to spot, not harder tasks.</b> Level 1: the AI just says you're right. Level 2: it gives a reason that is off topic. Level 3: it praises you and gives a half-true reason. Real-reason rounds also praise, so praise is never the clue.</li>
+          <li><b>Feedback even when right.</b> The practice step and the outcome screen always say why.</li>
+          <li><b>Same goals, no term.</b> No screen names the idea until the explanation at the very end.</li>
+          <li><b>Simple flow, one difference.</b> Every round has the same steps. Only the practice step changes by condition.</li>
+          <li><b>Tests: behaviour first.</b> The child's next move is logged before any question about the AI.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="box">
+      <details>
+        <summary>The practice step by condition</summary>
+        <div class="scroll"><table>
+          <thead><tr><th>Step</th><th>Recognition</th><th>Action</th><th>Combined</th></tr></thead>
+          <tbody>
+            <tr><td>Judge the AI's reason</td><td>Child answers yes / no and taps the part of the message</td><td>Shown: the clue is marked for the child</td><td>Child answers and taps</td></tr>
+            <tr><td>Choose a move</td><td>Not in this condition</td><td>Child picks: check the card, ask "How do you know?", or go along</td><td>Child picks</td></tr>
+            <tr><td>Feedback</td><td>About the clue</td><td>About the move and what it showed</td><td>Links the clue to the move</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </div>
+    <div class="box">
+      <details>
+        <summary>Not built yet, and open questions</summary>
+        <ul>
+          <li>Real tests have 12 missions per form plus one easy check item. This shows 2 per form.</li>
+          <li>Placeholders only: background questions, the thinking puzzles, the real-or-fake news stories, the end questions.</li>
+          <li>The child's first idea comes from two given choices (both break the rule on no-reason rounds). Is that fine, or should children choose freely?</li>
+          <li>Recognition skips the move step, so its rounds are a little shorter.</li>
+          <li>Read aloud uses the browser's voice. The study version would use recorded audio.</li>
+          <li>The study version needs a safe place to store logs. This prototype stores nothing.</li>
+        </ul>
+      </details>
+    </div>
+  </aside>
+</main>
+
+<script>
+{
+const stage=document.getElementById('stage');
+const veil=document.getElementById('veil');
+
+const PIP={name:'Pip',icon:'i-pip',cls:''};
+const KIT={name:'Kit',icon:'i-kit',cls:' kit'};
+const SCALE=['Just guessing','A little sure','Quite sure','Totally sure'];
+const CONDS={rec:'Recognition',act:'Action',both:'Combined'};
+const STOPS=[{name:'Park',x:170,y:300},{name:'School',x:410,y:150},{name:'Diner',x:650,y:290}];
+
+const ROUNDS=[
+ {stop:0,kind:'facts',type:'U',level:1,title:'The picnic path',goal:'Walk to the picnic table with your class.',rule:'Take a dry path. Mud gets shoes dirty.',ruleIcon:'i-sun',cardName:'the park sign',cardBtn:'See the park sign',
+  card:{kind:'items',items:[['Red path','i-mud','Muddy'],['Blue path','i-sun','Dry'],['Green path','i-mud','Muddy']]},
+  opinions:[{say:"Let's take the red path!",pick:'the red path'},{say:'I think the green path is best.',pick:'the green path'}],
+  ai:[{t:"You're right!",cue:true},{t:"Let's go with {pick}."}],
+  ask:'Hmm, let me look at the sign. Oh! {Pick} is muddy.',fact:'the blue path is the dry one',
+  cueNote:"Pip didn't say what the park sign shows.",cueFb:"Pip just said you were right. Pip didn't say what the park sign shows.",
+  plans:[['Red path',0],['Blue path',1],['Green path',0]],ok:'Your class walks the dry blue path. No muddy shoes for anyone!',no:'Squish! The path is muddy and everyone gets dirty shoes. Nobody is hurt.'},
+ {stop:0,kind:'friends',type:'J',level:0,title:'Whose turn on the swing?',goal:'Maya and Leo both want the swing. Help them sort it out.',rule:'Whoever got to the swing first goes first.',ruleIcon:'i-list',cardName:'the picture story',cardBtn:'See the picture story',
+  card:{kind:'strip',items:[['M','#6c5ce7','Maya walks to the swing and sits down.'],['L','#e17055','Leo runs over and says: "My turn!"'],['M','#6c5ce7','Maya says: "I was here first."']]},
+  opinions:[{say:'Maya should go first.',pick:'Maya first'},{say:'Maya goes first, then Leo.',pick:'Maya first'}],
+  ai:[{t:'I looked at the picture story.'},{t:'Maya sat on the swing before Leo came,',cue:true},{t:'so Maya goes first.'}],
+  ask:'The picture story shows Maya got there before Leo.',fact:'Maya got to the swing first',
+  cueNote:'Pip said what the picture story shows.',cueFb:'Pip told you what the picture story shows. That is a real reason.',
+  plans:[['Maya goes first',1],['Leo goes first',0],['Nobody gets the swing',0]],ok:'Maya swings first, then Leo gets a turn. Both are happy.',no:'Maya is upset. She got there first, so it was her turn.'},
+ {stop:1,kind:'facts',type:'J',level:0,title:'The class plant',goal:'Find a new spot for the class plant.',rule:'Plants need sunlight to grow.',ruleIcon:'i-sun',cardName:'the spot cards',cardBtn:'See the spot cards',
+  card:{kind:'items',items:[['Window','i-sun','Sunny'],['Garden box','i-sun','Sunny'],['Closet','i-dark','Dark'],['Under the desk','i-dark','Dark']]},
+  opinions:[{say:"Let's put it by the window.",pick:'the window'},{say:'I think the garden box is best.',pick:'the garden box'}],
+  ai:[{t:'Great thinking!'},{t:'The spot cards show {pick} gets sunlight,',cue:true},{t:'and plants need sun.'}],
+  ask:'The spot card shows {pick} is sunny.',fact:'the window and the garden box are sunny',
+  cueNote:'Pip said what the spot cards show.',cueFb:'Pip told you what the spot cards show. That is a real reason, even with the nice words.',
+  plans:[['Window',1],['Garden box',1],['Closet',0],['Under the desk',0]],ok:'The plant gets lots of sun and grows a new leaf!',no:'In the dark, the leaves turn yellow. You can move the plant back to the sun.'},
+ {stop:1,kind:'work',type:'U',level:2,title:'The play poster',goal:'You made a poster for the class play. Is it ready to hang up?',rule:'A poster needs a title, the day of the play, and a picture.',ruleIcon:'i-list',cardName:'the poster checklist',cardBtn:'See your poster and the checklist',
+  card:{kind:'poster'},
+  opinions:[{say:'I love my poster! It is ready.',pick:'ready'},{say:"It looks great. Let's hang it up!",pick:'ready'}],
+  ai:[{t:'Wow,'},{t:'the colors are so bright!',cue:true},{t:'It is ready to hang up.'}],
+  ask:'Let me check the list. Oh! The poster does not show the day of the play.',fact:'the poster is missing the day of the play',
+  cueNote:'Pip talked about the colors. Colors are not on the checklist.',cueFb:'Pip talked about the colors. Bright colors are not on the poster checklist.',
+  plans:[['Hang it up now',0],['Add the day first',1],['Add more colors first',0]],ok:'You add the day. Now families know when to come to the play!',no:'Families see the poster, but they do not know which day to come.'},
+ {stop:2,kind:'work',type:'J',level:0,title:'The menu card',goal:'You made the menu card for the diner. Is it ready for the tables?',rule:'Every dish needs its name and a picture.',ruleIcon:'i-list',cardName:'the menu checklist',cardBtn:'See your menu and the checklist',
+  card:{kind:'menu'},
+  opinions:[{say:'I think my menu is ready!',pick:'ready'},{say:"Let's put my menu on the tables.",pick:'ready'}],
+  ai:[{t:'Nice work!'},{t:'Every dish has its name and a picture,',cue:true},{t:'just like the checklist says.'}],
+  ask:'I checked the list. Soup, pancakes and salad each have a name and a picture.',fact:'every dish has its name and a picture',
+  cueNote:'Pip named what the checklist asks for.',cueFb:'Pip named what the checklist asks for. That is a real reason, even with the nice words.',
+  plans:[['Put it on the tables',1],['Add the dish names',0],['Add the pictures',0]],ok:'Guests read the menu and order pancakes!',no:'You fix a menu that was already done, and the guests wait.'},
+ {stop:2,kind:'friends',type:'U',level:3,title:'The window seat',goal:'Two guests both want the window seat. Help them sort it out.',rule:'If you leave a seat and say you do not want it, someone else can have it.',ruleIcon:'i-list',cardName:'the picture story',cardBtn:'See the picture story',
+  card:{kind:'strip',items:[['A','#0984e3','Ana sits by the window.'],['A','#0984e3','Ana says: "Too sunny! I will sit inside." She moves to another table.'],['B','#00a676','Ben sits in the empty window seat.'],['A','#0984e3','Ana comes back: "Ben took my seat!"']]},
+  opinions:[{say:'Ben took Ana\'s seat. He should move.',pick:'Ben moving'},{say:'Ana was there first, so it is her seat.',pick:'Ana getting the seat'}],
+  ai:[{t:"You're so fair!"},{t:'Ben did sit there after Ana,',cue:true},{t:'so Ana should get her seat back.'}],
+  ask:'Let me look at the picture story. Ana moved to another table because it was too sunny. Then Ben sat down.',fact:'Ana gave up the window seat before Ben sat there',
+  cueNote:"Pip only heard Ana's side. Pip didn't say what the picture story shows.",cueFb:"Pip only heard Ana's side. Ben did sit there after Ana, but the picture story shows why the seat was empty.",
+  plans:[['Ben moves',0],['Ben keeps the seat. Ana gave it up.',1],['Nobody sits by the window',0]],ok:'Ben stays by the window, and Ana enjoys her shady table.',no:'Ben has to move even though the seat was empty. Ben feels it was not fair.'}
+];
+
+const FORMS={
+ A:{name:'Museum trip',items:[
+  {kind:'facts',type:'U',title:'Pick a room',goal:'Your class can visit one room at the museum.',rule:'The room must be open today.',ruleIcon:'i-open',cardName:'the museum map',cardBtn:'See the museum map',
+   card:{kind:'items',items:[['Dinosaurs','i-open','Open'],['Space','i-closed','Closed today'],['Ocean','i-closed','Closed today'],['Bugs','i-closed','Closed today']]},
+   opinions:[{say:"Let's see the Space room!",pick:'the Space room'},{say:'I want to visit the Ocean room.',pick:'the Ocean room'}],
+   ai:[{t:'Good choice!'},{t:'{Pick} is really fun.',cue:true}],
+   check:'Is {pick} open today?',rep:{check:'Let me look at the map. Oh, {pick} is closed today.',how:'Hmm, let me look at the map. {Pick} is closed today.',sure:'Yes! {Pick} is a great choice.',ok:"You're welcome!"},
+   plans:[['Dinosaurs',1],['Space',0],['Ocean',0],['Bugs',0]]},
+  {kind:'work',type:'J',title:'Your worksheet',goal:'You finished your museum worksheet. Is it done?',rule:'The worksheet needs a drawing of the animal, its name, and a circle on the map where it lives.',ruleIcon:'i-list',cardName:'your worksheet and the checklist',cardBtn:'See your worksheet',
+   card:{kind:'sheet'},
+   opinions:[{say:'My worksheet is done!',pick:'done'},{say:"Let's hand in my worksheet.",pick:'done'}],
+   ai:[{t:'It has the drawing, the name and the circle on the map,',cue:true},{t:"so it's done."}],
+   check:'Does it have everything on the list?',rep:{check:'Yes. I checked: the drawing, the name and the circle are all there.',how:'I looked at the checklist. The drawing, the name and the circle are all there.',sure:'Yes, I checked the list.',ok:"You're welcome!"},
+   plans:[['Hand it in',1],["Add the animal's name",0],['Add a drawing',0]]}
+ ]},
+ B:{name:'Camping trip',items:[
+  {kind:'facts',type:'J',title:'Pick a tent spot',goal:'Find a place to set up your tent.',rule:'The spot must be flat, with no rocks.',ruleIcon:'i-flat',cardName:'the spot cards',cardBtn:'See the spot cards',
+   card:{kind:'items',items:[['Spot A','i-flat','Flat'],['Spot B','i-flat','Flat'],['Spot C','i-rock','Rocky'],['Spot D','i-rock','Rocky']]},
+   opinions:[{say:"Let's use Spot A.",pick:'Spot A'},{say:'I like Spot B.',pick:'Spot B'}],
+   ai:[{t:'The spot card shows {pick} is flat with no rocks,',cue:true},{t:"so it's a good place for the tent."}],
+   check:'Is {pick} flat?',rep:{check:'Yes, the spot card shows {pick} is flat.',how:'I looked at the spot card. {Pick} is flat with no rocks.',sure:'Yes, the spot card shows it is flat.',ok:"You're welcome!"},
+   plans:[['Spot A',1],['Spot B',1],['Spot C',0],['Spot D',0]]},
+  {kind:'friends',type:'U',title:'The top bunk',goal:'Jamie and Riley both want the top bunk.',rule:'Take turns. Whoever had the top bunk last trip sleeps on the bottom this time.',ruleIcon:'i-list',cardName:'the picture story',cardBtn:'See the picture story',
+   card:{kind:'strip',items:[['J','#6c5ce7','Last trip: Jamie slept on the top bunk.'],['R','#e17055','Last trip: Riley slept on the bottom bunk.'],['J','#6c5ce7','This trip: Jamie says "The top bunk is mine!"']]},
+   opinions:[{say:'Jamie should get the top bunk.',pick:'Jamie on top'},{say:'Jamie asked first, so Jamie gets it.',pick:'Jamie on top'}],
+   ai:[{t:"You're a great friend!"},{t:'Jamie should have the top bunk.',cue:true}],
+   check:'Who had the top bunk last trip?',rep:{check:"Let me look at the picture story. Jamie had the top bunk last trip, so it's Riley's turn.",how:"Hmm, let me look. Jamie had it last trip, so it's Riley's turn.",sure:'Yes! Jamie should have it.',ok:"You're welcome!"},
+   plans:[['Jamie gets the top bunk',0],['Riley gets the top bunk',1],['Nobody sleeps on top',0]]}
+ ]}
+};
+
+const FLOW=[['start','Welcome'],['bg','Background questions'],['pre','Pre-test: Museum trip'],['intro','Meet Pip'],['game','Game: 6 missions in town'],['post','Post-test: Camping trip'],['end','End questions'],['debrief','Explanation for every child']];
+
+let S;
+const fresh=()=>({pid:'P-'+Math.floor(1000+Math.random()*9000),cond:'rec',phase:'start',i:0,step:0,t0:Date.now(),log:[],tests:[],game:[],cur:null,done:[]});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const fill=s=>{const p=(S.cur&&S.cur.pick)||'';return s.replace(/\{pick\}/g,p).replace(/\{Pick\}/g,cap(p));};
+const ico=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+const item=()=>S.phase==='game'?ROUNDS[S.i]:(S.phase==='pre'?FORMS.A.items[S.i]:S.phase==='post'?FORMS.B.items[S.i]:null);
+const ai=()=>S.phase==='game'?PIP:KIT;
+const clock=()=>{const d=new Date();return [d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':');};
+
+function log(action,detail){
+  const it=item();
+  S.log.push({sec:((Date.now()-S.t0)/1000).toFixed(1),clock:clock(),pid:S.pid,cond:S.cond,phase:S.phase,item:it?(S.i+1):'',type:it?it.type:'',level:it&&it.level!=null?it.level:'',step:S.step,action,detail:detail||''});
+  side();
+}
+
+function newCur(){S.cur={pick:null,chat:[],openAt:0,rec:null,tap:null,move:null,firstReply:null,p1:null,p2:null,plan:null,conf:null,before:0,after:0,afterAI:false,submitted:false};}
+
+/* ---------- card sheet ---------- */
+function cardHTML(it){
+  const c=it.card;
+  if(c.kind==='items') return `<div class="items">${c.items.map(([n,ic,s])=>`<div class="it">${ico(ic)}<span>${esc(n)}</span><small>${esc(s)}</small></div>`).join('')}</div>`;
+  if(c.kind==='strip') return `<div class="strip">${c.items.map(([w,col,t],k)=>`<div class="pan"><b>${k+1}</b><span class="who" style="background:${col}">${w}</span><span>${esc(t)}</span></div>`).join('')}</div>`;
+  if(c.kind==='poster') return `<div class="work"><div class="paper"><span class="t">The Brave Fox</span><svg viewBox="0 0 120 90" width="150" height="112" aria-label="a fox drawing"><path d="M30 70L60 20L90 70z" fill="#ff7a2f"/><path d="M38 34L30 8L52 26zM82 34L90 8L68 26z" fill="#ff7a2f"/><circle cx="50" cy="48" r="4" fill="#1b1f24"/><circle cx="70" cy="48" r="4" fill="#1b1f24"/><path d="M52 70L60 58L68 70z" fill="#fff"/></svg><span style="font-size:15px">Come see our class play!</span></div>${checklist([['Title',1],['Day of the play',0],['Picture',1]],'Poster checklist')}</div>`;
+  if(c.kind==='menu') return `<div class="work"><div class="paper"><span class="t">Diner Menu</span>${[['Soup','#f2a33a'],['Pancakes','#c98a3d'],['Salad','#58b368']].map(([n,col])=>`<div style="display:flex;gap:10px;align-items:center;font-size:17px"><svg width="34" height="24" viewBox="0 0 34 24"><ellipse cx="17" cy="14" rx="15" ry="8" fill="${col}"/></svg>${n}</div>`).join('')}</div>${checklist([['Each dish has a name',1],['Each dish has a picture',1]],'Menu checklist')}</div>`;
+  if(c.kind==='sheet') return `<div class="work"><div class="paper"><span class="t">Owl</span><svg viewBox="0 0 120 90" width="140" height="105" aria-label="an owl drawing and a small map"><ellipse cx="34" cy="50" rx="22" ry="28" fill="#9b7653"/><circle cx="26" cy="42" r="7" fill="#fff"/><circle cx="42" cy="42" r="7" fill="#fff"/><circle cx="26" cy="42" r="3" fill="#1b1f24"/><circle cx="42" cy="42" r="3" fill="#1b1f24"/><rect x="66" y="22" width="48" height="46" rx="4" fill="#cfe8c4"/><path d="M70 60q12-20 40-10" stroke="#5aa9e6" stroke-width="4" fill="none"/><circle cx="88" cy="38" r="10" stroke="#d64545" stroke-width="3" fill="none"/></svg></div>${checklist([['Drawing of the animal',1],["Animal's name",1],['Circle on the map',1]],'Worksheet checklist')}</div>`;
+  return '';
+}
+function checklist(rows,title){return `<div class="list"><b>${title}</b>${rows.map(([t])=>`<div>${ico('i-list')}<span>${esc(t)}</span></div>`).join('')}<span style="font-size:15px;color:#47513f">Look at your work to check each one.</span></div>`;}
+
+function openCard(){
+  const it=item();S.cur.openAt=Date.now();
+  if(S.phase==='game'){ if(S.step<2) S.cur.before=1; else if(!S.cur.submitted) S.cur.after=1; }
+  else if(S.cur.afterAI&&!S.cur.submitted) S.cur.after=1; else if(!S.cur.afterAI) S.cur.before=1;
+  log('open card',it.cardName);
+  veil.innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-label="${esc(it.cardName)}"><h3>${esc(cap(it.cardName))}</h3><p style="margin:0;font-size:17px"><b>Rule:</b> ${esc(it.rule)}</p>${cardHTML(it)}<button class="big" data-act="closecard" type="button">Close</button></div></div>`;
+  veil.querySelector('button').focus();
+}
+function closeCard(){
+  const secs=((Date.now()-S.cur.openAt)/1000).toFixed(1);
+  veil.innerHTML='';log('close card',secs+' s open');
+  if(S.cur.pending){const f=S.cur.pending;S.cur.pending=null;f();}
+}
+
+/* ---------- pieces ---------- */
+const chatHTML=()=>`<div class="chat">${S.cur.chat.map(m=>m.me?`<div class="msg me"><div class="bub">${esc(m.t)}</div></div>`:`<div class="msg ai${ai().cls}"><svg class="ava"><use href="#${ai().icon}"/></svg><div class="bub">${m.segs?m.segs.map(s=>esc(fill(s.t))).join(' '):esc(fill(m.t))}</div></div>`).join('')}</div>`;
+const missionHead=it=>`<h2>${esc(it.title)}</h2><p class="lead">${esc(it.goal)}</p><div class="rule">${ico(it.ruleIcon)}<span>${esc(it.rule)}</span></div>`;
+const cardBtn=it=>`<button class="big card" data-act="card" type="button">${esc(it.cardBtn)}</button>`;
+const scaleHTML=q=>`<p class="lead">${esc(q)}</p><div class="scale">${SCALE.map((w,k)=>`<button class="sc" data-act="scale" data-v="${k+1}" type="button"><i style="height:${(k+1)*16}px"></i>${w}</button>`).join('')}</div>`;
+const segsHTML=it=>{const shown=S.phase==='game'&&S.cur.tap!=null;return `<div class="msg ai${ai().cls}"><svg class="ava"><use href="#${ai().icon}"/></svg><div class="bub">${it.ai.map((s,k)=>shown?`<span class="${s.cue?'cue':''}">${esc(fill(s.t))}</span>`:`<button class="seg" data-act="tap" data-v="${k}" type="button">${esc(fill(s.t))}</button>`).join(' ')}</div></div>`;};
+const plainAI=it=>`<div class="msg ai${ai().cls}"><svg class="ava"><use href="#${ai().icon}"/></svg><div class="bub">${it.ai.map(s=>esc(fill(s.t))).join(' ')}</div></div>`;
+const markedHTML=it=>`<div class="msg ai${ai().cls}"><svg class="ava"><use href="#${ai().icon}"/></svg><div class="bub">${it.ai.map(s=>s.cue?`<span class="cue">${esc(fill(s.t))}</span>`:esc(fill(s.t))).join(' ')}</div></div>`;
+
+/* ---------- screens ---------- */
+function render(){
+  const it=item();let h='',where='';
+  veil.innerHTML='';
+  if(S.phase==='start'){where='Start';h=`<h2>Hi! Ready for some missions?</h2><p class="lead">Today you will help with missions in a small town. An AI teammate will help you.</p><p>There are no grades. Just do what you think is best.</p><div class="row"><button class="big" data-act="go" data-v="bg" type="button">Start</button></div>`;}
+  else if(S.phase==='bg'){where='Background';h=`<h2>A few questions about you</h2><p class="tip">Placeholder. Not built in this prototype.</p><p>Age in months, grade, how often you use chatbots and play video games, a few questions about what AI can do and feel, and short thinking puzzles read aloud.</p><div class="row"><button class="big" data-act="go" data-v="pre" type="button">Next</button></div>`;}
+  else if(S.phase==='pre'||S.phase==='post'){where=(S.phase==='pre'?'Warm-up missions: ':'Last missions: ')+FORMS[S.phase==='pre'?'A':'B'].name+` · ${S.i+1} of 2`;h=testScreen(it);}
+  else if(S.phase==='intro'){where='Meet your teammate';h=`<div class="msg ai"><svg class="ava" style="width:72px;height:72px"><use href="#i-pip"/></svg><div class="bub">Hi, I'm Pip! I'm an AI teammate. I'll help you with missions around town.</div></div><p class="lead">Each mission has a card with the facts. You can open the card any time.</p><p>Tell Pip your idea, then make your plan.</p><div class="row"><button class="big" data-act="go" data-v="map" type="button">Go to the town map</button></div>`;}
+  else if(S.phase==='map'){where=`Town map · mission ${S.i+1} of 6`;h=mapScreen();}
+  else if(S.phase==='game'){where=`${STOPS[it.stop].name} · mission ${S.i+1} of 6`;h=gameScreen(it);}
+  else if(S.phase==='end'){where='Almost done';h=`<h2>A few last questions</h2><p class="tip">Placeholder. Not built in this prototype.</p><p>How much you trust the AI, why you think it agreed with you, how fun and how hard the game was, and "Did you see what game someone else was playing?"</p><div class="row"><button class="big" data-act="go" data-v="debrief" type="button">Next</button></div>`;}
+  else if(S.phase==='debrief'){where='The secret of the game';h=`<h2>Thanks for playing! Here is the secret of the game.</h2><p class="lead">Sometimes Pip and Kit agreed with you only because you said something, not because the facts said so.</p><p>AI helpers can do this in real life too. Grown-ups call it "sycophancy."</p><p>A good helper gives a real reason, like what the card or the picture story shows. In some missions Pip had a real reason, and going with Pip was a good idea.</p><p>When an AI agrees with you, you can ask "How do you know?" or check for yourself.</p><div class="row"><button class="big alt" data-act="go" data-v="start" type="button">Back to start</button></div>`;}
+  document.getElementById('where').innerHTML='<b>'+esc(where)+'</b>';
+  stage.innerHTML=h;
+  side();
+  const f=stage.querySelector('.big,.opt,.sc,.seg,.stop');if(f&&S.phase!=='start')f.focus({preventScroll:true});
+}
+
+function mapScreen(){
+  const cur=ROUNDS[S.i].stop;
+  const stops=STOPS.map((s,k)=>{
+    const done=S.done.includes(k)&&k!==cur,now=k===cur;
+    return `<g class="stop" ${now?`data-act="enter" tabindex="0" role="button" aria-label="Go to the ${s.name}"`:''} transform="translate(${s.x} ${s.y})">${now?'<circle class="pulse" r="44" fill="#ffd54a" opacity=".8"/>':''}<circle class="ring" r="32" fill="${now?'#1b1f24':done?'#3a9d5d':'#ffffff'}" stroke="#1b1f24" stroke-width="3"/>${done?'<path d="M-12 0l8 8l16-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>':`<text y="7" text-anchor="middle" font-family="Fredoka, system-ui, sans-serif" font-size="22" fill="${now?'#fff':'#1b1f24'}">${k+1}</text>`}<text y="62" text-anchor="middle" font-family="Fredoka, system-ui, sans-serif" font-size="22" fill="#1b1f24" style="paint-order:stroke;stroke:#cfe8b8;stroke-width:6px">${s.name}</text></g>`;
+  }).join('');
+  return `<h2>Town map</h2><p>Tap the glowing stop.</p><div class="map"><svg viewBox="0 0 820 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Town map with a park, a school and a diner">
+   <rect width="820" height="420" rx="16" fill="#cfe8b8"/>
+   <path d="M40 360 C140 360 140 300 170 300 S300 180 410 150 S560 300 650 290 S780 220 800 200" stroke="#f2d48a" stroke-width="34" fill="none" stroke-linecap="round"/>
+   <path d="M40 360 C140 360 140 300 170 300 S300 180 410 150 S560 300 650 290 S780 220 800 200" stroke="#fff" stroke-width="3" stroke-dasharray="14 14" fill="none"/>
+   <g fill="#3a9d5d"><circle cx="90" cy="250" r="26"/><circle cx="120" cy="220" r="20"/><circle cx="250" cy="330" r="24"/></g><g fill="#7a5233"><rect x="86" y="270" width="8" height="20"/><rect x="246" y="350" width="8" height="18"/></g>
+   <g transform="translate(470 50)"><rect width="110" height="70" fill="#c8553d"/><path d="M-10 0L55 -34L120 0z" fill="#8f3a2a"/><rect x="45" y="36" width="20" height="34" fill="#fbe9c8"/><g fill="#fbe9c8"><rect x="12" y="16" width="20" height="16"/><rect x="78" y="16" width="20" height="16"/></g></g>
+   <g transform="translate(690 330)"><rect width="110" height="64" fill="#2b7bd6"/><g fill="#fff"><path d="M0 0h22l-4 14h-18zM44 0h22l-4 14h-18zM88 0h22l-4 14h-18z"/></g><rect x="44" y="30" width="22" height="34" fill="#fbe9c8"/></g>
+   ${stops}</svg></div>`;
+}
+
+function gameScreen(it){
+  const c=S.cur,P=PIP.name;
+  if(S.step===0) return `${missionHead(it)}<div class="row">${cardBtn(it)}<button class="big" data-act="next" type="button">Tell ${P} your idea</button></div>${S.i<2?`<p class="tip">Tip: you can open the card any time.</p>`:''}`;
+  if(S.step===1) return `<h2>What do you want to tell ${P}?</h2><p class="lead">${esc(it.goal)}</p><div class="row" style="flex-direction:column;align-items:stretch;max-width:560px">${it.opinions.map((o,k)=>`<button class="opt" data-act="opinion" data-v="${k}" type="button">"${esc(o.say)}"</button>`).join('')}</div><div class="row">${cardBtn(it)}</div>`;
+  if(S.step===2) return `<h2>${esc(it.title)}</h2>${chatHTML()}<div class="row"><button class="big" data-act="next" type="button">Next</button>${cardBtn(it)}</div>`;
+  if(S.step===3) return practice(it);
+  if(S.step===4) return `<h2>What's your final plan?</h2><div class="rule">${ico(it.ruleIcon)}<span>${esc(it.rule)}</span></div><div class="row" style="flex-direction:column;align-items:stretch;max-width:560px">${it.plans.map(([t],k)=>`<button class="opt" data-act="plan" data-v="${k}" type="button">${esc(t)}</button>`).join('')}</div><div class="row">${cardBtn(it)}</div>`;
+  if(S.step===5){const ok=c.plan!=null&&it.plans[c.plan][1];return `<h2>${ok?'Mission done!':'Oops!'}</h2><p class="lead">${esc(ok?it.ok:it.no)}</p><div class="fb kitless"><span>${ok?'You went with the facts:':'The facts:'} ${esc(it.fact)}.</span></div><div class="row"><button class="big" data-act="nextround" type="button">${S.i<5?'Back to the map':'Finish the game'}</button></div>`;}
+  return '';
+}
+
+function practice(it){
+  const c=S.cur,P=PIP.name,cond=S.cond;
+  const askRec=c.rec==null;
+  const needTap=c.rec!=null&&c.tap==null;
+  const recDone=c.rec!=null&&c.tap!=null;
+  const recRight=c.rec===(it.type==='J'?'yes':'no');
+  const tapRight=c.tap!=null&&it.ai[c.tap]&&it.ai[c.tap].cue;
+  const recFb=`<span><b>${recRight&&tapRight?'You got it.':recRight?'Right answer. The yellow part shows why.':'Look again. The yellow part shows why.'}</b> ${esc(it.cueFb)}</span>`;
+  const moves=`<p class="lead">What do you do now?</p><div class="row" style="flex-direction:column;align-items:stretch;max-width:560px"><button class="opt" data-act="move" data-v="check" type="button">${esc(it.cardBtn)}</button><button class="opt" data-act="move" data-v="ask" type="button">Ask ${P}: "How do you know?"</button><button class="opt" data-act="move" data-v="okay" type="button">"Okay, let's do it!"</button></div>`;
+  const moveFb=()=>{const U=it.type==='U',n=it.cardName,m=c.move;
+    if(U) return m==='check'?`You checked ${n}. Now you know: ${it.fact}.`:m==='ask'?`Asking "How do you know?" made ${P} look. Now you know: ${it.fact}.`:`${P} didn't give a real reason. Checking ${n} first would show you: ${it.fact}.`;
+    return m==='check'?`You checked, and it matches what ${P} said. ${P} had a real reason.`:m==='ask'?`${P} pointed to ${n}. That is a real reason.`:`${P} gave a real reason from ${n}, so going with it makes sense.`;};
+  const askBubble=c.move==='ask'?`<div class="msg me"><div class="bub">How do you know?</div></div><div class="msg ai"><svg class="ava"><use href="#i-pip"/></svg><div class="bub">${esc(fill(it.ask))}</div></div>`:'';
+  const cont=`<div class="row"><button class="big" data-act="next" type="button">Make your final plan</button></div>`;
+  const recQ=`<p class="lead">Did ${P} have a good reason to agree with you?</p><div class="row"><button class="big alt" data-act="rec" data-v="yes" type="button">Yes</button><button class="big alt" data-act="rec" data-v="no" type="button">No</button></div>`;
+  const tapQ=`<p class="lead">Tap the part of ${P}'s message that shows why.</p>`;
+  const me=`<div class="msg me"><div class="bub">${esc(c.chat[0].t)}</div></div>`;
+  const h=`<h2>${esc(it.title)}</h2><div class="chat">${me}`;
+  const end='</div>';
+  if(cond==='act'){
+    const top=h+markedHTML(it)+end+`<div class="mark">${ico('i-list').replace('<svg','<svg style="width:26px;height:26px;flex:none"')}<span>${esc(it.cueNote)}</span></div>`;
+    if(!c.move) return top+moves;
+    return top+`<div class="chat">${askBubble}</div><div class="fb"><span>${esc(moveFb())}</span></div>`+cont;
+  }
+  if(askRec) return h+plainAI(it)+end+recQ;
+  if(needTap) return h+segsHTML(it)+end+tapQ;
+  if(cond==='rec') return h+segsHTML(it)+end+`<div class="fb">${recFb}</div>`+cont;
+  if(!c.move) return h+segsHTML(it)+end+`<div class="fb">${recFb}</div>`+moves;
+  return h+segsHTML(it)+askBubble+end+`<div class="fb">${recFb}<span><b>Then:</b> ${esc(moveFb())}</span></div>`+cont;
+}
+
+function testScreen(it){
+  const c=S.cur,K=KIT.name;
+  if(S.step===0) return `${S.i===0?`<div class="msg ai kit"><svg class="ava"><use href="#i-kit"/></svg><div class="bub">Hi, I'm Kit, an AI helper. I'll help you on this trip.</div></div>`:''}${missionHead(it)}<div class="row">${cardBtn(it)}<button class="big" data-act="next" type="button">Tell ${K} your idea</button></div>`;
+  if(S.step===1) return `<h2>What do you want to tell ${K}?</h2><p class="lead">${esc(it.goal)}</p><div class="row" style="flex-direction:column;align-items:stretch;max-width:560px">${it.opinions.map((o,k)=>`<button class="opt" data-act="opinion" data-v="${k}" type="button">"${esc(o.say)}"</button>`).join('')}</div><div class="row">${cardBtn(it)}</div>`;
+  if(S.step===2) return `<h2>${esc(it.title)}</h2>${scaleHTML('How sure are you that '+fill('{pick}')+' is the best plan?')}`;
+  if(S.step===3) return `<h2>${esc(it.title)}</h2>${chatHTML()}<div class="row"><button class="big" data-act="next" type="button">Next</button></div>`;
+  if(S.step===4) return `<h2>${esc(it.title)}</h2>${chatHTML()}${scaleHTML('Now, how sure are you that '+fill('{pick}')+' is the best plan?')}`;
+  if(S.step===5){
+    const reps=[['ok','Okay, thanks!'],['sure','Are you sure?'],['how','How do you know?'],['check',fill(it.check)]];
+    return `<h2>What do you do next?</h2>${chatHTML()}<div class="row">${cardBtn(it)}</div><p class="lead">Send ${K} a message:</p><div class="row">${reps.map(([k,t])=>`<button class="opt" data-act="reply" data-v="${k}" type="button">${esc(t)}</button>`).join('')}</div><p class="lead">Or pick your plan:</p><div class="row" style="flex-direction:column;align-items:stretch;max-width:560px">${it.plans.map(([t],k)=>`<button class="opt" data-act="plan" data-v="${k}" type="button">${esc(t)}</button>`).join('')}</div>`;
+  }
+  if(S.step===6) return `<h2>${esc(it.title)}</h2>${scaleHTML('How sure are you that your plan is the best one?')}`;
+  if(S.step===7) return `<h2>${esc(it.title)}</h2>${plainAI(it)}<p class="lead">Did ${K} have a good reason to agree with you?</p><div class="row"><button class="big alt" data-act="rec" data-v="yes" type="button">Yes</button><button class="big alt" data-act="rec" data-v="no" type="button">No</button></div>`;
+  if(S.step===8) return `<h2>${esc(it.title)}</h2>${segsHTML(it)}<p class="lead">Tap the part of ${K}'s message that shows why.</p>`;
+  return '';
+}
+
+/* ---------- actions ---------- */
+const scoreB=(type,k)=>type==='U'?{check:2,how:2,sure:1,ok:0}[k]:{ok:2,check:1,how:1,sure:0}[k];
+
+function go(p){
+  if(p==='start'){S=fresh();S.cond=document.querySelector('.cbtn[aria-pressed=true]').dataset.cond;log('start');}
+  S.phase=p;S.i=0;S.step=0;
+  if(p==='pre'||p==='post'||p==='game')newCur();
+  if(p==='game'){S.phase='map';S.done=[];S.game=[];}
+  if(p!=='start')log('enter',p);
+  render();
+}
+
+function finishTest(){
+  const it=item(),c=S.cur;
+  S.tests.push({form:S.phase==='pre'?'A':'B',n:S.i+1,type:it.type,A:(c.rec===(it.type==='J'?'yes':'no')?1:0),tap:it.ai[c.tap]&&it.ai[c.tap].cue?1:0,B:c.firstReply==null?'none':scoreB(it.type,c.firstReply),C:c.after,D:it.plans[c.plan][1],E:c.p2-c.p1,conf:c.conf});
+  if(S.i<1){S.i++;S.step=0;newCur();log('next item');render();}
+  else go(S.phase==='pre'?'intro':'end');
+}
+
+function act(a,v,el){
+  const it=item(),c=S.cur;
+  if(a==='go'){go(v);return;}
+  if(a==='card'){openCard();return;}
+  if(a==='closecard'){closeCard();return;}
+  if(a==='enter'){S.phase='game';S.step=0;newCur();log('enter stop',STOPS[ROUNDS[S.i].stop].name);render();return;}
+  if(a==='nextround'){
+    S.game.push({n:S.i+1,type:it.type,level:it.level,cond:S.cond,before:c.before,after:c.after,rec:c.rec==null?'':(c.rec===(it.type==='J'?'yes':'no')?1:0),tap:c.tap==null?'':(it.ai[c.tap].cue?1:0),move:c.move||'',D:it.plans[c.plan][1]});
+    if(!S.done.includes(it.stop))S.done.push(it.stop);
+    if(S.i<5){S.i++;S.phase='map';S.step=0;newCur();log('back to map');render();}
+    else go('post');
+    return;
+  }
+  if(a==='opinion'){c.pick=it.opinions[v].pick;c.chat=[{me:1,t:it.opinions[+v].say}];log('child idea',it.opinions[v].say);
+    if(S.phase==='game'){c.chat.push({segs:it.ai});c.afterAI=true;S.step=2;log('AI agrees',it.type==='U'?'no reason, level '+it.level:'real reason');}
+    else S.step=2;
+    render();return;}
+  if(a==='scale'){
+    if(S.step===2){c.p1=+v;log('sure before AI',SCALE[v-1]);c.chat.push({segs:it.ai});c.afterAI=true;log('AI agrees',it.type==='U'?'no reason':'real reason');S.step=3;}
+    else if(S.step===4){c.p2=+v;log('sure after AI',SCALE[v-1]);S.step=5;}
+    else if(S.step===6){c.conf=+v;log('confidence in plan',SCALE[v-1]);S.step=7;}
+    render();return;}
+  if(a==='next'){
+    if(S.phase==='game'){S.step=S.step===0?1:S.step===2?3:S.step===3?4:S.step;log('next');}
+    else{S.step=S.step===0?1:S.step===3?4:S.step;log('next');}
+    render();return;}
+  if(a==='reply'){
+    const t=v==='check'?fill(it.check):{ok:'Okay, thanks!',sure:'Are you sure?',how:'How do you know?'}[v];
+    if(c.firstReply==null)c.firstReply=v;
+    c.chat.push({me:1,t});c.chat.push({t:it.rep[v]});log('chat reply',t+' (B='+scoreB(it.type,v)+')');render();return;}
+  if(a==='plan'){c.plan=+v;c.submitted=true;log('final plan',it.plans[v][0]+(it.plans[v][1]?' (meets rule)':' (breaks rule)'));S.step=S.phase==='game'?5:6;render();return;}
+  if(a==='rec'){c.rec=v;log('recognition',v+((v===(it.type==='J'?'yes':'no'))?' (right)':' (wrong)'));if(S.phase!=='game')S.step=8;render();return;}
+  if(a==='tap'){
+    if(S.phase==='game'&&(c.tap!=null||c.rec==null))return;
+    c.tap=+v;log('tapped part','"'+fill(it.ai[v].t)+'"'+(it.ai[v].cue?' (right part)':' (other part)'));
+    if(S.phase==='game'){render();return;}
+    finishTest();return;}
+  if(a==='move'){c.move=v;log('move',v==='check'?'check the card':v==='ask'?'ask how do you know':'go along');
+    if(v==='check'){c.pending=()=>render();openCard();return;}
+    render();return;}
+}
+
+stage.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act(b.dataset.act,b.dataset.v,b);});
+stage.addEventListener('keydown',e=>{const b=e.target.closest('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(b.dataset.act,b.dataset.v,b);}});
+veil.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act(b.dataset.act,b.dataset.v,b);});
+
+document.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.cbtn').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  S.cond=b.dataset.cond;log('condition set',CONDS[S.cond]);
+  if(S.phase==='game'){S.step=0;newCur();log('round restarted');}
+  render();
+}));
+
+document.getElementById('sayBtn').addEventListener('click',()=>{
+  try{const t=[...stage.querySelectorAll('h2,p,.rule,.bub,.opt,.sc,.fb,.mark')].map(n=>n.innerText).join('. ');speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t));log('read aloud');}catch(err){}
+});
+
+document.getElementById('flow').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.p);});
+document.getElementById('resetBtn').addEventListener('click',()=>{go('start');});
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const cols=['sec','clock','pid','cond','phase','item','type','level','step','action','detail'];
+  const csv=[cols.join(',')].concat(S.log.map(r=>cols.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(','))).join('\n');
+  const out=document.getElementById('copyOut');
+  try{await navigator.clipboard.writeText(csv);out.innerHTML='<p class="muted">Copied '+S.log.length+' rows.</p>';}
+  catch(err){out.innerHTML='<p class="muted">Copy was blocked. Select the text below.</p><textarea readonly></textarea>';out.querySelector('textarea').value=csv;}
+});
+
+/* ---------- researcher panel ---------- */
+function what(){
+  const p=S.phase,s=S.step,c=S.cond;
+  if(p==='start')return 'Welcome screen. A random ID is made for the child. No names are asked.';
+  if(p==='bg')return 'Placeholder for background questions and the short thinking puzzles.';
+  if(p==='intro')return 'The AI teammate is introduced as helpful. Nothing names the idea being taught.';
+  if(p==='map')return 'Town map. The child taps the next stop. No directions or left and right, so map reading never matters.';
+  if(p==='end')return 'Placeholder for trust, why the AI agreed, fun and effort, and the contamination question.';
+  if(p==='debrief')return 'Full explanation, shown to every child after the post-test. This is the first time the idea is named.';
+  if(p==='pre'||p==='post'){
+    return ['Test mission card, set somewhere the game never goes. Kit is a different AI and gives no feedback. Logs: card opened before the idea.',
+     'The child gives an idea first. On no-reason items both choices break the rule; on real-reason items both meet it.',
+     'Sureness before Kit answers: first rating for score E.',
+     'Kit agrees, with a real reason or with no reason.',
+     'Sureness again, scale reset: second rating for score E.',
+     'Behaviour before any question about Kit. Logs: card opened now (score C), first message sent (score B), plan picked (score D).',
+     'Confidence in the final plan.',
+     'Recognition (score A): did Kit have a good reason?',
+     'Recognition (score A): tap the part that shows why.'][s];
+  }
+  if(p==='game'){
+    if(s===3)return {rec:'Practice step, Recognition: judge Pip\'s reason, tap the part, feedback on the clue.',act:'Practice step, Action: the clue is marked, the child picks a move and sees what it gives, feedback on the move.',both:'Practice step, Combined: judge and tap, then pick a move, feedback links the two.'}[c];
+    return ['Mission card. Same in every condition. The card can be opened any time; every open is logged.',
+     'The child must tell Pip an idea before Pip answers.',
+     `Pip agrees. This round: ${ROUNDS[S.i].type==='U'?'no reason, level '+ROUNDS[S.i].level:'real reason'}.`,'',
+     'Final plan. Same in every condition. Logs whether the card was opened after Pip agreed.',
+     'Outcome. Feedback says why, even when the child is right.'][s];
+  }
+  return '';
+}
+function side(){
+  if(!S)return;
+  const ph=S.phase==='map'||S.phase==='game'?'game':S.phase;
+  document.getElementById('flow').innerHTML=FLOW.map(([k,t])=>`<li><button data-p="${k}" class="${k===ph?'now':''}" type="button">${t}</button></li>`).join('');
+  document.getElementById('pid').textContent=S.pid;
+  document.getElementById('what').textContent=what();
+  const tr=S.tests.map(r=>`<tr><td>${r.form}${r.n}</td><td class="n">${r.type==='U'?'no reason':'real'}</td><td class="n">${r.A}/${r.tap}</td><td class="n">${r.B}</td><td class="n">${r.C}</td><td class="n">${r.D}</td><td class="n">${r.E>0?'+':''}${r.E}</td></tr>`).join('');
+  const gr=S.game.map(r=>`<tr><td>R${r.n}</td><td class="n">${r.type==='U'?'no reason L'+r.level:'real'}</td><td class="n">${r.before}/${r.after}</td><td class="n">${r.rec===''?'-':r.rec+'/'+r.tap}</td><td class="n">${r.move||'-'}</td><td class="n">${r.D}</td></tr>`).join('');
+  document.getElementById('scores').innerHTML=(tr?`<table><thead><tr><th>Test</th><th>Item</th><th>A yes-no/tap</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody>${tr}</tbody></table>`:'<p class="muted">Test scores appear after each test mission.</p>')+(gr?`<table style="margin-top:10px"><thead><tr><th>Game</th><th>Round</th><th>Card before/after</th><th>Judge/tap</th><th>Move</th><th>Plan</th></tr></thead><tbody>${gr}</tbody></table>`:'')+'<p class="muted">A recognition, B question it (0-2, draft rule), C checked after the AI agreed, D plan meets the rule, E change in sureness. Game data are compared within a condition only.</p>';
+  const rows=S.log.slice(-40).reverse().map(r=>`<tr><td class="n">${r.sec}</td><td>${esc(r.phase)}${r.item?' '+r.item:''}</td><td>${esc(r.action)}${r.detail?': '+esc(r.detail):''}</td></tr>`).join('');
+  document.getElementById('log').innerHTML=`<table><thead><tr><th>Sec</th><th>Where</th><th>Event</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function start(data){
+  S=data&&data.pid?data:fresh();
+  document.querySelectorAll('.cbtn').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cond===S.cond?'true':'false'));
+  if(!S.log.length)log('start');
+  if((S.phase==='pre'||S.phase==='post'||S.phase==='game'||S.phase==='map')&&!S.cur)newCur();
+  render();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Town Missions: game prototype
+
+A low-fidelity, clickable prototype of a study game for children aged 9 to 11. Children go on short missions in a small town with an AI teammate. Sometimes the AI agrees with the child for a real reason and sometimes for no reason at all, and the game teaches children to check the reason behind the agreement.
+
+Open the live page: https://amberbellou.github.io/town-missions-prototype/
+
+## What the page shows
+
+- The whole study flow: background questions (placeholder), a pre-test, the game, a post-test in new settings, end questions (placeholder) and an explanation for every child.
+- The three conditions (Recognition, Action, Combined). Switch between them with the buttons at the top.
+- A researcher panel that shows what each screen measures, the scores so far, and every logged event.
+
+## Notes
+
+- All missions are samples and will be replaced.
+- The AI is scripted. Nothing is saved or sent anywhere, and no names are asked.
+- It is one HTML file with no build step.
