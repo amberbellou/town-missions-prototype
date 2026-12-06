@@ -15,8 +15,8 @@ Open the live page: https://amberbellou.github.io/town-missions-prototype/
 ## How the screens protect the measures
 
 - The mission question and its rule stay at the top of every step, so memory is not part of the score.
-- Look and "Make my final pick" have the same size, colour and place. "Yes" and "No" use the same plain marks.
-- Which side those buttons sit on is set at random for each child and stored with the data.
+- After the AI answers, the child sees three picture buttons of the same size and colour: Talk to Kit, Look, Final pick. Reply bubbles open only after the child taps Talk. "Yes" and "No" use the same plain marks.
+- The order of those buttons is set at random for each child and stored with the data.
 - A tap in the first moment after a new screen is ignored and logged. Each answer is stored with how long it took.
 
 ## Notes
