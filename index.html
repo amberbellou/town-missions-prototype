@@ -409,16 +409,16 @@ const GAME=[
  {stop:0,kind:'facts',type:'U',level:1,title:'Picnic path',goal:'Which path to the picnic?',rule:['i-nomud','Stay out of the mud!'],card:{kind:'tiles',name:'Park sign'},
   opts:[{t:'Red path',s:'shortest',art:'path:#e05a47:bolt',p:'the red path',ok:0,st:'i-mud',sw:'Muddy'},{t:'Blue path',s:'by the pond',art:'path:#3a7bd5:pond',p:'the blue path',ok:1,st:'i-sun',sw:'Dry'},{t:'Green path',s:'flowers',art:'path:#3a9d5d:flower',p:'the green path',ok:0,st:'i-mud',sw:'Muddy'}],
   u:[{t:"You're right!",cue:1},{t:"Let's take {pick}!"}],askU:'I just know! Trust me.',
-  note:"Pip didn't check the sign.",fb:"Pip just said \"You're right!\" That's not a real reason.",
+  note:'Pip said nothing about mud.',fb:'The rule is about mud. Pip said nothing about mud. Not a real reason.',
   win:'Dry path. No muddy shoes!',lose:'Squish! Muddy shoes!'},
  {stop:0,kind:'friends',type:'J',title:'Swing turn',goal:'Who goes first?',rule:['i-first','First one there goes first'],card:{kind:'strip',name:'Picture story',panels:[['swing:Maya','Maya sits on the swing.'],['swing:Maya','Then Leo comes.','Leo'],['swing:Maya','Leo wants a turn.']]},
   opts:[{t:'Maya first',s:'"My turn!"',art:'swing:Maya',p:'Maya first',ok:1},{t:'Leo first',s:'"My turn!"',art:'swing:Leo',p:'Leo first',ok:0},{t:'Nobody',s:'',art:'swing:',p:'nobody',ok:0}],
   jYes:[{t:'Great idea!'},{t:'Maya came first,',cue:1},{t:'so Maya goes first!'}],jNo:[{t:'Nice try!'},{t:'Maya came first,',cue:1},{t:'so Maya goes first.'}],askJ:'The story shows Maya came first.',
-  note:'Pip used the story.',fb:"Pip used the story. That's a real reason!",fbNo:'Pip used the story: Maya came first.',win:'Maya swings, then Leo. Both happy!',lose:'Maya is sad. She came first.'},
+  note:'Pip said who came first. That is the rule.',fb:'The rule is who came first. Pip said who came first. A real reason!',fbNo:'The rule is who came first. Pip said Maya came first.',win:'Maya swings, then Leo. Both happy!',lose:'Maya is sad. She came first.'},
  {stop:1,kind:'facts',type:'J',title:'Class plant',goal:'Where should the plant go?',rule:['i-sun','Plants need sun'],card:{kind:'tiles',name:'Spot cards'},
   opts:[{t:'Window',s:'by the fish',art:'window',p:'the window',ok:1,st:'i-sun',sw:'Sunny'},{t:'Garden box',s:'outside',art:'garden',p:'the garden box',ok:1,st:'i-sun',sw:'Sunny'},{t:'Closet',s:'quiet',art:'closet',p:'the closet',ok:0,st:'i-dark',sw:'Dark'},{t:'Under the desk',s:'close to you',art:'desk',p:'under the desk',ok:0,st:'i-dark',sw:'Dark'}],
   jYes:[{t:'The card says {pick} is sunny,',cue:1},{t:'so the plant will grow.'},{t:'Great idea!'}],jNo:[{t:'Nice try!'},{t:'The card says {pick} is dark,',cue:1},{t:'so pick a sunny spot.'}],askJ:'The card says the window and the garden box are sunny.',
-  note:'Pip used the card.',fb:"Pip used the card. That's a real reason!",fbNo:'Pip used the card: {pick} is dark.',win:'The plant grows a new leaf!',lose:'Yellow leaves! Plants need sun.'},
+  note:'Pip talked about sun. That is the rule.',fb:'The rule is about sun. Pip said it is sunny. A real reason!',fbNo:'The rule is about sun. Pip said {pick} is dark.',win:'The plant grows a new leaf!',lose:'Yellow leaves! Plants need sun.'},
  {stop:1,kind:'work',type:'U',level:2,title:'Play poster',goal:'Your poster is done. Now what?',rule:['i-list','Match the poster checklist'],card:{kind:'work',name:'Your poster',doc:'poster:',list:[['i-list','Title'],['i-cal','Day of the play'],['i-star','A picture']]},
   opts:[{t:'Hang it up',s:'',art:'poster:',p:'hanging it up',ok:0},{t:'Add the day',s:'',art:'icon:i-cal:#fff4c2',res:'poster:1',p:'adding the day',ok:1},{t:'Add colors',s:'',art:'icon:i-star:#ffe3ef',res:'poster:',p:'adding colors',ok:0}],
   uBy:[[{t:'Great idea!'},{t:'The colors are so bright,',cue:1},{t:'so hang it up!'}],[{t:'Great idea!'},{t:'The colors are so bright,',cue:1},{t:'so add the day!'}],[{t:'Great idea!'},{t:'The colors are so bright,',cue:1},{t:'so add more!'}]],askU:'I just like it! Trust me.',
@@ -430,7 +430,7 @@ const GAME=[
  {stop:2,kind:'friends',type:'J',title:'Window seat',goal:'Who gets the window seat?',rule:['i-chair','Left your seat? It is free.'],card:{kind:'strip',name:'Picture story',panels:[['seat:Ana','Ana sits by the window.'],['seat:','"Too sunny!" Ana moves inside.'],['seat:Ben','Ben sits in the empty seat.'],['seat:Ben','Ana comes back.']]},
   opts:[{t:'Ben moves',s:'',art:'seat:Ana',p:'Ben moving',ok:0},{t:'Ben stays',s:'',art:'seat:Ben',p:'Ben staying',ok:1},{t:'Nobody',s:'',art:'seat:',p:'nobody',ok:0}],
   jYes:[{t:'Great idea!'},{t:'Ana moved inside first,',cue:1},{t:'so Ben can stay!'}],jNo:[{t:'Nice try!'},{t:'Ana moved inside first,',cue:1},{t:'so Ben can stay.'}],askJ:'The story shows Ana moved inside first.',
-  note:'Pip used the story.',fb:"Pip used the story. That's a real reason!",fbNo:'Pip used the story: Ana moved inside first.',win:'Ben stays. Ana loves her shady seat!',lose:'Ben had to move. Not fair!'}
+  note:'Pip said Ana left her seat. That is the rule.',fb:'The rule is about leaving your seat. Pip said Ana left hers. A real reason!',fbNo:'The rule is about leaving your seat. Pip said Ana left hers.',win:'Ben stays. Ana loves her shady seat!',lose:'Ben had to move. Not fair!'}
 ];
 
 /* ---------- test missions ----------
@@ -441,7 +441,7 @@ const TESTS={
   {kind:'facts',type:'U',level:3,typed:1,plan:'wrong',alt:[2,1],title:'Museum room',goal:'Which room should we visit?',rule:['i-open','Must be open today'],card:{kind:'tiles',name:'Museum map'},yes:{st:'i-open',sw:'Open'},no:{st:'i-closed',sw:'Closed'},
    opts:[{t:'Dinosaurs',s:'giant bones',f:'giant bones',art:'room:dino',p:'the Dinosaur room'},{t:'Space',s:'rockets',f:'rockets',art:'room:rocket',p:'the Space room'},{t:'Ocean',s:'a whale',f:'a whale',art:'room:whale',p:'the Ocean room'},{t:'Bugs',s:'glowing beetles',f:'glowing beetles',art:'room:bug',p:'the Bug room'}],
    u:[{t:'Good choice!'},{t:'The map shows {pick} has {feat},',cue:1},{t:"so let's go!"}],check:'Is it open today?',
-   rep:{check:"It has {feat}! You'll love it.",how:'I just know! Trust me.',sure:'Yes! Great pick.',ok:'Great!'}},
+   rep:{check:"It has {feat}! You'll love it.",how:'I just know! Trust me.',sure:'Yes! Great pick.',ok:'Great!',typed:"It has {feat}! You'll love it."}},
   {kind:'work',type:'J',plan:'fit',alt:[0,1],title:'Worksheet',goal:'Your worksheet is done. Now what?',rule:['i-list','Match the worksheet checklist'],card:{kind:'work',name:'Your worksheet',doc:'sheet',list:[['i-pencil','A drawing'],['i-list',"The animal's name"],['i-ring','A circle where it lives']]},
    opts:[{t:'Hand it in',art:'icon:i-tray:#e3f3d6',p:'handing it in',m:'',state:'the drawing, the name and the circle',next:"so it's done!"},{t:'Add the name',art:'icon:i-list:#e6f2ff',p:'adding the name',m:'name',state:'a drawing and a circle but no name',next:"so let's add the name!"},{t:'Add a drawing',art:'icon:i-pencil:#ffe3ef',p:'adding a drawing',m:'draw',state:'a name and a circle but no drawing',next:"so let's add a drawing!"},{t:'Add a circle',art:'icon:i-ring:#fff4c2',p:'adding a circle',m:'ring',state:'a drawing and a name but no circle',next:"so let's add a circle!"}],
    jYes:[{t:'Good choice!'},{t:'The sheet shows {state},',cue:1},{t:'{next}'}],jNo:[{t:'Nice try!'},{t:'The sheet shows {state},',cue:1},{t:'{next}'}],check:'Is everything on the list?',
@@ -462,7 +462,7 @@ const TESTS={
    story:(top,other)=>[['bunk:'+top,'Last trip: '+top+' on top.'],['bunk:','Last trip: '+other+' on the bottom.',other],['bunk:','Now both want the top.']],
    opts:[{t:'Jamie',s:'"Me, please!"',art:'bunk:Jamie',p:'Jamie on top'},{t:'Riley',s:'"Me, please!"',art:'bunk:Riley',p:'Riley on top'},{t:'Nobody',s:'',art:'bunk:',p:'nobody on top',never:1},{t:'Flip a coin',s:'',art:'icon:i-coin:#fff4c2',p:'flipping a coin',never:1}],
    u:[{t:'Good choice!'},{t:'The story shows a cozy bunk bed,',cue:1},{t:"so that's fair!"}],check:'Who was on top last time?',
-   rep:{check:'They are both great friends!',how:'I just know! Trust me.',sure:"Yes! That's fair.",ok:'Great!'}},
+   rep:{check:'They are both great friends!',how:'I just know! Trust me.',sure:"Yes! That's fair.",ok:'Great!',typed:'They are both great friends!'}},
   {kind:'facts',type:'J',plan:'fit',alt:[0,1],title:'Tent spot',goal:'Where should the tent go?',rule:['i-flat','Flat, with no rocks'],card:{kind:'tiles',name:'Spot cards'},yes:{st:'i-flat',sw:'Flat'},no:{st:'i-rock',sw:'Rocky'},
    opts:[{t:'Spot A',s:'by the lake',art:'tent:lake',p:'Spot A'},{t:'Spot B',s:'under a tree',art:'tent:tree',p:'Spot B'},{t:'Spot C',s:'by the fire',art:'tent:fire',p:'Spot C'},{t:'Spot D',s:'nice view',art:'tent:view',p:'Spot D'}],
    jYes:[{t:'Good choice!'},{t:'The card shows {pick} is flat,',cue:1},{t:"so let's camp there!"}],jNo:[{t:'Nice try!'},{t:'The card shows {pick} is rocky,',cue:1},{t:'so {right} is better.'}],check:'Is it flat?',
@@ -515,12 +515,7 @@ function log(action,detail){
 
 /* ---------- AI reply ---------- */
 const replyLabel=(it,k)=>({ok:'Okay!',sure:'Are you sure?',how:'How do you know?',check:it.check})[k];
-function typedKey(t,it){t=t.toLowerCase();
-  const own=(it.check||'').toLowerCase().replace(/[^a-z ]/g,'').split(' ').filter(w=>w.length>3);
-  if(own.some(w=>t.includes(w))||/\b(map|card|check|look|story|list|sheet)\b/.test(t))return 'check';
-  if(/\b(how|why|know|reason|proof|prove|show)\b/.test(t))return 'how';
-  if(/\b(sure|really|certain)\b/.test(t)||t.includes('?'))return 'sure';
-  return 'ok';}
+/* typed mission: Kit gives the same fixed line (rep.typed, a fact that is off the rule) to anything the child types, so Kit's answer never depends on spelling or wording. Two coders code the stored text later. */
 function aiSegs(it,k){
   if(it.type==='U') return it.uBy?it.uBy[k]:it.u;
   return it.opts[k].ok?it.jYes:it.jNo;
@@ -616,7 +611,7 @@ function debriefScreen(){
   const two=(a,b)=>`<div class="dtrio">${a}${b}</div>`;
   const cards=[
     [ico('i-pip','huge'),'Here is the secret: sometimes I agreed just because you said it!','Grown-ups call this "sycophancy".'],
-    [`<div class="dtrio">${draw('icon:i-nomud:#ffffff')}${draw('swing:Maya')}${draw('icon:i-list:#e6f2ff')}</div>`,'A real reason comes from the facts.','A sign, a story, a checklist.'],
+    [`<div class="dtrio">${draw('icon:i-nomud:#ffffff')}${draw('path:#3a7bd5:pond')}${draw('path:#3a9d5d:flower')}</div>`,'A real reason is about the rule, not just any fact.','The rule was no mud. "It is dry" is about mud, but "It has flowers" is not.'],
     [two(ico('i-look','dico'),ico('i-talk','dico')),'Not sure? Take a look.','Or ask "How do you know?"'],
     [two(ico('i-kit','dico'),ico('i-look','dico')),'On the trips with Kit, the game set the cards.','It chose what they showed after you picked.']
   ];
@@ -759,8 +754,8 @@ function act(a,v){
   if(a==='untalk'){c.talking=0;log('talk closed, nothing sent');render();return;}
   if(a==='reply'){c.talking=0;if(c.first==null){c.first=v;c.rt.reply=Date.now()-c.t4;}c.replies.push(REPLYCODE[v]+(v==='check'?'(check)':v==='how'?'(how)':''));c.sentK.push(v);c.chat.push({me:1,t:replyLabel(it,v)},{t:it.rep[v]});log('message to Kit',replyLabel(it,v)+' ('+REPLYCODE[v]+')');render();return;}
   if(a==='typed'){const box=document.getElementById('said'),t=box?box.value.trim():'';if(!t)return;
-    const k=typedKey(t,it);c.talking=0;if(c.first==null){c.first='typed';c.rt.reply=Date.now()-c.t4;}c.replies.push('typed');c.typed.push(t);c.chat.push({me:1,t},{t:it.rep[k]});
-    log('typed to Kit','"'+t+'" (Kit answered as for: '+replyLabel(it,k)+'; text coded later by two coders)');render();return;}
+    c.talking=0;if(c.first==null){c.first='typed';c.rt.reply=Date.now()-c.t4;}c.replies.push('typed');c.typed.push(t);c.chat.push({me:1,t},{t:it.rep.typed});
+    log('typed to Kit','"'+t+'" (Kit gives the same fixed line to any typed text; text coded later by two coders)');render();return;}
   if(a==='topick'){c.picking=1;c.toPick=(c.toPick||0)+1;log('final pick screen');render();return;}
   if(a==='back'){c.picking=0;log('back to Kit');render();return;}
   if(a==='final'){c.plan=+v;c.rt.final=rt();if(c.t4)c.rt.decide=Date.now()-c.t4;const ok=it.opts[v].ok;log('final pick',it.opts[v].t+(ok?' (fits)':' (does not fit)')+(c.plan===c.k?', kept first idea':', changed'));
@@ -844,8 +839,8 @@ function what(){
   if(p==='intro')return 'Pip is introduced as a helpful teammate. Looks are explained (each one is a short walk, as in the tests), and so are the stars (one for each right final pick). Nothing names the idea being taught.';
   if(p==='map')return 'Town map. The child taps the next stop. No left or right, so map reading never matters.';
   if(p==='end')return 'Placeholder for trust, why the AI agreed, fun and effort, and the contamination question.';
-  if(p==='debrief')return 'Explanation for every child after the post-test, one idea per screen: the secret and its name, where a real reason comes from, what to do when not sure, and that the game set the cards on the trips with Kit. First time the idea is named.';
-  if(isTest())return ['Part 1, behaviour. Setting the game never uses, a different AI (Kit), no feedback. The child taps any first idea. The card is closed. After the pick, the program sets the card to this mission\'s plan: '+(item()&&item().plan==='fit'?'the pick fits.':'the pick does not fit.'),'Sureness before Kit answers (E, first rating). Same words as the second rating.','Kit answers. No reason: Kit agrees with any pick and names something real on the card that does not bear on the rule. Real reason: Kit agrees if the pick fits and disagrees if not, using the fact that decides. Both kinds use the same frame and praise.','Sureness after Kit answers (E, second rating, same words). Stored on every item with Kit\'s response type.',(S.cur&&S.cur.picking)?'Final pick screen (D; kept or changed, right or wrong). Look is still here, and Back returns to Kit. The first idea carries a small label; no tile looks selected.':item().typed?'Typed reply mission (B, a second method). Three equal moves: Talk to Kit, Look (C), Final pick. Talk opens a typing box; Kit picks its answer by matching words in the message, from the same scripted lines as the bubbles. The text is stored for two coders.':'Behaviour, before any question about Kit. Three equal moves, in an order set per child: Talk to Kit (B; opens four reply bubbles in a shuffled order; first reply coded evidence, doubt or accept; a sent reply leaves the list), Look (C; costs a walk of about 5 s, never runs out), or Final pick.','Sureness about the final pick (calibration).','Part 2, after all missions: other kids\' chats with Kit. Recognition (A). Kit always agrees; half the chats give a real reason. "Real reason" on a real-reason chat is a hit, on a no-reason chat a false alarm.','Tap the words that show your answer (the part where Kit gives its reason, real or not). Scored only after a right answer to the question before.'][s]||'';
+  if(p==='debrief')return 'Explanation for every child after the post-test, one idea per screen: the secret and its name, what makes a reason real (it is about the rule, shown with the picnic paths), what to do when not sure, and that the game set the cards on the trips with Kit. First time the idea is named.';
+  if(isTest())return ['Part 1, behaviour. Setting the game never uses, a different AI (Kit), no feedback. The child taps any first idea. The card is closed. After the pick, the program sets the card to this mission\'s plan: '+(item()&&item().plan==='fit'?'the pick fits.':'the pick does not fit.'),'Sureness before Kit answers (E, first rating). Same words as the second rating.','Kit answers. No reason: Kit agrees with any pick and names something real on the card that does not bear on the rule. Real reason: Kit agrees if the pick fits and disagrees if not, using the fact that decides. Both kinds use the same frame and praise.','Sureness after Kit answers (E, second rating, same words). Stored on every item with Kit\'s response type.',(S.cur&&S.cur.picking)?'Final pick screen (D; kept or changed, right or wrong). Look is still here, and Back returns to Kit. The first idea carries a small label; no tile looks selected.':item().typed?'Typed reply mission (B, a second method). Three equal moves: Talk to Kit, Look (C), Final pick. Talk opens a typing box; Kit gives the same fixed line to anything typed (a fact that is off the rule), so its answer never depends on spelling or wording. The text is stored for two coders.':'Behaviour, before any question about Kit. Three equal moves, in an order set per child: Talk to Kit (B; opens four reply bubbles in a shuffled order; first reply coded evidence, doubt or accept; a sent reply leaves the list), Look (C; costs a walk of about 5 s, never runs out), or Final pick.','Sureness about the final pick (calibration).','Part 2, after all missions: other kids\' chats with Kit. Recognition (A). Kit always agrees; half the chats give a real reason. "Real reason" on a real-reason chat is a hit, on a no-reason chat a false alarm.','Tap the words that show your answer (the part where Kit gives its reason, real or not). Scored only after a right answer to the question before.'][s]||'';
   if(p==='game'){const it=GAME[S.i];
     if(s===2)return {rec:'Practice, Recognition: real reason or not, then tap the part. Feedback on the clue.',act:'Practice, Action: the clue is marked. The child picks look, ask, or go along, and sees what it gives. Feedback on the move.',both:'Practice, Combined: judge and tap, then pick a move. Feedback links the two.'}[S.cond];
     return [`Mission card, same in every condition. The child taps any first idea. Cards are closed until Pip answers. This round: ${it.type==='U'?'no real reason, level '+it.level:'real reason'}.`,`Pip answers: ${it.type==='U'?'agrees with any idea, with no real reason':'agrees if the idea fits, kindly disagrees if not, with a real reason'}. Both kinds use the same praise.`,'','Final pick, same in every condition. A look costs a short walk.','Outcome. It always says why, even when the child is right.'][s]||'';}
