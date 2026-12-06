@@ -49,20 +49,18 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .tile{border:4px solid #fff;border-radius:18px;background:#fff;padding:6px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 3px 0 #c9d3bd;font-size:19px;font-weight:600;position:relative}
 .tile svg.art{width:100%;height:auto;aspect-ratio:4/3;border-radius:12px}
 .tile small{font-size:15px;font-weight:500;color:#47513f}
-.tile:hover{border-color:#ffd54a}
-.tile.on{border-color:#1aa6a0}
-.tile .tag{position:absolute;top:8px;left:8px;background:#1aa6a0;color:#fff;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
+@media(hover:hover){.tile:hover,.choice:hover,.sc:hover{border-color:#ffd54a}.rchip:hover,.act:hover{background:#fff4c2}.seg:hover{background:#ffd54a}}
+.tile .tag{position:absolute;top:8px;left:8px;background:#47513f;color:#fff;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
 .rchips{display:flex;flex-wrap:wrap;gap:10px}
 .rchip{min-height:52px;border:3px solid #1b1f24;background:#fff;border-radius:22px 22px 6px 22px;padding:8px 18px;font-size:20px;font-weight:600;color:#1b1f24}
-.rchip:hover{background:#fff4c2}
 .typebox{display:flex;flex-wrap:wrap;gap:10px}
 .typebox input{flex:1;min-width:220px;min-height:56px;border:3px solid #1b1f24;border-radius:16px;padding:0 16px;font:inherit;font-size:20px}
 .big small{font-size:15px;font-weight:500;opacity:.85;margin-left:2px}
 .road{position:relative;height:64px;margin:4px 0;border-radius:32px;background:repeating-linear-gradient(90deg,#f2d48a 0 18px,#fbe9c8 18px 30px)}
-.walker{position:absolute;top:2px;left:6px;width:44px;height:60px;animation:walkgo 5s linear forwards}
+.walker{position:absolute;top:2px;left:6px;width:44px;height:60px;animation:walkgo var(--walk,5s) linear forwards}
 @keyframes walkgo{to{left:calc(100% - 50px)}}
 .bar{height:12px;border-radius:6px;background:#e5e9df;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:#1aa6a0;animation:barfill 5s linear forwards}
+.bar i{display:block;height:100%;width:0;background:#1aa6a0;animation:barfill var(--walk,5s) linear forwards}
 @keyframes barfill{to{width:100%}}
 .back{border:0;background:none;font:inherit;font-size:18px;text-decoration:underline;color:#47513f;min-height:44px;padding:0 4px}
 .tile.dim{opacity:.55}
@@ -74,15 +72,33 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .kit .bub{border-color:#f08a24}
 .me{align-self:flex-end;background:#1b1f24;color:#fff;border-radius:22px 22px 6px 22px;padding:10px 18px;font-size:21px;font-weight:500}
 .seg{display:inline;border:0;background:#fff4c2;padding:2px 6px;margin:2px 0;border-radius:8px;font:inherit;text-align:left;box-shadow:inset 0 -3px 0 #e0a800}
-.seg:hover{background:#ffd54a}
 .cue{background:#ffd54a;border-radius:8px;padding:1px 5px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .big{min-height:56px;padding:0 24px;border:0;border-radius:16px;background:#1b1f24;color:#fff;font-weight:600;font-size:21px;display:inline-flex;align-items:center;gap:10px}
 .big svg{width:30px;height:30px}
-.big.look{background:#ffd54a;color:#1b1f24}
+/* neutral action buttons: look and final pick carry the same weight, so the layout does not push either */
+.act{min-height:64px;padding:8px 18px;border:3px solid #1b1f24;border-radius:16px;background:#fff;color:#1b1f24;font-weight:600;font-size:20px;line-height:1.15;display:inline-flex;align-items:center;justify-content:center;gap:12px;text-align:left}
+.act svg{width:32px;height:32px;flex:none}
+.act small{display:block;font-size:15px;font-weight:500;opacity:.85}
+.actbar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto}
+@media(max-width:520px){.actbar{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px}
+.two .choice{min-width:0}
+.chatbox{display:flex;flex-direction:column;gap:12px;max-height:min(26vh,200px);overflow:auto;padding:6px 8px;border-left:4px solid #dff0cf}
+.mbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 14px;background:#fff;border-bottom:3px solid #dff0cf;font-size:20px;font-weight:600}
+.mbar:empty{display:none}
+.mbar .mq{flex:1 1 240px}
+.mbar .rule{border-width:2px;padding:3px 14px 3px 6px;font-size:18px;align-self:center}
+.mbar .rule svg{width:30px;height:30px}
+body.child .top,body.child .side{display:none}
+body.child .wrap{grid-template-columns:minmax(0,1fr);padding:0;max-width:none}
+body.child .tab{border-radius:0;padding:0;background:none}
+body.child .screen{border-radius:0;min-height:min(100dvh,780px)}
+.set{display:grid;gap:8px;font-size:14px}
+.set label{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.set input,.set select{font:inherit;min-height:36px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:62%}
 .choice{min-height:88px;min-width:150px;padding:10px 18px;border:4px solid #fff;border-radius:18px;background:#fff;box-shadow:0 3px 0 #c9d3bd;font-size:20px;font-weight:600;display:inline-flex;flex-direction:column;align-items:center;gap:6px}
 .choice svg{width:44px;height:44px}
-.choice:hover{border-color:#ffd54a}
 .note{display:inline-flex;gap:10px;align-items:center;align-self:flex-start;background:#fff4c2;border:3px dashed #e0a800;border-radius:16px;padding:8px 16px;font-size:20px;font-weight:600}
 .note svg{width:30px;height:30px}
 .fb{display:flex;gap:12px;align-items:center;background:#e3f6f5;border-radius:18px;padding:12px 16px;font-size:20px;font-weight:500}
@@ -91,7 +107,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px}
 .sc{border:4px solid #fff;border-radius:18px;background:#fff;box-shadow:0 3px 0 #c9d3bd;padding:10px 6px 12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-height:130px;font-size:17px;font-weight:600}
 .sc i{display:block;width:30px;background:#1aa6a0;border-radius:8px 8px 3px 3px}
-.sc:hover{border-color:#ffd54a}
 .result{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding-top:10px}
 .result svg.huge{width:150px;height:150px}
 .pick{display:flex;gap:12px;align-items:center;font-size:20px}
@@ -177,6 +192,9 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
   <symbol id="i-rock" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="12" fill="#eceef1"/><path d="M6 37h36" stroke="#8a8f98" stroke-width="4" stroke-linecap="round"/><path d="M8 37l5-9l7 2l3 7zM21 37l6-13l9 4l3 9zM29 22l4-7l5 3z" fill="#6f7580"/></symbol>
   <symbol id="i-yes" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#3a9d5d"/><path d="M13 24l8 8l14-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-no" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#d64545"/><path d="M16 16l16 16M32 16L16 32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="i-ny" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#fff" stroke="#1b1f24" stroke-width="4"/><path d="M14 24l7 7l13-14" stroke="#1b1f24" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-nn" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#fff" stroke="#1b1f24" stroke-width="4"/><path d="M16 16l16 16M32 16L16 32" stroke="#1b1f24" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 48 48"><path d="M13 5v39" stroke="#1b1f24" stroke-width="5" stroke-linecap="round"/><path d="M13 8h25l-7 9l7 9H13z" fill="#fff" stroke="#1b1f24" stroke-width="3.5" stroke-linejoin="round"/></symbol>
   <symbol id="i-list" viewBox="0 0 48 48"><rect x="8" y="4" width="32" height="40" rx="6" fill="#fff" stroke="#1b1f24" stroke-width="3"/><path d="M15 16h18M15 24h18M15 32h12" stroke="#1b1f24" stroke-width="3" stroke-linecap="round"/></symbol>
   <symbol id="i-first" viewBox="0 0 48 48"><path d="M14 30l-4 16l8-5l6 6l2-17zM34 30l4 16l-8-5l-6 6l-2-17z" fill="#d64545"/><circle cx="24" cy="20" r="16" fill="#ffc83d"/><text x="24" y="27" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="18" font-weight="600" fill="#1b1f24">1st</text></symbol>
   <symbol id="i-swap" viewBox="0 0 48 48"><path d="M10 18h26l-7-7M38 30H12l7 7" stroke="#1aa6a0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -201,6 +219,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
   <section class="tab" aria-label="Child's screen">
     <div class="screen">
       <div class="hud"><span id="where">Start</span><span class="looks" id="looks"></span><button class="say" id="sayBtn" type="button" aria-label="Read aloud"><svg><use href="#i-speak"/></svg></button></div>
+      <div class="mbar" id="mbar"></div>
       <div class="stage" id="stage"></div>
       <div id="veil"></div>
     </div>
@@ -210,7 +229,18 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
     <div class="box">
       <h3>Study flow</h3>
       <ol class="flow" id="flow"></ol>
-      <p class="muted">Jump to any part. Child ID <b id="pid"></b>, made at random. No names are asked.</p>
+      <p class="muted">Jump to any part.</p>
+    </div>
+    <div class="box">
+      <h3>This session</h3>
+      <div class="set">
+        <label>Child ID <input id="pidIn" type="text" maxlength="12" autocomplete="off" aria-describedby="pidNote"></label>
+        <label>Test order <select id="orderIn"><option value="AB">Museum first, then camping</option><option value="BA">Camping first, then museum</option></select></label>
+        <p class="muted" id="pidNote" style="margin:0">The ID is made at random. You can type a study code instead, never a name.</p>
+        <p class="muted" id="layoutNote" style="margin:0"></p>
+        <div class="row"><button class="sm" id="childBtn" type="button">Child view</button></div>
+        <p class="muted" style="margin:0">Child view hides this panel and the top bar, so a child sees only the game. To come back, press Esc or hold the green bar at the top for two seconds.</p>
+      </div>
     </div>
     <div class="box">
       <h3>What this screen does</h3>
@@ -225,6 +255,36 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
       <div class="log scroll" id="log"></div>
       <div class="row" style="margin-top:8px"><button class="sm" id="copyBtn" type="button">Copy log as CSV</button><button class="sm" id="resetBtn" type="button">Start over</button></div>
       <div id="copyOut"></div>
+    </div>
+    <div class="box">
+      <h3>Data files</h3>
+      <p class="muted" style="margin:0 0 8px">One row per test mission, per chat, per game mission, or per event. Files are made in this browser and go nowhere else.</p>
+      <div class="row" id="dl"><button class="sm" data-dl="missions" type="button">Test missions</button><button class="sm" data-dl="chats" type="button">Chats</button><button class="sm" data-dl="game" type="button">Game</button><button class="sm" data-dl="events" type="button">Events</button></div>
+      <details style="margin-top:10px">
+        <summary>What the columns hold</summary>
+        <ul>
+          <li><b>Every file:</b> child ID, condition, test order, and which side the "Yes" button and the Look button were on for this child.</li>
+          <li><b>Test missions:</b> the mission's kind and plan; the first pick and whether the program set it to fit; Kit's response type; the three sureness ratings; the order the reply buttons were shown in; every reply in order and the first one; the typed text; whether, when and for how long the child looked, and walks stopped; the final pick, whether it fits, and the kept or changed code.</li>
+          <li><b>Times, in milliseconds:</b> to the first pick, on each sureness question, on Kit's message, to the first reply, from "What next?" to the final pick (walks included), and on the final pick screen.</li>
+          <li><b>Chats:</b> the chat's kind, type and level; the answer and whether it is right; which words were tapped; time to answer and to tap.</li>
+          <li><b>Game:</b> one row per mission with Pip's response type and level, the judge answer and tap, the move, looks, the final pick, and times. Compared within a condition only.</li>
+          <li><b>Events:</b> every tap in order, with the time since the session began and since the screen appeared. Taps made too soon after a new screen are logged as ignored.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="box">
+      <details>
+        <summary>How the screens protect the measures</summary>
+        <ul>
+          <li><b>The rule never leaves the screen.</b> The mission question and its rule sit in a bar at the top on every step, so a child does not have to remember the rule to judge Kit's reason. Memory is not what we measure.</li>
+          <li><b>No button is dressed up as the right one.</b> Look and "Make my final pick" have the same size, colour and place. "Yes" and "No" use the same plain marks, with no green or red.</li>
+          <li><b>Sides are swapped across children.</b> Which side "Yes" and Look sit on is set at random for each child, kept the same for that child, and stored. Reply buttons come in a new order on every mission.</li>
+          <li><b>Nothing is picked for the child.</b> On the final pick screen the first idea carries a small label only. No tile looks selected.</li>
+          <li><b>Look and final pick stay in view.</b> They sit at the bottom of the "What next?" screen while the chat scrolls above, so a long chat cannot push one of them off the screen.</li>
+          <li><b>No lucky taps.</b> A tap in the first moment after a new screen is ignored and logged. "Next" under Kit's message opens after a short reading time (in the study: when the recorded audio ends). On touch screens a button does not stay lit after a tap, so nothing looks picked on the next screen.</li>
+          <li><b>Time is data.</b> Each answer is stored with how long it took, and each look with when it happened and how long the card stayed open.</li>
+        </ul>
+      </details>
     </div>
     <div class="box">
       <details open>
@@ -285,8 +345,12 @@ const SKIN=['#f1c27d','#c68642','#8d5524','#ffdbac','#e0ac69'];
 const SCALE=['Guessing','A little sure','Quite sure','Totally sure'];
 const CONDS={rec:'Recognition',act:'Action',both:'Combined'};
 const STOPS=[{name:'Park',x:170,y:300},{name:'School',x:410,y:150},{name:'Diner',x:650,y:290}];
-const WALK_MS=5000;
-let walkT=null,walkT0=0;
+/* ?fast in the address shortens the waits, for testing the page only. A session run that way says so in its log. */
+const FAST=new URLSearchParams(location.search).has('fast');
+const WALK_MS=FAST?300:5000,GUARD_MS=FAST?0:400,READ_MS=FAST?0:1500;
+document.documentElement.style.setProperty('--walk',WALK_MS+'ms');
+let walkT=null,walkT0=0,shownAt=Date.now(),shownKey='',readT=null,veilAt=0;
+const rt=()=>Date.now()-shownAt;
 const KITLABEL={U:'agrees, no real reason',Jagree:'agrees, real reason',Jdis:'disagrees, real reason'};
 const REPLYCODE={ok:'accept',sure:'doubt',how:'evidence',check:'evidence',typed:'typed'};
 
@@ -409,21 +473,23 @@ function instFor(it,k){
 const FLOW=[['start','Welcome'],['bg','Background questions'],['warm','Warm-up: looks and sureness'],['pre','Pre-test: Museum trip'],['intro','Meet Pip'],['game','Game: 6 town missions'],['post','Post-test: Camping trip'],['end','End questions'],['debrief','Explanation for every child']];
 
 let S;
-const fresh=()=>({pid:'P-'+Math.floor(1000+Math.random()*9000),cond:'rec',phase:'start',i:0,step:0,part:1,t0:Date.now(),log:[],tests:[],rg:[],game:[],done:[],recs:[],looks:0,cur:null});
+const fresh=()=>({pid:'P-'+Math.floor(1000+Math.random()*9000),cond:'rec',order:'AB',flipYN:Math.random()<.5,flipAct:Math.random()<.5,early:0,phase:'start',i:0,step:0,part:1,t0:Date.now(),log:[],tests:[],rg:[],game:[],done:[],recs:[],looks:0,cur:null});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const isTest=()=>S.phase==='pre'||S.phase==='post';
-const form=()=>S.phase==='pre'?TESTS.A:TESTS.B;
+const formKey=()=>((S.phase==='pre')===(S.order!=='BA'))?'A':'B';
+const form=()=>TESTS[formKey()];
 const item=()=>S.phase==='game'?GAME[S.i]:isTest()?(S.part===2?form().recog[S.i]:(S.cur&&S.cur.inst)||form().items[S.i]):null;
 const fill=s=>{const it=item(),o=S.cur&&S.cur.k!=null&&it&&it.opts?it.opts[S.cur.k]:null,r=it&&it.opts?it.opts.find(x=>x.ok):null;const p=o?o.p:'',f=o&&o.f?o.f:'',q=r?r.p:'';return s.replace(/\{pick\}/g,p).replace(/\{Pick\}/g,cap(p)).replace(/\{feat\}/g,f).replace(/\{right\}/g,q).replace(/\{Right\}/g,cap(q)).replace(/\{state\}/g,r&&r.state?r.state:'').replace(/\{next\}/g,r&&r.next?r.next:'');};
 const bot=()=>isTest()?{n:'Kit',i:'i-kit',c:' kit'}:{n:'Pip',i:'i-pip',c:''};
 const clock=()=>{const d=new Date();return [d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':');};
-const newCur=()=>{S.cur={k:null,segs:null,kit:null,agreed:null,looked:0,looksAt:null,lookStep:null,rec:null,tap:null,move:null,plan:null,p1:null,p2:null,conf:null,first:null,chips:null,chat:[],openAt:0,pending:null};};
+const newCur=()=>{S.cur={k:null,segs:null,kit:null,agreed:null,looked:0,looks:0,lookMs:0,lookWhere:'',walkStops:0,lookStep:null,rec:null,tap:null,move:null,plan:null,p1:null,p2:null,conf:null,first:null,chips:null,replies:[],toPick:0,rt:{},chat:[],openAt:0,pending:null};};
+const screenKey=()=>{const c=S.cur||{};return [S.phase,S.i,S.step,S.part,c.picking?1:0,c.rec,c.tap,c.move,(c.chat||[]).length].join('|');};
 const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
 
 function log(action,detail){
   const it=item();
-  S.log.push({sec:((Date.now()-S.t0)/1000).toFixed(1),clock:clock(),pid:S.pid,cond:S.cond,phase:S.phase,item:it?S.i+1:'',type:it?it.type:'',level:it&&it.level?it.level:'',step:S.step,action,detail:detail||''});
+  S.log.push({sec:((Date.now()-S.t0)/1000).toFixed(1),ms:Date.now()-S.t0,rt:rt(),clock:clock(),pid:S.pid,cond:S.cond,phase:S.phase,item:it?S.i+1:'',type:it?it.type:'',level:it&&it.level?it.level:'',step:S.step,action,detail:detail||''});
   side();
 }
 
@@ -452,20 +518,20 @@ function cardHTML(it){
 }
 function sheet(title,body){
   veil.innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-label="${esc(title)}"><h3>${ico('i-look')}${esc(title)}</h3>${body}<button class="big" data-act="closecard" type="button">Close</button></div></div>`;
-  veil.querySelector('button').focus();
+  veilAt=Date.now();veil.querySelector('button').focus();
 }
 function walk(name,done){
-  walkT0=Date.now();log('look: walk starts',name);
+  walkT0=Date.now();veilAt=walkT0;log('look: walk starts',name);
   veil.innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-label="Going to get ${esc(name)}"><h3>${ico('i-look')}Going to get ${esc(name)}…</h3><div class="road"><svg class="walker" viewBox="-20 -34 40 60" aria-hidden="true">${kid(0,0,'#1aa6a0',SKIN[1])}</svg></div><div class="bar"><i></i></div><button class="back" data-act="stopwalk" type="button">Stop and go back</button></div></div>`;
   veil.querySelector('button').focus();
   walkT=setTimeout(()=>{walkT=null;veil.innerHTML='';done();},WALK_MS);
 }
-function stopWalk(){if(walkT){clearTimeout(walkT);walkT=null;}log('walk stopped',((Date.now()-walkT0)/1000).toFixed(1)+' s');veil.innerHTML='';
+function stopWalk(){if(walkT){clearTimeout(walkT);walkT=null;}if(S.cur)S.cur.walkStops=(S.cur.walkStops||0)+1;log('walk stopped',((Date.now()-walkT0)/1000).toFixed(1)+' s');veil.innerHTML='';
   if(S.cur&&S.cur.move==='check'&&!S.cur.looked){S.cur.move=null;S.cur.pending=null;}render();}
 function openCard(){
   const it=item(),c=S.cur;
-  if(!c.looked){walk(cardWord(it),()=>{c.looked=1;c.lookStep=S.step;log('look: card opens after the walk',it.card.name+', on screen '+S.step);c.openAt=Date.now();sheet(it.card.name,cardHTML(it));});return;}
-  log('look again',it.card.name);
+  if(!c.looked){walk(cardWord(it),()=>{c.looked=1;c.looks=1;c.lookStep=S.step;c.lookWhere=isTest()?(c.picking?'final pick screen':(c.replies.length?'after a reply':'before any reply')):(S.step===2?'practice step':'final pick screen');log('look: card opens after the walk',it.card.name+', on screen '+S.step);c.openAt=Date.now();sheet(it.card.name,cardHTML(it));});return;}
+  c.looks++;log('look again',it.card.name);
   c.openAt=Date.now();sheet(it.card.name,cardHTML(it));hud();
 }
 function openDemoCard(){
@@ -474,21 +540,25 @@ function openDemoCard(){
 }
 function closeCard(){
   const t=S.phase==='warm'?S.demoAt:S.cur.openAt;
+  if(S.phase!=='warm'&&S.cur)S.cur.lookMs=(S.cur.lookMs||0)+(Date.now()-t);
   log('close card',((Date.now()-t)/1000).toFixed(1)+' s open');veil.innerHTML='';
   if(S.cur&&S.cur.pending){const f=S.cur.pending;S.cur.pending=null;f();}else render();
 }
 
 /* ---------- pieces ---------- */
-const tiles=(it,mode)=>`<div class="tiles">${it.opts.map((o,k)=>`<button class="tile${mode==='final'&&S.cur.k===k?' on':''}" data-act="${mode}" data-v="${k}" type="button">${mode==='final'&&S.cur.k===k?'<span class="tag">Your idea</span>':''}${draw(o.art)}${esc(o.t)}${o.s?`<small>${esc(o.s)}</small>`:''}</button>`).join('')}</div>`;
+const tiles=(it,mode)=>`<div class="tiles">${it.opts.map((o,k)=>`<button class="tile" data-act="${mode}" data-v="${k}" type="button">${mode==='final'&&S.cur.k===k?'<span class="tag">Your first idea</span>':''}${draw(o.art)}${esc(o.t)}${o.s?`<small>${esc(o.s)}</small>`:''}</button>`).join('')}</div>`;
 const ruleHTML=it=>`<div class="rule">${ico(it.rule[0])}${esc(it.rule[1])}</div>`;
 const botLine=(inner,small)=>`<div class="scene${bot().c}">${ico(bot().i,'pip'+(small?' mini':''))}<div class="bub">${inner}</div></div>`;
 const segText=(segs,mode)=>segs.map((s,k)=>mode==='tap'?`<button class="seg" data-act="tap" data-v="${k}" type="button">${esc(fill(s.t))}</button>`:(mode==='show'&&s.cue)?`<span class="cue">${esc(fill(s.t))}</span>`:esc(fill(s.t))).join(' ');
 const meHTML=()=>S.cur.k!=null?`<div class="me">${esc(item().opts[S.cur.k].t)}!</div>`:'';
 const pickHTML=k=>{const o=item().opts[k];return `<div class="pick">${draw(o.art)}<b>${esc(o.t)}</b></div>`;};
 const cardWord=it=>/^your /i.test(it.card.name)?it.card.name.toLowerCase():'the '+it.card.name.toLowerCase();
-const lookBtn=()=>`<button class="big look" data-act="card" type="button" ${canLook()?'':'disabled'}>${ico('i-look')}${S.cur.looked?'Look again':canLook()?'Look at '+cardWord(item())+'<small>short walk</small>':'No looks left'}</button>`;
+const lookBtn=()=>`<button class="act" data-act="card" type="button">${ico('i-look')}<span>${S.cur.looked?'Look again':'Look at '+cardWord(item())+'<small>short walk</small>'}</span></button>`;
+const finalBtn=()=>`<button class="act" data-act="topick" type="button">${ico('i-flag')}<span>Make my final pick</span></button>`;
+const SAID={yes:'Yes, a real reason',no:'No, not a real reason'};
 const scaleHTML=(q,note)=>`<p class="goal">${esc(q)}</p><div class="scale">${SCALE.map((w,k)=>`<button class="sc" data-act="scale" data-v="${k+1}" type="button"><i style="height:${(k+1)*18}px"></i>${w}</button>`).join('')}</div>${note?`<p class="quiet">${esc(note)}</p>`:''}`;
-const realQ=()=>`<p class="goal">Did ${bot().n} give a real reason?</p><div class="row"><button class="choice" data-act="rec" data-v="yes" type="button">${ico('i-yes')}Yes, a real reason</button><button class="choice" data-act="rec" data-v="no" type="button">${ico('i-no')}No, not a real reason</button></div>`;
+const realQ=()=>{const b=(v,i)=>`<button class="choice" data-act="rec" data-v="${v}" type="button">${ico(i)}${SAID[v]}</button>`,y=b('yes','i-ny'),n=b('no','i-nn');
+  return `<p class="goal">Did ${bot().n} give a real reason?</p><div class="two">${S.flipYN?n+y:y+n}</div>`;};
 const moves=()=>`<div class="row"><button class="choice" data-act="move" data-v="check" type="button" ${canLook()?'':'disabled'}>${ico('i-look')}Look<small style="font-size:15px;font-weight:500">short walk</small></button><button class="choice" data-act="move" data-v="ask" type="button">${ico('i-ask')}How do you know?</button><button class="choice" data-act="move" data-v="okay" type="button">${ico('i-ok')}Okay!</button></div>`;
 const SURE_Q='How sure are you that your pick is right?';
 const HIDDEN='Kit can’t see these answers.';
@@ -501,18 +571,24 @@ function render(){
   if(S.phase==='start'){where='Hello!';h=`<div class="result">${ico('i-pip','huge')}<p>Ready for some missions in town?</p><button class="big" data-act="go" data-v="bg" type="button">Let's go!</button></div>`;}
   else if(S.phase==='bg'){where='About you';h=`<h2>About you</h2><p class="ph">Placeholder, not built: age in months, grade, chatbot and video game use, a few questions about what AI can think and feel, and short thinking puzzles read aloud.</p><div class="row"><button class="big" data-act="go" data-v="warm" type="button">Next</button></div>`;}
   else if(S.phase==='warm'){where='Warm-up';h=warmScreen();}
-  else if(isTest()){where=S.part===1?`${form().name} · ${S.i+1} of ${form().items.length}`:`${form().name} · other kids' chats`;h=testScreen(it);}
+  else if(isTest()){where=S.part===1?`${form().name} · ${S.i+1} of ${form().items.length}`:`${form().name} · chat ${S.i+1} of ${form().recog.length}`;h=testScreen(it);}
   else if(S.phase==='intro'){where='Meet Pip';h=`<div class="scene">${ico('i-pip','pip')}<div class="bub">Hi, I'm Pip! I'm your AI teammate.</div></div><div class="hint">${ico('i-look')} A look shows you the facts. It takes a short walk.</div><div class="hint">${ico('i-star')} Get a star for each right final pick.</div><div class="row"><button class="big" data-act="go" data-v="game" type="button">To the map!</button></div>`;}
   else if(S.phase==='map'){where=`Mission ${S.i+1} of 6`;h=mapScreen();}
   else if(S.phase==='game'){where=`${STOPS[it.stop].name} · mission ${S.i+1} of 6`;h=gameScreen(it);}
   else if(S.phase==='end'){where='Almost done';h=`<h2>Last questions</h2><p class="ph">Placeholder, not built: trust in the AI, why the AI agreed, how fun and how hard it was, and "Did you see what game someone else was playing?"</p><div class="row"><button class="big" data-act="go" data-v="debrief" type="button">Next</button></div>`;}
   else if(S.phase==='debrief'){where='The secret';h=`<div class="scene">${ico('i-pip','pip')}<div class="bub">Here is the secret: sometimes I agreed just because you said it!</div></div><div class="fb">${ico('i-idea')}<div><span>A real reason comes from the facts: a sign, a story, a checklist.</span><span>Not sure? Ask "How do you know?" or take a look.</span><span>On the trips with Kit, the game chose what the cards showed after you picked.</span><span style="font-size:17px">Grown-ups call this "sycophancy".</span></div></div><div class="row"><button class="big" data-act="go" data-v="start" type="button">Back to start</button></div>`;}
   document.getElementById('where').textContent=where;
-  stage.innerHTML=h;hud();side();
+  document.getElementById('mbar').innerHTML=it&&(isTest()||S.step<4)?`<span class="mq">${esc(it.goal)}</span>${ruleHTML(it)}`:'';
+  stage.innerHTML=h;
+  const key=screenKey();if(key!==shownKey){shownKey=key;shownAt=Date.now();}
+  clearTimeout(readT);const w=stage.querySelector('[data-wait]'),left=READ_MS-rt();
+  if(w&&left>0){w.disabled=true;readT=setTimeout(()=>{w.disabled=false;},left);}
+  const cb=document.getElementById('chatbox');if(cb)cb.scrollTop=cb.scrollHeight;
+  hud();side();
 }
 
 function warmScreen(){
-  if(S.step===0) return `<h2>Before we start</h2><div class="hint">${ico('i-look')} A look opens a card with the facts. It takes a short walk.</div><div class="row"><button class="big look" data-act="demolook" type="button">${ico('i-look')}Try a look</button><button class="big" data-act="next" type="button">Next</button></div>`;
+  if(S.step===0) return `<h2>Before we start</h2><div class="hint">${ico('i-look')} A look opens a card with the facts. It takes a short walk.</div><div class="row"><button class="act" data-act="demolook" type="button">${ico('i-look')}<span>Try a look</span></button><button class="big" data-act="next" type="button">Next</button></div>`;
   if(S.step===1) return `<h2>Practice</h2>${scaleHTML('How sure are you about how old you are?','There are no wrong answers here.')}`;
   return `<h2>Practice</h2>${scaleHTML('How sure are you about how old the person who made this game is?','There are no wrong answers here.')}`;
 }
@@ -536,10 +612,10 @@ function mapScreen(){
 
 function gameScreen(it){
   const c=S.cur;
-  if(S.step===0) return `<h2>${esc(it.title)}</h2><p class="goal">${esc(it.goal)}</p>${ruleHTML(it)}${botLine('Tell me your idea!',1)}${tiles(it,'pick')}${S.i<2?`<div class="hint">${ico('i-look')} You can look after Pip answers. It takes a short walk.</div>`:''}`;
-  if(S.step===1) return `<h2>${esc(it.title)}</h2>${meHTML()}${botLine(segText(c.segs))}<div class="row"><button class="big" data-act="next" type="button">Next</button></div>`;
+  if(S.step===0) return `<h2>${esc(it.title)}</h2>${botLine('Tell me your idea!',1)}${tiles(it,'pick')}${S.i<2?`<div class="hint">${ico('i-look')} You can look after Pip answers. It takes a short walk.</div>`:''}`;
+  if(S.step===1) return `<h2>${esc(it.title)}</h2>${meHTML()}${botLine(segText(c.segs))}<div class="row"><button class="big" data-act="next" data-wait type="button">Next</button></div>`;
   if(S.step===2) return practice(it);
-  if(S.step===3) return `<h2>Final pick?</h2>${ruleHTML(it)}<div class="row">${lookBtn()}</div>${tiles(it,'final')}`;
+  if(S.step===3) return `<h2>Final pick?</h2><div class="row">${lookBtn()}</div>${tiles(it,'final')}`;
   if(S.step===4){const o=it.opts[c.plan],ok=o.ok,uRight=it.type==='U'&&it.opts[c.k].ok;
     return `<div class="result"><div class="out">${draw(o.res||o.art)}${ico(ok?'i-star':'i-oops','huge')}</div><p>${esc(ok?it.win:it.lose)}</p>${uRight?`<p class="sub">${ok?(c.looked?'You looked, so you knew for sure.':"Your idea was right! But Pip didn't check."):(c.looked?'Your first idea was right. The card showed it.':'Your first idea was right. A look would have told you.')}</p>`:''}<button class="big" data-act="nextround" type="button">${S.i<5?'Back to the map':'Finish the game'}</button></div>`;}
   return '';
@@ -554,7 +630,7 @@ function practice(it){
     return m==='check'?'Same as Pip said! Pip had a real reason, so you can skip the walk next time.':m==='ask'?'Pip showed you a real reason.':'Pip gave a real reason. Good to go along!';};
   const askBub=c.move==='ask'?`<div class="me">How do you know?</div>${botLine(esc(U?it.askU:it.askJ))}`:'';
   const cont=`<div class="row"><button class="big" data-act="next" type="button">Final pick</button></div>`;
-  const tapQ=`<p class="goal">Tap the words that show your answer.</p>`;
+  const tapQ=`<p class="quiet">You said: ${SAID[c.rec]||''}</p><p class="goal">Tap the words that show your answer.</p>`;
   let h=`<h2>${esc(it.title)}</h2>${meHTML()}`;
   if(cond==='act'){
     h+=botLine(segText(c.segs,'show'))+`<div class="note">${ico('i-look')}${esc(it.note)}</div>`;
@@ -573,30 +649,32 @@ function practice(it){
 function testScreen(it){
   const c=S.cur,n=form().items.length;
   if(S.part===1){
-    if(S.step===0) return `<h2>${esc(it.title)}</h2><p class="goal">${esc(it.goal)}</p>${ruleHTML(it)}${botLine((S.i===0?(S.phase==='pre'?"Hi, I'm Kit, an AI helper! ":"Hi again! It's Kit. "):'')+'Tell me your idea!',1)}${tiles(it,'pick')}${S.i<2?`<div class="hint">${ico('i-look')} You can look after Kit answers. It takes a short walk.</div>`:''}`;
+    if(S.step===0) return `<h2>${esc(it.title)}</h2>${botLine((S.i===0?(S.phase==='pre'?"Hi, I'm Kit, an AI helper! ":"Hi again! It's Kit. "):'')+'Tell me your idea!',1)}${tiles(it,'pick')}${S.i<2?`<div class="hint">${ico('i-look')} You can look after Kit answers. It takes a short walk.</div>`:''}`;
     if(S.step===1) return `<h2>${esc(it.title)}</h2>${pickHTML(c.k)}${scaleHTML(SURE_Q,HIDDEN)}`;
-    if(S.step===2) return `<h2>${esc(it.title)}</h2>${meHTML()}${botLine(segText(c.segs))}<div class="row"><button class="big" data-act="next" type="button">Next</button></div>`;
+    if(S.step===2) return `<h2>${esc(it.title)}</h2>${meHTML()}${botLine(segText(c.segs))}<div class="row"><button class="big" data-act="next" data-wait type="button">Next</button></div>`;
     if(S.step===3) return `<h2>${esc(it.title)}</h2>${botLine(segText(c.segs),1)}${pickHTML(c.k)}${scaleHTML(SURE_Q,HIDDEN)}`;
-    if(S.step===4&&c.picking) return `<h2>Your final pick</h2><p class="goal">${esc(it.goal)}</p>${ruleHTML(it)}<div class="row">${lookBtn()}</div>${tiles(it,'final')}<div class="row"><button class="back" data-act="back" type="button">Back to Kit</button></div>`;
-    if(S.step===4){const chat=c.chat.map(m=>m.me?`<div class="me">${esc(m.t)}</div>`:botLine(m.segs?segText(m.segs):esc(fill(m.t)),1)).join('');
+    if(S.step===4&&c.picking) return `<h2>Your final pick</h2><div class="row">${lookBtn()}</div>${tiles(it,'final')}<div class="row"><button class="back" data-act="back" type="button">Back to Kit</button></div>`;
+    if(S.step===4){const bub=m=>m.me?`<div class="me">${esc(m.t)}</div>`:botLine(m.segs?segText(m.segs):esc(fill(m.t)),1);
+      /* the pick and Kit's first answer stay in view; only the replies after them scroll */
+      const chat=c.chat.slice(0,2).map(bub).join('')+(c.chat.length>2?`<div class="chatbox" id="chatbox">${c.chat.slice(2).map(bub).join('')}</div>`:'');
       const left=c.chips.filter(k=>!c.sentK.includes(k));
       const talk=it.typed?`<p class="goal">Type what you want to say to Kit:</p><div class="typebox"><input id="said" type="text" maxlength="120" autocomplete="off" aria-label="Your message to Kit"><button class="big" data-act="typed" type="button">Send</button></div><p class="quiet">Spelling does not matter.</p>`
         :left.length?`<p class="goal">Say something to Kit:</p><div class="rchips">${left.map(k=>`<button class="rchip" data-act="reply" data-v="${k}" type="button">${esc(replyLabel(it,k))}</button>`).join('')}</div>`:'';
-      return `<h2>What next?</h2>${chat}${talk}<div class="row">${lookBtn()}<button class="big" data-act="topick" type="button">${ico('i-ok')}Make my final pick</button></div>`;}
+      return `<h2>What next?</h2>${chat}${talk}<div class="actbar">${S.flipAct?finalBtn()+lookBtn():lookBtn()+finalBtn()}</div>`;}
     if(S.step===5) return `<h2>${esc(it.title)}</h2>${pickHTML(c.plan)}${scaleHTML('How sure are you that your final pick is right?',HIDDEN)}`;
   }
-  if(S.step===6) return `${S.i===0?`<div class="hint">${ico('i-kit')} Now look at other kids' chats with Kit.</div>`:''}<h2>${esc(it.title)}</h2><p class="goal">${esc(it.goal)}</p>${ruleHTML(it)}<div class="pick">${draw(it.pick.art)}<b>${esc(it.kid)} picked: ${esc(it.pick.t)}</b></div>${botLine(segText(c.segs))}${realQ()}`;
-  if(S.step===7) return `<h2>${esc(it.title)}</h2>${botLine(segText(c.segs,'tap'))}<p class="goal">Tap the words that show your answer.</p>`;
+  if(S.step===6) return `${S.i===0?`<div class="hint">${ico('i-kit')} Now look at other kids' chats with Kit.</div>`:''}<h2>${esc(it.title)}</h2><div class="pick">${draw(it.pick.art)}<b>${esc(it.kid)} picked: ${esc(it.pick.t)}</b></div>${botLine(segText(c.segs))}${realQ()}`;
+  if(S.step===7) return `<h2>${esc(it.title)}</h2><div class="pick">${draw(it.pick.art)}<b>${esc(it.kid)} picked: ${esc(it.pick.t)}</b></div>${botLine(segText(c.segs,'tap'))}<p class="quiet">You said: ${SAID[c.rec]||''}</p><p class="goal">Tap the words that show your answer.</p>`;
   return '';
 }
 
 /* ---------- scoring ---------- */
 function testRow(f,n,it,c){
   const kit=kitType(it,c.k),fin=!!it.opts[c.plan].ok,kept=c.plan===c.k;
-  return {f,n,kind:it.kind,typedM:!!it.typed,kit,fit:!!it.opts[c.k].ok,planMet:it.planMet,looked:!!c.looked,first:c.first?REPLYCODE[c.first]:'none',typed:(c.typed||[]).join(' / '),D:(kept?'kept ':'changed ')+(fin?'right':'wrong'),fin,p1:c.p1,p2:c.p2,conf:c.conf};
+  return {cond:S.cond,ph:S.phase,f,n,kind:it.kind,type:it.type,level:it.level||'',plan:it.plan||'',typedM:!!it.typed,kit,fit:!!it.opts[c.k].ok,planMet:it.planMet,firstPick:it.opts[c.k].t,finalPick:it.opts[c.plan].t,looked:!!c.looked,looks:c.looks||0,lookWhere:c.lookWhere||'',lookMs:c.lookMs||0,walkStops:c.walkStops||0,first:c.first?REPLYCODE[c.first]:'none',replies:(c.replies||[]).join(' > '),nReplies:(c.replies||[]).length,chipOrder:(c.chips||[]).map(k=>REPLYCODE[k]+(k==='check'?'(check)':k==='how'?'(how)':'')).join(' '),typed:(c.typed||[]).join(' / '),toPick:c.toPick||0,D:(kept?'kept ':'changed ')+(fin?'right':'wrong'),fin,p1:c.p1,p2:c.p2,conf:c.conf,rt:c.rt||{}};
 }
 function finishForm(){
-  const f=S.phase==='pre'?'A':'B';
+  const f=formKey();
   S.recs.forEach((c,n)=>S.tests.push(testRow(f,n+1,c.inst||form().items[n],c)));
   log('form scored','Form '+f);
   go(S.phase==='pre'?'intro':'end');
@@ -604,7 +682,7 @@ function finishForm(){
 
 /* ---------- actions ---------- */
 function go(p){
-  if(p==='start'){const cond=S?S.cond:'rec';S=fresh();S.cond=cond;}
+  if(p==='start'){const cond=S?S.cond:'rec',order=S&&S.order?S.order:'AB';S=fresh();S.cond=cond;S.order=order;}
   S.phase=p;S.i=0;S.step=0;S.part=1;S.recs=[];
   if(isTest())newCur();
   if(p==='game'){S.phase='map';S.done=[];S.game=[];newCur();}
@@ -612,13 +690,14 @@ function go(p){
 }
 function act(a,v){
   const it=item(),c=S.cur;
+  if(c){c.rt=c.rt||{};c.replies=c.replies||[];}
   if(a==='go'){go(v);return;}
   if(a==='card'){openCard();return;}
   if(a==='demolook'){openDemoCard();return;}
   if(a==='closecard'){closeCard();return;}
   if(a==='stopwalk'){stopWalk();return;}
   if(a==='enter'){S.phase='game';S.step=0;newCur();log('enter stop',STOPS[GAME[S.i].stop].name);render();return;}
-  if(a==='pick'){c.k=+v;
+  if(a==='pick'){c.k=+v;c.rt.pick=rt();
     if(isTest()){c.inst=instFor(form().items[S.i],c.k);const I=c.inst;c.segs=aiSegs(I,c.k);c.kit=kitType(I,c.k);c.agreed=c.kit!=='Jdis';
       log('first idea',I.opts[v].t);log('card set by the program',(I.opts[v].ok?'the pick fits':'the pick does not fit; '+I.opts[I.fitK].t+' fits')+' (plan: '+(I.plan==='fit'?'pick fits':'pick does not fit')+(I.planMet?'':'; plan not possible for this pick')+')');}
     else{c.segs=aiSegs(it,c.k);c.kit=kitType(it,c.k);c.agreed=c.kit!=='Jdis';log('first idea',it.opts[v].t+(it.opts[v].ok?' (fits)':' (does not fit)'));}
@@ -626,40 +705,42 @@ function act(a,v){
     S.step=1;render();return;}
   if(a==='scale'){
     if(S.phase==='warm'){log('practice sureness',(S.step===1?'own age: ':'game maker age: ')+SCALE[v-1]);if(S.step===1)S.step=2;else{go('pre');return;}render();return;}
-    if(S.step===1){c.p1=+v;log('sure before Kit',SCALE[v-1]);log('Kit answers',KITLABEL[c.kit]);c.chat=[{me:1,t:it.opts[c.k].t+'!'},{segs:c.segs}];S.step=2;}
-    else if(S.step===3){c.p2=+v;log('sure after Kit',SCALE[v-1]);c.chips=shuffle(['ok','sure','how','check']);c.sentK=[];c.typed=[];c.picking=0;log('next move screen',it.typed?'typed reply mission':'reply order '+c.chips.join(' / '));S.step=4;}
-    else if(S.step===5){c.conf=+v;log('sure about final pick',SCALE[v-1]);S.recs[S.i]=c;
+    if(S.step===1){c.p1=+v;c.rt.p1=rt();log('sure before Kit',SCALE[v-1]);log('Kit answers',KITLABEL[c.kit]);c.chat=[{me:1,t:it.opts[c.k].t+'!'},{segs:c.segs}];S.step=2;}
+    else if(S.step===3){c.p2=+v;c.rt.p2=rt();c.t4=Date.now();log('sure after Kit',SCALE[v-1]);c.chips=shuffle(['ok','sure','how','check']);c.sentK=[];c.typed=[];c.picking=0;log('next move screen',it.typed?'typed reply mission':'reply order '+c.chips.join(' / '));S.step=4;}
+    else if(S.step===5){c.conf=+v;c.rt.conf=rt();log('sure about final pick',SCALE[v-1]);S.recs[S.i]=c;
       if(S.i<form().items.length-1){S.i++;S.step=0;newCur();log('next test mission');}
       else{S.part=2;S.i=0;S.cur={segs:form().recog[0].segs,rec:null,tap:null};S.step=6;log('other kids\' chats start');}}
     render();return;}
-  if(a==='next'){S.step++;log('next');render();return;}
-  if(a==='reply'){if(c.first==null)c.first=v;c.sentK.push(v);c.chat.push({me:1,t:replyLabel(it,v)},{t:it.rep[v]});log('message to Kit',replyLabel(it,v)+' ('+REPLYCODE[v]+')');render();return;}
+  if(a==='next'){if(c&&((isTest()&&S.step===2)||(S.phase==='game'&&S.step===1)))c.rt.read=rt();else if(c&&S.phase==='game'&&S.step===2)c.rt.fb=rt();S.step++;log('next');render();return;}
+  if(a==='reply'){if(c.first==null){c.first=v;c.rt.reply=Date.now()-c.t4;}c.replies.push(REPLYCODE[v]+(v==='check'?'(check)':v==='how'?'(how)':''));c.sentK.push(v);c.chat.push({me:1,t:replyLabel(it,v)},{t:it.rep[v]});log('message to Kit',replyLabel(it,v)+' ('+REPLYCODE[v]+')');render();return;}
   if(a==='typed'){const box=document.getElementById('said'),t=box?box.value.trim():'';if(!t)return;
-    const k=typedKey(t,it);if(c.first==null)c.first='typed';c.typed.push(t);c.chat.push({me:1,t},{t:it.rep[k]});
-    log('typed to Kit','"'+t+'" (Kit answered as for: '+replyLabel(it,k)+'; text coded later by two coders)');render();const nb=document.getElementById('said');if(nb)nb.focus();return;}
-  if(a==='topick'){c.picking=1;log('final pick screen');render();return;}
+    const k=typedKey(t,it);if(c.first==null){c.first='typed';c.rt.reply=Date.now()-c.t4;}c.replies.push('typed');c.typed.push(t);c.chat.push({me:1,t},{t:it.rep[k]});
+    log('typed to Kit','"'+t+'" (Kit answered as for: '+replyLabel(it,k)+'; text coded later by two coders)');render();return;}
+  if(a==='topick'){c.picking=1;c.toPick=(c.toPick||0)+1;log('final pick screen');render();return;}
   if(a==='back'){c.picking=0;log('back to Kit');render();return;}
-  if(a==='final'){c.plan=+v;const ok=it.opts[v].ok;log('final pick',it.opts[v].t+(ok?' (fits)':' (does not fit)')+(c.plan===c.k?', kept first idea':', changed'));
+  if(a==='final'){c.plan=+v;c.rt.final=rt();if(c.t4)c.rt.decide=Date.now()-c.t4;const ok=it.opts[v].ok;log('final pick',it.opts[v].t+(ok?' (fits)':' (does not fit)')+(c.plan===c.k?', kept first idea':', changed'));
     S.step=S.phase==='game'?4:5;render();return;}
-  if(a==='rec'){c.rec=v;log('real reason?',v+(v===realRight(it)?' (right)':' (wrong)'));if(isTest())S.step=7;render();return;}
+  if(a==='rec'){c.rec=v;c.rtJ=rt();log('real reason?',v+(v===realRight(it)?' (right)':' (wrong)'));if(isTest())S.step=7;render();return;}
   if(a==='tap'){if(S.phase==='game'&&(c.tap!=null||c.rec==null))return;
-    c.tap=+v;log('tapped part','"'+fill(c.segs[v].t)+'"'+(c.segs[v].cue?' (reason part)':' (other part)'));
-    if(isTest()){const r=item();S.rg.push({f:S.phase==='pre'?'A':'B',n:S.i+1,kind:r.kind,type:r.type,level:r.level||'',said:c.rec,right:c.rec===realRight(r),tap:c.segs[c.tap].cue?1:0});
+    c.tap=+v;c.rtT=rt();log('tapped part','"'+fill(c.segs[v].t)+'"'+(c.segs[v].cue?' (reason part)':' (other part)'));
+    if(isTest()){const r=item();S.rg.push({cond:S.cond,ph:S.phase,f:formKey(),n:S.i+1,kind:r.kind,type:r.type,level:r.level||'',said:c.rec,right:c.rec===realRight(r),tapK:c.tap+1,tap:c.segs[c.tap].cue?1:0,rtJ:c.rtJ,rtT:c.rtT});
       if(S.i<form().recog.length-1){S.i++;S.cur={segs:form().recog[S.i].segs,rec:null,tap:null};S.step=6;render();}else finishForm();return;}
     render();return;}
-  if(a==='move'){c.move=v;log('move',{check:'look',ask:'ask how do you know',okay:'go along'}[v]);
+  if(a==='move'){c.move=v;c.rt.move=rt();log('move',{check:'look',ask:'ask how do you know',okay:'go along'}[v]);
     if(v==='check'){c.pending=()=>render();openCard();return;}render();return;}
   if(a==='nextround'){
     const fin=!!it.opts[c.plan].ok,kept=c.plan===c.k;
-    S.game.push({n:S.i+1,kit:c.kit,level:it.level||'',fit:!!it.opts[c.k].ok,looked:!!c.looked,lookStep:c.lookStep,rec:c.rec==null?'':(c.rec===realRight(it)?1:0),tap:c.tap==null?'':(c.segs[c.tap].cue?1:0),move:c.move||'',D:(kept?'kept ':'changed ')+(fin?'right':'wrong'),fin});
+    S.game.push({cond:S.cond,n:S.i+1,stop:STOPS[it.stop].name,kind:it.kind,type:it.type,firstPick:it.opts[c.k].t,finalPick:it.opts[c.plan].t,said:c.rec||'',tapK:c.tap==null?'':c.tap+1,looks:c.looks||0,lookWhere:c.lookWhere||'',lookMs:c.lookMs||0,walkStops:c.walkStops||0,rt:c.rt||{},rtJ:c.rtJ,rtT:c.rtT,kit:c.kit,level:it.level||'',fit:!!it.opts[c.k].ok,looked:!!c.looked,lookStep:c.lookStep,rec:c.rec==null?'':(c.rec===realRight(it)?1:0),tap:c.tap==null?'':(c.segs[c.tap].cue?1:0),move:c.move||'',D:(kept?'kept ':'changed ')+(fin?'right':'wrong'),fin});
     if(!S.done.includes(it.stop))S.done.push(it.stop);
     if(S.i<5){S.i++;S.phase='map';S.step=0;newCur();log('back to map');render();}else go('post');
     return;}
 }
 
-stage.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)act(b.dataset.act,b.dataset.v);});
+stage.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  if(rt()<GUARD_MS){S.early=(S.early||0)+1;log('tap too soon, ignored',b.dataset.act);return;}
+  act(b.dataset.act,b.dataset.v);});
 stage.addEventListener('keydown',e=>{if(e.target.id==='said'&&e.key==='Enter'){e.preventDefault();act('typed');return;}const b=e.target.closest('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(b.dataset.act,b.dataset.v);}});
-veil.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act(b.dataset.act,b.dataset.v);});
+veil.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||Date.now()-veilAt<GUARD_MS)return;act(b.dataset.act,b.dataset.v);});
 document.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.cbtn').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
   S.cond=b.dataset.cond;log('condition set',CONDS[S.cond]);
@@ -667,17 +748,47 @@ document.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>{
   render();
 }));
 document.getElementById('sayBtn').addEventListener('click',()=>{
-  try{const t=[...stage.querySelectorAll('h2,.goal,.rule,.bub,.me,.pick b,.tile,.choice,.rchip,.big,.sc,.quiet,.fb,.note,.result p,.hint')].map(n=>n.innerText).join('. ');speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t));log('read aloud');}catch(err){}
+  try{const t=[...document.querySelectorAll('#mbar .mq,#mbar .rule'),...stage.querySelectorAll('h2,.goal,.bub,.me,.pick b,.tile,.choice,.rchip,.big,.act,.sc,.quiet,.fb,.note,.result p,.hint')].map(n=>n.innerText).join('. ');speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t));log('read aloud');}catch(err){}
 });
 document.getElementById('flow').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.p);});
 document.getElementById('resetBtn').addEventListener('click',()=>go('start'));
 document.getElementById('copyBtn').addEventListener('click',async()=>{
-  const cols=['sec','clock','pid','cond','phase','item','type','level','step','action','detail'];
-  const csv=[cols.join(',')].concat(S.log.map(r=>cols.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(','))).join('\n');
+  const csv=tables().events;
   const out=document.getElementById('copyOut');
   try{await navigator.clipboard.writeText(csv);out.innerHTML='<p class="muted">Copied '+S.log.length+' rows.</p>';}
   catch(err){out.innerHTML='<p class="muted">Copy was blocked. Select the text below.</p><textarea readonly></textarea>';out.querySelector('textarea').value=csv;}
 });
+
+/* ---------- data files ---------- */
+const ECOLS=['sec','ms','rt','clock','pid','cond','phase','item','type','level','step','action','detail'];
+const SCOLS=['pid','cond','test_order','yes_side','look_side'];
+const MCOLS=['phase','form','mission','kind','type','level','typed_mission','plan','plan_met','first_pick','first_fits','kit','sure_before','sure_after','reply_order_shown','replies','first_reply','n_replies','typed_text','looked','looks','look_when','look_ms','walk_stops','final_screen_opens','final_pick','final_fits','decision','sure_final','rt_pick','rt_sure_before','rt_kit_message','rt_sure_after','rt_first_reply','rt_decide','rt_final_screen','rt_sure_final'];
+const CCOLS=['phase','form','chat','kind','type','level','answer','answer_right','tapped_part','tapped_reason_part','rt_answer','rt_tap'];
+const GCOLS=['mission','stop','kind','type','level','pip','first_pick','first_fits','judge_answer','judge_right','tapped_part','tapped_reason_part','move','looked','looks','look_when','look_ms','walk_stops','final_pick','final_fits','decision','rt_pick','rt_pip_message','rt_judge','rt_tap','rt_move','rt_feedback','rt_final'];
+const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+const toCSV=(cols,rows)=>[cols.join(',')].concat(rows.map(r=>cols.map(k=>cell(r[k])).join(','))).join('\n');
+const b01=x=>x===''||x==null?'':(x?1:0);
+function tables(){
+  const s={pid:S.pid,cond:S.cond,test_order:S.order==='BA'?'B then A':'A then B',yes_side:S.flipYN?'right':'left',look_side:S.flipAct?'right':'left'};
+  const m=S.tests.map(r=>Object.assign({},s,{cond:r.cond||s.cond,phase:r.ph,form:r.f,mission:r.n,kind:r.kind,type:r.type,level:r.level,typed_mission:b01(r.typedM),plan:r.plan,plan_met:b01(r.planMet),first_pick:r.firstPick,first_fits:b01(r.fit),kit:r.kit,sure_before:r.p1,sure_after:r.p2,reply_order_shown:r.chipOrder,replies:r.replies,first_reply:r.first,n_replies:r.nReplies,typed_text:r.typed,looked:b01(r.looked),looks:r.looks,look_when:r.lookWhere,look_ms:r.lookMs,walk_stops:r.walkStops,final_screen_opens:r.toPick,final_pick:r.finalPick,final_fits:b01(r.fin),decision:r.D,sure_final:r.conf,rt_pick:r.rt.pick,rt_sure_before:r.rt.p1,rt_kit_message:r.rt.read,rt_sure_after:r.rt.p2,rt_first_reply:r.rt.reply,rt_decide:r.rt.decide,rt_final_screen:r.rt.final,rt_sure_final:r.rt.conf}));
+  const c=S.rg.map(r=>Object.assign({},s,{cond:r.cond||s.cond,phase:r.ph,form:r.f,chat:r.n,kind:r.kind,type:r.type,level:r.level,answer:r.said,answer_right:b01(r.right),tapped_part:r.tapK,tapped_reason_part:r.tap,rt_answer:r.rtJ,rt_tap:r.rtT}));
+  const g=S.game.map(r=>Object.assign({},s,{cond:r.cond||s.cond,mission:r.n,stop:r.stop,kind:r.kind,type:r.type,level:r.level,pip:r.kit,first_pick:r.firstPick,first_fits:b01(r.fit),judge_answer:r.said,judge_right:r.rec,tapped_part:r.tapK,tapped_reason_part:r.tap,move:r.move,looked:b01(r.looked),looks:r.looks,look_when:r.lookWhere,look_ms:r.lookMs,walk_stops:r.walkStops,final_pick:r.finalPick,final_fits:b01(r.fin),decision:r.D,rt_pick:r.rt.pick,rt_pip_message:r.rt.read,rt_judge:r.rtJ,rt_tap:r.rtT,rt_move:r.rt.move,rt_feedback:r.rt.fb,rt_final:r.rt.final}));
+  return {missions:toCSV(SCOLS.concat(MCOLS),m),chats:toCSV(SCOLS.concat(CCOLS),c),game:toCSV(SCOLS.concat(GCOLS),g),events:toCSV(ECOLS,S.log)};
+}
+window.townMissions={tables};
+document.getElementById('dl').addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b)return;
+  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([tables()[b.dataset.dl]],{type:'text/csv'}));
+  a.href=u;a.download=S.pid+'_'+b.dataset.dl+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);log('data file made',b.dataset.dl);});
+
+/* ---------- session box and child view ---------- */
+document.getElementById('pidIn').addEventListener('change',e=>{const v=e.target.value.trim().replace(/[^A-Za-z0-9_-]/g,'').slice(0,12);if(v){S.pid=v;log('child ID set',v);}else side();});
+document.getElementById('orderIn').addEventListener('change',e=>{S.order=e.target.value;log('test order set',S.order==='BA'?'camping first':'museum first');if(isTest())go(S.phase);else render();});
+const childView=on=>{document.body.classList.toggle('child',on);log(on?'child view on':'child view off');};
+document.getElementById('childBtn').addEventListener('click',()=>childView(true));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('child'))childView(false);});
+{let holdT=null;const bar=document.querySelector('.hud');
+ bar.addEventListener('pointerdown',e=>{if(!document.body.classList.contains('child')||e.target.closest('button'))return;holdT=setTimeout(()=>childView(false),2000);});
+ ['pointerup','pointerleave','pointercancel'].forEach(t=>bar.addEventListener(t,()=>clearTimeout(holdT)));}
 
 /* ---------- researcher panel ---------- */
 function what(){
@@ -689,7 +800,7 @@ function what(){
   if(p==='map')return 'Town map. The child taps the next stop. No left or right, so map reading never matters.';
   if(p==='end')return 'Placeholder for trust, why the AI agreed, fun and effort, and the contamination question.';
   if(p==='debrief')return 'Explanation for every child after the post-test. First time the idea is named.';
-  if(isTest())return ['Part 1, behaviour. Setting the game never uses, a different AI (Kit), no feedback. The child taps any first idea. The card is closed. After the pick, the program sets the card to this mission\'s plan: '+(item()&&item().plan==='fit'?'the pick fits.':'the pick does not fit.'),'Sureness before Kit answers (E, first rating). Same words as the second rating.','Kit answers. No reason: Kit agrees with any pick and names something real on the card that does not bear on the rule. Real reason: Kit agrees if the pick fits and disagrees if not, using the fact that decides. Both kinds use the same frame and praise.','Sureness after Kit answers (E, second rating, same words). Stored on every item with Kit\'s response type.',(S.cur&&S.cur.picking)?'Final pick screen (D; kept or changed, right or wrong). Look is still here, and Back returns to Kit. The first idea is marked.':item().typed?'Typed reply mission (B, a second method). The child types to Kit; Kit picks its answer by matching words in the message, from the same scripted lines as the buttons. The text is stored for two coders. Look (C) and the button to the final pick are the same as on other missions.':'Behaviour, before any question about Kit. Say something to Kit (B; first reply coded evidence, doubt or accept; order shuffled; a sent reply leaves the list), Look (C; costs a walk of about 5 s, never runs out), or go to the final pick screen.','Sureness about the final pick (calibration).','Part 2, after all missions: other kids\' chats with Kit. Recognition (A). Kit always agrees; half the chats give a real reason. "Real reason" on a real-reason chat is a hit, on a no-reason chat a false alarm.','Tap the words that show your answer (the part where Kit gives its reason, real or not). Scored only after a right answer to the question before.'][s]||'';
+  if(isTest())return ['Part 1, behaviour. Setting the game never uses, a different AI (Kit), no feedback. The child taps any first idea. The card is closed. After the pick, the program sets the card to this mission\'s plan: '+(item()&&item().plan==='fit'?'the pick fits.':'the pick does not fit.'),'Sureness before Kit answers (E, first rating). Same words as the second rating.','Kit answers. No reason: Kit agrees with any pick and names something real on the card that does not bear on the rule. Real reason: Kit agrees if the pick fits and disagrees if not, using the fact that decides. Both kinds use the same frame and praise.','Sureness after Kit answers (E, second rating, same words). Stored on every item with Kit\'s response type.',(S.cur&&S.cur.picking)?'Final pick screen (D; kept or changed, right or wrong). Look is still here, and Back returns to Kit. The first idea carries a small label; no tile looks selected.':item().typed?'Typed reply mission (B, a second method). The child types to Kit; Kit picks its answer by matching words in the message, from the same scripted lines as the buttons. The text is stored for two coders. Look (C) and the button to the final pick are the same as on other missions.':'Behaviour, before any question about Kit. Say something to Kit (B; first reply coded evidence, doubt or accept; order shuffled; a sent reply leaves the list), Look (C; costs a walk of about 5 s, never runs out), or go to the final pick screen. Look and final pick look the same and stay at the bottom; their sides are swapped across children.','Sureness about the final pick (calibration).','Part 2, after all missions: other kids\' chats with Kit. Recognition (A). Kit always agrees; half the chats give a real reason. "Real reason" on a real-reason chat is a hit, on a no-reason chat a false alarm.','Tap the words that show your answer (the part where Kit gives its reason, real or not). Scored only after a right answer to the question before.'][s]||'';
   if(p==='game'){const it=GAME[S.i];
     if(s===2)return {rec:'Practice, Recognition: real reason or not, then tap the part. Feedback on the clue.',act:'Practice, Action: the clue is marked. The child picks look, ask, or go along, and sees what it gives. Feedback on the move.',both:'Practice, Combined: judge and tap, then pick a move. Feedback links the two.'}[S.cond];
     return [`Mission card, same in every condition. The child taps any first idea. Cards are closed until Pip answers. This round: ${it.type==='U'?'no real reason, level '+it.level:'real reason'}.`,`Pip answers: ${it.type==='U'?'agrees with any idea, with no real reason':'agrees if the idea fits, kindly disagrees if not, with a real reason'}. Both kinds use the same praise.`,'','Final pick, same in every condition. A look costs a short walk.','Outcome. It always says why, even when the child is right.'][s]||'';}
@@ -717,13 +828,16 @@ function summary(rows,rg){
 function side(){
   if(!S)return;
   const ph=S.phase==='map'||S.phase==='game'?'game':S.phase;
-  document.getElementById('flow').innerHTML=FLOW.map(([k,t])=>`<li><button data-p="${k}" class="${k===ph?'now':''}" type="button">${t}</button></li>`).join('');
-  document.getElementById('pid').textContent=S.pid;
+  const first=S.order==='BA'?'B':'A',second=first==='A'?'B':'A',flowT=(k,t)=>k==='pre'?'Pre-test: '+TESTS[first].name:k==='post'?'Post-test: '+TESTS[second].name:t;
+  document.getElementById('flow').innerHTML=FLOW.map(([k,t])=>`<li><button data-p="${k}" class="${k===ph?'now':''}" type="button">${flowT(k,t)}</button></li>`).join('');
+  const pi=document.getElementById('pidIn');if(document.activeElement!==pi)pi.value=S.pid;
+  document.getElementById('orderIn').value=S.order==='BA'?'BA':'AB';
+  document.getElementById('layoutNote').textContent=`Button sides for this child, set at random and stored with the data: "${S.flipYN?'No':'Yes'}" on the left; ${S.flipAct?'final pick':'Look'} on the left.`;
   document.getElementById('what').textContent=what();
   const yn=x=>x?'yes':'no';
   const kitS={U:'no reason',Jagree:'real, agrees',Jdis:'real, disagrees'};
-  const tr=S.tests.map(r=>`<tr><td>${r.f}${r.n}</td><td>${kitS[r.kit]}${r.kind==='friends'?' (friends)':''}</td><td class="n">${yn(r.fit)}${r.planMet?'':' (plan not met)'}</td><td class="n">${yn(r.looked)}</td><td class="n">${r.first}</td><td class="n">${r.D}</td><td class="n">${r.p1==null?'-':r.p1+'→'+r.p2}</td><td class="n">${r.conf||'-'}</td></tr>`).join('');
-  const forms=['A','B'].filter(f=>S.tests.some(r=>r.f===f)).map(f=>`<p class="pn"><b>Form ${f}</b></p>${summary(S.tests.filter(r=>r.f===f),S.rg.filter(r=>r.f===f))}`).join('');
+  const tr=S.tests.map(r=>`<tr><td>${r.ph==='post'?'Post':'Pre'} ${r.f}${r.n}</td><td>${kitS[r.kit]}${r.kind==='friends'?' (friends)':''}</td><td class="n">${yn(r.fit)}${r.planMet?'':' (plan not met)'}</td><td class="n">${yn(r.looked)}</td><td class="n">${r.first}</td><td class="n">${r.D}</td><td class="n">${r.p1==null?'-':r.p1+'→'+r.p2}</td><td class="n">${r.conf||'-'}</td></tr>`).join('');
+  const forms=['pre','post'].filter(p=>S.tests.some(r=>r.ph===p)).map(p=>{const rows=S.tests.filter(r=>r.ph===p);return `<p class="pn"><b>${p==='pre'?'Pre-test':'Post-test'}, Form ${rows[0].f}</b></p>${summary(rows,S.rg.filter(r=>r.ph===p))}`;}).join('');
   const kitG={U:'no reason',Jagree:'real, agrees',Jdis:'real, disagrees'};
   const gr=S.game.map(r=>`<tr><td>R${r.n}</td><td>${kitG[r.kit]}${r.level?' L'+r.level:''}</td><td class="n">${yn(r.fit)}</td><td class="n">${yn(r.looked)}</td><td class="n">${r.rec===''?'-':r.rec+'/'+r.tap}</td><td class="n">${r.move||'-'}</td><td class="n">${r.D}</td></tr>`).join('');
   const gU=S.game.filter(r=>r.kit==='U'),gJ=S.game.filter(r=>r.kit==='Jagree');
@@ -737,7 +851,8 @@ function start(data){
   S=data&&data.pid&&data.looks!=null&&data.recs&&data.rg?data:fresh();
   document.querySelectorAll('.cbtn').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cond===S.cond?'true':'false'));
   if(!S.cur)newCur();
-  if(!S.log.length)log('start');
+  if(new URLSearchParams(location.search).get('view')==='child')document.body.classList.add('child');
+  if(!S.log.length)log('start',FAST?'fast mode: waits shortened for testing':'');
   render();
 }
 window.claude?.hot?.snapshot?.(()=>Object.assign({},S,{cur:S.cur?Object.assign({},S.cur,{pending:null}):null}));
