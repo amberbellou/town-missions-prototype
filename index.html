@@ -541,7 +541,7 @@ function gameScreen(it){
   if(S.step===2) return practice(it);
   if(S.step===3) return `<h2>Final pick?</h2>${ruleHTML(it)}<div class="row">${lookBtn()}</div>${tiles(it,'final')}`;
   if(S.step===4){const o=it.opts[c.plan],ok=o.ok,uRight=it.type==='U'&&it.opts[c.k].ok;
-    return `<div class="result"><div class="out">${draw(o.res||o.art)}${ico(ok?'i-star':'i-oops','huge')}</div><p>${esc(ok?it.win:it.lose)}</p>${uRight&&!c.looked?`<p class="sub">Your idea was right! But Pip didn't check.</p>`:''}${uRight&&c.looked?`<p class="sub">You looked, so you knew for sure.</p>`:''}<button class="big" data-act="nextround" type="button">${S.i<5?'Back to the map':'Finish the game'}</button></div>`;}
+    return `<div class="result"><div class="out">${draw(o.res||o.art)}${ico(ok?'i-star':'i-oops','huge')}</div><p>${esc(ok?it.win:it.lose)}</p>${uRight?`<p class="sub">${ok?(c.looked?'You looked, so you knew for sure.':"Your idea was right! But Pip didn't check."):(c.looked?'Your first idea was right. The card showed it.':'Your first idea was right. A look would have told you.')}</p>`:''}<button class="big" data-act="nextround" type="button">${S.i<5?'Back to the map':'Finish the game'}</button></div>`;}
   return '';
 }
 
