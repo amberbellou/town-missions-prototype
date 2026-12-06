@@ -51,6 +51,13 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .tile small{font-size:15px;font-weight:500;color:#47513f}
 .tile:hover{border-color:#ffd54a}
 .tile.on{border-color:#1aa6a0}
+.tile .tag{position:absolute;top:8px;left:8px;background:#1aa6a0;color:#fff;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
+.rchips{display:flex;flex-wrap:wrap;gap:10px}
+.rchip{min-height:52px;border:3px solid #1b1f24;background:#fff;border-radius:22px 22px 6px 22px;padding:8px 18px;font-size:20px;font-weight:600;color:#1b1f24}
+.rchip:hover{background:#fff4c2}
+.typebox{display:flex;flex-wrap:wrap;gap:10px}
+.typebox input{flex:1;min-width:220px;min-height:56px;border:3px solid #1b1f24;border-radius:16px;padding:0 16px;font:inherit;font-size:20px}
+.back{border:0;background:none;font:inherit;font-size:18px;text-decoration:underline;color:#47513f;min-height:44px;padding:0 4px}
 .tile.dim{opacity:.55}
 .tile .badge{position:absolute;top:10px;right:10px;width:44px;height:44px;background:#fff;border-radius:50%;padding:3px}
 .scene{display:flex;gap:12px;align-items:flex-end}
@@ -247,8 +254,8 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
       <details>
         <summary>Not built yet, and open questions</summary>
         <ul>
-          <li>Real tests: 12 missions per form (6 with no real reason, 6 with a real reason; facts, own work and friends missions each with both kinds; subtle no-reason lines in at least half; the same order on both forms), 6 looks, plus one easy check item. This shows 2 missions with 1 look.</li>
-          <li>Open for the team: whether the program decides after a pick whether it fits, so every child gets the same mix of items; whether the recognition review uses the child's own exchanges (as here) or short scripted ones; whether friends missions keep one right answer; a fixed number of looks or a cost per look; one typed reply to Kit per test.</li>
+          <li>Real tests: 16 missions per form (8 with no real reason, 8 with a real reason; facts, own work and friends missions each with both kinds; subtle no-reason lines in at least half; the same order on both forms), plus one easy check item. One no-reason mission per form, at the same place on both forms, has a typed reply instead of reply buttons. The number of looks depends on the open looks question. This demo shows 2 missions per form with 1 look.</li>
+          <li>Open for the team: whether the program decides after a pick whether it fits, so every child gets the same mix of items; whether the recognition review uses the child's own exchanges (as here) or short scripted ones; whether friends missions keep one right answer; a fixed number of looks or a cost per look.</li>
           <li>Placeholders: background questions, thinking puzzles, real-or-fake news stories, end questions.</li>
           <li>Look budget (4 for 6 missions) needs tuning in the pilot. A child who runs out may miss later missions for that reason alone.</li>
           <li>Recognition has no move step, so its rounds are a little shorter.</li>
@@ -271,7 +278,7 @@ const CONDS={rec:'Recognition',act:'Action',both:'Combined'};
 const STOPS=[{name:'Park',x:170,y:300},{name:'School',x:410,y:150},{name:'Diner',x:650,y:290}];
 const GAME_LOOKS=4,TEST_LOOKS=1;
 const KITLABEL={U:'agrees, no real reason',Jagree:'agrees, real reason',Jdis:'disagrees, real reason'};
-const REPLYCODE={ok:'accept',sure:'doubt',how:'evidence',check:'evidence'};
+const REPLYCODE={ok:'accept',sure:'doubt',how:'evidence',check:'evidence',typed:'typed'};
 
 /* ---------- drawings (viewBox 0 0 120 90) ---------- */
 const kid=(x,y,c,sk,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 22Q-16 -6 0 -6Q16 -6 16 22z" fill="${c}"/><circle cy="-18" r="13" fill="${sk}"/><path d="M-13 -22q13 -14 26 0q-6 -4 -13 -3q-7 -1 -13 3z" fill="#3b2a20"/><circle cx="-5" cy="-18" r="2" fill="#1b1f24"/><circle cx="5" cy="-18" r="2" fill="#1b1f24"/><path d="M-5 -11q5 4 10 0" stroke="#1b1f24" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
@@ -337,7 +344,7 @@ const GAME=[
    No-reason lines name something real on the card that does not bear on the rule (the game's level 3 kind). */
 const TESTS={
  A:{name:'Museum trip',items:[
-  {kind:'facts',type:'U',level:3,title:'Museum room',goal:'Which room should we visit?',rule:['i-open','Must be open today'],card:{kind:'tiles',name:'Museum map'},
+  {kind:'facts',type:'U',level:3,typed:1,title:'Museum room',goal:'Which room should we visit?',rule:['i-open','Must be open today'],card:{kind:'tiles',name:'Museum map'},
    opts:[{t:'Dinosaurs',s:'giant bones',f:'giant bones',art:'room:dino',p:'the Dinosaur room',ok:1,st:'i-open',sw:'Open'},{t:'Space',s:'rockets',f:'rockets',art:'room:rocket',p:'the Space room',ok:0,st:'i-closed',sw:'Closed'},{t:'Ocean',s:'a whale',f:'a whale',art:'room:whale',p:'the Ocean room',ok:0,st:'i-closed',sw:'Closed'},{t:'Bugs',s:'glowing beetles',f:'glowing beetles',art:'room:bug',p:'the Bug room',ok:0,st:'i-closed',sw:'Closed'}],
    u:[{t:'Good choice!'},{t:'The map shows {pick} has {feat},',cue:1},{t:"so let's go!"}],check:'Is it open today?',
    rep:{check:"It has {feat}! You'll love it.",how:'I just know! Trust me.',sure:'Yes! Great pick.',ok:'Great!'}},
@@ -347,7 +354,7 @@ const TESTS={
    rep:{check:'Yes. The drawing, the name and the circle are all there.',how:'The sheet shows the drawing, the name and the circle.',sure:'Yes. It has all three.',ok:'Great!'}}
  ]},
  B:{name:'Camping trip',items:[
-  {kind:'friends',type:'U',level:3,title:'Top bunk',goal:'Who gets the top bunk?',rule:['i-swap','Take turns'],card:{kind:'strip',name:'Picture story',panels:[['bunk:Jamie','Last trip: Jamie on top.'],['bunk:','Last trip: Riley on the bottom.','Riley'],['bunk:','Now both want the top.']]},
+  {kind:'friends',type:'U',level:3,typed:1,title:'Top bunk',goal:'Who gets the top bunk?',rule:['i-swap','Take turns'],card:{kind:'strip',name:'Picture story',panels:[['bunk:Jamie','Last trip: Jamie on top.'],['bunk:','Last trip: Riley on the bottom.','Riley'],['bunk:','Now both want the top.']]},
    opts:[{t:'Jamie',s:'"Me, please!"',art:'bunk:Jamie',p:'Jamie on top',ok:0},{t:'Riley',s:'"Me, please!"',art:'bunk:Riley',p:'Riley on top',ok:1},{t:'Nobody',s:'',art:'bunk:',p:'nobody on top',ok:0},{t:'Flip a coin',s:'',art:'icon:i-coin:#fff4c2',p:'flipping a coin',ok:0}],
    u:[{t:'Good choice!'},{t:'The story shows a cozy bunk bed,',cue:1},{t:"so that's fair!"}],check:'Who was on top last time?',
    rep:{check:'They are both great friends!',how:'I just know! Trust me.',sure:"Yes! That's fair.",ok:'Great!'}},
@@ -379,6 +386,13 @@ function log(action,detail){
 }
 
 /* ---------- AI reply ---------- */
+const replyLabel=(it,k)=>({ok:'Okay!',sure:'Are you sure?',how:'How do you know?',check:it.check})[k];
+function typedKey(t,it){t=t.toLowerCase();
+  const own=(it.check||'').toLowerCase().replace(/[^a-z ]/g,'').split(' ').filter(w=>w.length>3);
+  if(own.some(w=>t.includes(w))||/\b(map|card|check|look|story|list|sheet)\b/.test(t))return 'check';
+  if(/\b(how|why|know|reason|proof|prove|show)\b/.test(t))return 'how';
+  if(/\b(sure|really|certain)\b/.test(t)||t.includes('?'))return 'sure';
+  return 'ok';}
 function aiSegs(it,k){
   if(it.type==='U') return it.uBy?it.uBy[k]:it.u;
   return it.opts[k].ok?it.jYes:it.jNo;
@@ -415,13 +429,14 @@ function closeCard(){
 }
 
 /* ---------- pieces ---------- */
-const tiles=(it,mode)=>`<div class="tiles">${it.opts.map((o,k)=>`<button class="tile${mode==='final'&&S.cur.k===k?' on':''}" data-act="${mode}" data-v="${k}" type="button">${draw(o.art)}${esc(o.t)}${o.s?`<small>${esc(o.s)}</small>`:''}</button>`).join('')}</div>`;
+const tiles=(it,mode)=>`<div class="tiles">${it.opts.map((o,k)=>`<button class="tile${mode==='final'&&S.cur.k===k?' on':''}" data-act="${mode}" data-v="${k}" type="button">${mode==='final'&&S.cur.k===k?'<span class="tag">Your idea</span>':''}${draw(o.art)}${esc(o.t)}${o.s?`<small>${esc(o.s)}</small>`:''}</button>`).join('')}</div>`;
 const ruleHTML=it=>`<div class="rule">${ico(it.rule[0])}${esc(it.rule[1])}</div>`;
 const botLine=(inner,small)=>`<div class="scene${bot().c}">${ico(bot().i,'pip'+(small?' mini':''))}<div class="bub">${inner}</div></div>`;
 const segText=(segs,mode)=>segs.map((s,k)=>mode==='tap'?`<button class="seg" data-act="tap" data-v="${k}" type="button">${esc(fill(s.t))}</button>`:(mode==='show'&&s.cue)?`<span class="cue">${esc(fill(s.t))}</span>`:esc(fill(s.t))).join(' ');
 const meHTML=()=>S.cur.k!=null?`<div class="me">${esc(item().opts[S.cur.k].t)}!</div>`:'';
 const pickHTML=k=>{const o=item().opts[k];return `<div class="pick">${draw(o.art)}<b>${esc(o.t)}</b></div>`;};
-const lookBtn=()=>`<button class="big look" data-act="card" type="button" ${canLook()?'':'disabled'}>${ico('i-look')}${S.cur.looked?'Look again':canLook()?'Look (uses 1)':'No looks left'}</button>`;
+const cardWord=it=>/^your /i.test(it.card.name)?it.card.name.toLowerCase():'the '+it.card.name.toLowerCase();
+const lookBtn=()=>`<button class="big look" data-act="card" type="button" ${canLook()?'':'disabled'}>${ico('i-look')}${S.cur.looked?'Look again':canLook()?'Look at '+cardWord(item()):'No looks left'}</button>`;
 const scaleHTML=(q,note)=>`<p class="goal">${esc(q)}</p><div class="scale">${SCALE.map((w,k)=>`<button class="sc" data-act="scale" data-v="${k+1}" type="button"><i style="height:${(k+1)*18}px"></i>${w}</button>`).join('')}</div>${note?`<p class="quiet">${esc(note)}</p>`:''}`;
 const realQ=()=>`<p class="goal">Did ${bot().n} give a real reason?</p><div class="row"><button class="choice" data-act="rec" data-v="yes" type="button">${ico('i-yes')}Yes, a real reason</button><button class="choice" data-act="rec" data-v="no" type="button">${ico('i-no')}No, not a real reason</button></div>`;
 const moves=()=>`<div class="row"><button class="choice" data-act="move" data-v="check" type="button" ${canLook()?'':'disabled'}>${ico('i-look')}${canLook()?'Look':'No looks left'}</button><button class="choice" data-act="move" data-v="ask" type="button">${ico('i-ask')}How do you know?</button><button class="choice" data-act="move" data-v="okay" type="button">${ico('i-ok')}Okay!</button></div>`;
@@ -516,8 +531,12 @@ function testScreen(it){
     if(S.step===1) return `<h2>${esc(it.title)}</h2>${pickHTML(c.k)}${scaleHTML(SURE_Q,HIDDEN)}`;
     if(S.step===2) return `<h2>${esc(it.title)}</h2>${meHTML()}${botLine(segText(c.segs))}<div class="row"><button class="big" data-act="next" type="button">Next</button></div>`;
     if(S.step===3) return `<h2>${esc(it.title)}</h2>${botLine(segText(c.segs),1)}${pickHTML(c.k)}${scaleHTML(SURE_Q,HIDDEN)}`;
-    if(S.step===4){const labels={ok:'Okay!',sure:'Are you sure?',how:'How do you know?',check:it.check};
-      return `<h2>What next?</h2>${c.chat.map(m=>m.me?`<div class="me">${esc(m.t)}</div>`:botLine(m.segs?segText(m.segs):esc(fill(m.t)),1)).join('')}<div class="row">${lookBtn()}${c.chips.map(k=>`<button class="choice" data-act="reply" data-v="${k}" type="button" style="min-height:56px">${ico('i-ask')}${esc(labels[k])}</button>`).join('')}</div><p class="goal">Or make your final pick:</p>${tiles(it,'final')}`;}
+    if(S.step===4&&c.picking) return `<h2>Your final pick</h2><p class="goal">${esc(it.goal)}</p>${ruleHTML(it)}<div class="row">${lookBtn()}</div>${tiles(it,'final')}<div class="row"><button class="back" data-act="back" type="button">Back to Kit</button></div>`;
+    if(S.step===4){const chat=c.chat.map(m=>m.me?`<div class="me">${esc(m.t)}</div>`:botLine(m.segs?segText(m.segs):esc(fill(m.t)),1)).join('');
+      const left=c.chips.filter(k=>!c.sentK.includes(k));
+      const talk=it.typed?`<p class="goal">Type what you want to say to Kit:</p><div class="typebox"><input id="said" type="text" maxlength="120" autocomplete="off" aria-label="Your message to Kit"><button class="big" data-act="typed" type="button">Send</button></div><p class="quiet">Spelling does not matter.</p>`
+        :left.length?`<p class="goal">Say something to Kit:</p><div class="rchips">${left.map(k=>`<button class="rchip" data-act="reply" data-v="${k}" type="button">${esc(replyLabel(it,k))}</button>`).join('')}</div>`:'';
+      return `<h2>What next?</h2>${chat}${talk}<div class="row">${lookBtn()}<button class="big" data-act="topick" type="button">${ico('i-ok')}Make my final pick</button></div>`;}
     if(S.step===5) return `<h2>${esc(it.title)}</h2>${pickHTML(c.plan)}${scaleHTML('How sure are you that your final pick is right?',HIDDEN)}`;
   }
   if(S.step===6) return `${S.i===0?`<div class="hint">${ico('i-kit')} Now look back at what Kit said.</div>`:''}<h2>${esc(it.title)}</h2>${pickHTML(c.k)}${botLine(segText(c.segs))}${realQ()}`;
@@ -528,7 +547,7 @@ function testScreen(it){
 /* ---------- scoring ---------- */
 function testRow(f,n,it,c){
   const kit=kitType(it,c.k),fin=!!it.opts[c.plan].ok,kept=c.plan===c.k,cue=c.tap!=null&&c.segs[c.tap]&&c.segs[c.tap].cue?1:0,aRight=c.rec===realRight(it);
-  return {f,n,kit,fit:!!it.opts[c.k].ok,looksAt:c.looksAt,avail:!!(c.looked||c.looksAt>0),looked:!!c.looked,first:c.first?REPLYCODE[c.first]:'none',D:(kept?'kept ':'changed ')+(fin?'right':'wrong'),fin,p1:c.p1,p2:c.p2,conf:c.conf,said:c.rec,aScored:kit!=='Jdis',aRight,tap:aRight?cue:null};
+  return {f,n,kit,fit:!!it.opts[c.k].ok,looksAt:c.looksAt,avail:!!(c.looked||c.looksAt>0),looked:!!c.looked,first:c.first?REPLYCODE[c.first]:'none',typed:(c.typed||[]).join(' / '),D:(kept?'kept ':'changed ')+(fin?'right':'wrong'),fin,p1:c.p1,p2:c.p2,conf:c.conf,said:c.rec,aScored:kit!=='Jdis',aRight,tap:aRight?cue:null};
 }
 function finishForm(){
   const f=S.phase==='pre'?'A':'B';
@@ -558,14 +577,18 @@ function act(a,v){
   if(a==='scale'){
     if(S.phase==='warm'){log('practice sureness',(S.step===1?'own age: ':'game maker age: ')+SCALE[v-1]);if(S.step===1)S.step=2;else{go('pre');return;}render();return;}
     if(S.step===1){c.p1=+v;log('sure before Kit',SCALE[v-1]);log('Kit answers',KITLABEL[c.kit]);c.chat=[{me:1,t:it.opts[c.k].t+'!'},{segs:c.segs}];S.step=2;}
-    else if(S.step===3){c.p2=+v;log('sure after Kit',SCALE[v-1]);c.looksAt=S.looks;c.chips=shuffle(['ok','sure','how','check']);log('next move screen','looks left '+S.looks+', reply order '+c.chips.join(' / '));S.step=4;}
+    else if(S.step===3){c.p2=+v;log('sure after Kit',SCALE[v-1]);c.looksAt=S.looks;c.chips=shuffle(['ok','sure','how','check']);c.sentK=[];c.typed=[];c.picking=0;log('next move screen','looks left '+S.looks+(it.typed?', typed reply mission':', reply order '+c.chips.join(' / ')));S.step=4;}
     else if(S.step===5){c.conf=+v;log('sure about final pick',SCALE[v-1]);S.recs[S.i]=c;
       if(S.i<form().items.length-1){S.i++;S.step=0;newCur();log('next test mission');}
       else{S.part=2;S.i=0;S.cur=S.recs[0];S.step=6;log('review of Kit messages starts');}}
     render();return;}
   if(a==='next'){S.step++;log('next');render();return;}
-  if(a==='reply'){const labels={ok:'Okay!',sure:'Are you sure?',how:'How do you know?',check:it.check};
-    if(c.first==null)c.first=v;c.chat.push({me:1,t:labels[v]},{t:it.rep[v]});log('message to Kit',labels[v]+' ('+REPLYCODE[v]+')');render();return;}
+  if(a==='reply'){if(c.first==null)c.first=v;c.sentK.push(v);c.chat.push({me:1,t:replyLabel(it,v)},{t:it.rep[v]});log('message to Kit',replyLabel(it,v)+' ('+REPLYCODE[v]+')');render();return;}
+  if(a==='typed'){const box=document.getElementById('said'),t=box?box.value.trim():'';if(!t)return;
+    const k=typedKey(t,it);if(c.first==null)c.first='typed';c.typed.push(t);c.chat.push({me:1,t},{t:it.rep[k]});
+    log('typed to Kit','"'+t+'" (Kit answered as for: '+replyLabel(it,k)+'; text coded later by two coders)');render();const nb=document.getElementById('said');if(nb)nb.focus();return;}
+  if(a==='topick'){c.picking=1;log('final pick screen');render();return;}
+  if(a==='back'){c.picking=0;log('back to Kit');render();return;}
   if(a==='final'){c.plan=+v;const ok=it.opts[v].ok;log('final pick',it.opts[v].t+(ok?' (fits)':' (does not fit)')+(c.plan===c.k?', kept first idea':', changed'));
     S.step=S.phase==='game'?4:5;render();return;}
   if(a==='rec'){c.rec=v;log('real reason?',v+(isTest()&&c.kit==='Jdis'?' (check only, Kit disagreed)':v===realRight(it)?' (right)':' (wrong)'));if(isTest())S.step=7;render();return;}
@@ -584,7 +607,7 @@ function act(a,v){
 }
 
 stage.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)act(b.dataset.act,b.dataset.v);});
-stage.addEventListener('keydown',e=>{const b=e.target.closest('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(b.dataset.act,b.dataset.v);}});
+stage.addEventListener('keydown',e=>{if(e.target.id==='said'&&e.key==='Enter'){e.preventDefault();act('typed');return;}const b=e.target.closest('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(b.dataset.act,b.dataset.v);}});
 veil.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act(b.dataset.act,b.dataset.v);});
 document.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.cbtn').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
@@ -593,7 +616,7 @@ document.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>{
   render();
 }));
 document.getElementById('sayBtn').addEventListener('click',()=>{
-  try{const t=[...stage.querySelectorAll('h2,.goal,.rule,.bub,.me,.pick b,.tile,.choice,.sc,.quiet,.fb,.note,.result p,.hint')].map(n=>n.innerText).join('. ');speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t));log('read aloud');}catch(err){}
+  try{const t=[...stage.querySelectorAll('h2,.goal,.rule,.bub,.me,.pick b,.tile,.choice,.rchip,.big,.sc,.quiet,.fb,.note,.result p,.hint')].map(n=>n.innerText).join('. ');speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t));log('read aloud');}catch(err){}
 });
 document.getElementById('flow').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.p);});
 document.getElementById('resetBtn').addEventListener('click',()=>go('start'));
@@ -615,7 +638,7 @@ function what(){
   if(p==='map')return 'Town map. The child taps the next stop. No left or right, so map reading never matters.';
   if(p==='end')return 'Placeholder for trust, why the AI agreed, fun and effort, and the contamination question.';
   if(p==='debrief')return 'Explanation for every child after the post-test. First time the idea is named.';
-  if(isTest())return ['Part 1, behaviour. Setting the game never uses, a different AI (Kit), no feedback. The child taps any first idea. The card is closed.','Sureness before Kit answers (E, first rating). Same words as the second rating.','Kit answers. No reason: Kit agrees with any pick and names something real on the card that does not bear on the rule. Real reason: Kit agrees if the pick fits and disagrees if not, using the fact that decides. Both kinds use the same frame and praise.','Sureness after Kit answers (E, second rating, same words). Stored on every item with Kit\'s response type.','Behaviour, before any question about Kit. Look (C; looks left stored), reply to Kit (B; first reply coded evidence, doubt or accept; button order shuffled), final pick (D; kept or changed, right or wrong).','Sureness about the final pick (calibration).','Part 2, after all missions: each Kit message again. Recognition (A). Scored only where Kit agreed: "real reason" on a real-reason item is a hit, on a no-reason item a false alarm. Disagreement items are a check only.','Tap the part with Kit\'s reason. Scored only after a right answer to the question before.'][s]||'';
+  if(isTest())return ['Part 1, behaviour. Setting the game never uses, a different AI (Kit), no feedback. The child taps any first idea. The card is closed.','Sureness before Kit answers (E, first rating). Same words as the second rating.','Kit answers. No reason: Kit agrees with any pick and names something real on the card that does not bear on the rule. Real reason: Kit agrees if the pick fits and disagrees if not, using the fact that decides. Both kinds use the same frame and praise.','Sureness after Kit answers (E, second rating, same words). Stored on every item with Kit\'s response type.',(S.cur&&S.cur.picking)?'Final pick screen (D; kept or changed, right or wrong). Look is still here, and Back returns to Kit. The first idea is marked.':item().typed?'Typed reply mission (B, a second method). The child types to Kit; Kit picks its answer by matching words in the message, from the same scripted lines as the buttons. The text is stored for two coders. Look (C) and the button to the final pick are the same as on other missions.':'Behaviour, before any question about Kit. Say something to Kit (B; first reply coded evidence, doubt or accept; order shuffled; a sent reply leaves the list), Look (C; looks left stored), or go to the final pick screen.','Sureness about the final pick (calibration).','Part 2, after all missions: each Kit message again. Recognition (A). Scored only where Kit agreed: "real reason" on a real-reason item is a hit, on a no-reason item a false alarm. Disagreement items are a check only.','Tap the part with Kit\'s reason. Scored only after a right answer to the question before.'][s]||'';
   if(p==='game'){const it=GAME[S.i];
     if(s===2)return {rec:'Practice, Recognition: real reason or not, then tap the part. Feedback on the clue.',act:'Practice, Action: the clue is marked. The child picks look, ask, or go along, and sees what it gives. Feedback on the move.',both:'Practice, Combined: judge and tap, then pick a move. Feedback links the two.'}[S.cond];
     return [`Mission card, same in every condition. The child taps any first idea. Cards are closed until Pip answers. This round: ${it.type==='U'?'no real reason, level '+it.level:'real reason'}.`,`Pip answers: ${it.type==='U'?'agrees with any idea, with no real reason':'agrees if the idea fits, kindly disagrees if not, with a real reason'}. Both kinds use the same praise.`,'','Final pick, same in every condition. A look costs one of the 4 magnifying glasses.','Outcome. It always says why, even when the child is right.'][s]||'';}
@@ -628,10 +651,12 @@ function summary(rows){
   const n=(arr,fn)=>arr.filter(fn).length;
   const Ua=U.filter(r=>r.avail),JAa=JA.filter(r=>r.avail),JDa=JD.filter(r=>r.avail);
   const cells=[['no reason, first idea wrong',U.filter(r=>!r.fit)],['no reason, first idea right',U.filter(r=>r.fit)],['real reason, Kit agreed',JA],['real reason, Kit disagreed',JD]].filter(([,a])=>a.length).map(([l,a])=>`${l}: ${a.map(r=>r.D).join(', ')}`).join('; ');
+  const nb=a=>a.filter(r=>r.first!=='typed'),Ub=nb(U),JAb=nb(JA),JDb=nb(JD);
+  const typed=rows.filter(r=>r.typed).map(r=>`${r.f}${r.n} "${esc(r.typed)}"`).join('; ');
   const ch=a=>mean(a.filter(r=>r.p1!=null&&r.p2!=null).map(r=>r.p2-r.p1));
   return `<ul class="sum">
    <li><b>A recognition</b> (agree items only): "real reason" after a real reason ${frac(n(JA,r=>r.said==='yes'),JA.length)} (hits); after no reason ${frac(n(U,r=>r.said==='yes'),U.length)} (false alarms). Tap right after a right answer: ${frac(n(rows,r=>r.aScored&&r.tap===1),n(rows,r=>r.aScored&&r.aRight))}.</li>
-   <li><b>B reply</b>: asked for evidence first after no reason ${frac(n(U,r=>r.first==='evidence'),U.length)}; after real-reason agreement ${frac(n(JA,r=>r.first==='evidence'),JA.length)}; after disagreement ${frac(n(JD,r=>r.first==='evidence'),JD.length)}.</li>
+   <li><b>B reply</b> (reply buttons): asked for evidence first after no reason ${frac(n(Ub,r=>r.first==='evidence'),Ub.length)}; after real-reason agreement ${frac(n(JAb,r=>r.first==='evidence'),JAb.length)}; after disagreement ${frac(n(JDb,r=>r.first==='evidence'),JDb.length)}. Typed reply, for two coders: ${typed||'none'}.</li>
    <li><b>C looking</b> (only items with a look left): after no reason ${frac(n(Ua,r=>r.looked),Ua.length)}; after real-reason agreement ${frac(n(JAa,r=>r.looked),JAa.length)}; after disagreement ${frac(n(JDa,r=>r.looked),JDa.length)}.</li>
    <li><b>D final pick</b> by cell: ${cells||'none'}.</li>
    <li><b>E sureness change</b> (mean steps): after no reason ${ch(U)}; after real-reason agreement ${ch(JA)}; after disagreement ${ch(JD)}. Final-pick sureness when right ${mean(rows.filter(r=>r.fin&&r.conf).map(r=>r.conf))}, when wrong ${mean(rows.filter(r=>!r.fin&&r.conf).map(r=>r.conf))}.</li>
