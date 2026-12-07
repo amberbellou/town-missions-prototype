@@ -39,6 +39,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .hud .looks svg{width:26px;height:26px}
 .hud .looks .off{opacity:.25}
 .say{width:44px;height:44px;border:0;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.say[aria-pressed="true"]{box-shadow:0 0 0 4px #f2a900}
 .say svg{width:22px;height:22px}
 .stage{flex:1;padding:clamp(14px,2.6vw,24px);display:flex;flex-direction:column;gap:14px}
 .stage h2{font:600 clamp(28px,3.6vw,38px)/1.05 Fredoka,system-ui,sans-serif;margin:0}
@@ -398,7 +399,7 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
           <li><b>Common rounds in the game.</b> Missions 5 and 6 are the same in all three conditions: no question, no marked clue, no note and no move menu.</li>
           <li><b>A cost for the walk in the game.</b> Each walk uses some daylight on a sun track. The track has more steps than a child can use, so the cost is in the story only.</li>
           <li><b>Data.</b> Redoing a part replaces its rows, and the part list asks first when a part already has saved answers. Finished missions stay saved when you jump to a later part of the same test. Test order locks once a test has started. Time per mission starts at the mission's first screen. The events file carries the session columns, the form and the part.</li>
-          <li><b>Read aloud.</b> It plays one recorded clip for each sentence, and it stops when the screen changes. An open card has its own speaker button, and the three move buttons are read too. A child's own typed words are not read. A sentence with no clip is skipped and noted in the events file.</li>
+          <li><b>Read aloud.</b> It plays one recorded clip for each sentence. It stops when the screen changes or when the speaker is pressed again. An open card has its own speaker button, and the three move buttons are read too. A child's own typed words are not read. A sentence with no clip is skipped and noted in the events file.</li>
           <li><b>Cards.</b> The rule is shown inside an open card and during the walk to it. A card prints each option's caption next to what the rule asks about, so every fact Kit names from a card can be found on it.</li>
         </ul>
       </details>
@@ -666,8 +667,9 @@ const newCur=()=>{S.cur={t0:Date.now(),k:null,segs:null,kit:null,agreed:null,loo
 const screenKey=()=>{const c=S.cur||{};return [S.phase,S.i,S.step,S.part,S.brk?'b':'',S.lead?'l':'',c.picking?1:0,c.talking?1:0,c.rec,c.tap,c.move,(c.chat||[]).length].join('|');};
 const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
 
-let sayEl=null,sayRun=0;
-const hush=()=>{sayRun++;try{if(sayEl)sayEl.pause();}catch(err){}try{speechSynthesis.cancel();}catch(err){}};
+let sayEl=null,sayRun=0,sayOn=false;
+const sayMark=on=>{sayOn=on;document.querySelectorAll('.say').forEach(b=>b.setAttribute('aria-pressed',on?'true':'false'));};
+const hush=()=>{sayRun++;sayMark(false);try{if(sayEl)sayEl.pause();}catch(err){}try{speechSynthesis.cancel();}catch(err){}};
 const veilOff=()=>{veil.innerHTML='';stage.inert=false;hush();};
 const stopVeil=()=>{if(walkT){clearTimeout(walkT);walkT=null;}veilOff();};
 function log(action,detail){
@@ -979,7 +981,7 @@ function fpDone(){
 function act(a,v){
   const it=item(),c=S.cur;
   if(c){c.rt=c.rt||{};c.replies=c.replies||[];}
-  if(a==='say'){sayNow();return;}
+  if(a==='say'){sayToggle();return;}
   if(a==='go'){go(v);return;}
   if(a==='card'){openCard();return;}
   if(a==='demolook'){openDemoCard();return;}
@@ -1058,7 +1060,9 @@ document.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>{
 /* read aloud: an open card or walk screen if there is one, otherwise the question, the rule and the screen.
    Each sentence has its own recorded clip, audio/<id>.mp3, where the id is a hash of the sentence.
    A child's own typed words have no clip and are left out. A sentence with no clip is skipped and logged.
-   If no clip at all can play (the audio folder is missing), the browser's own voice reads the screen. */
+   If no clip at all can play (the audio folder is missing), the browser's own voice reads the screen.
+   On a press the clips for the whole screen are fetched at once and kept, so no sentence waits on the network.
+   A second press on the speaker stops the reading. */
 const clipParts=x=>{let t='';const END=/[.!?…:;,"”']$/;
   String(x||'').split(/\n+/).map(y=>y.replace(/\s+/g,' ').trim()).filter(Boolean).forEach(y=>{if(t)t+=END.test(t)?' ':/^[a-z]/.test(y)?', ':'. ';t+=y;});
   if(t&&!END.test(t))t+='.';
@@ -1074,6 +1078,8 @@ function sayPieces(){
   nodes=nodes.filter(n=>n.getClientRects().length&&!n.closest('[data-typed]')&&!nodes.some(m=>m!==n&&m.contains(n)));
   return {card:!!sh,parts:nodes.flatMap(n=>clipParts(n.innerText))};
 }
+const clipMem=new Map(),clipWait=new Map();   /* fetched clips, kept for the session */
+const clipGet=u=>{if(!clipWait.has(u))clipWait.set(u,fetch(u).then(r=>r.ok?r.blob():null).then(b=>{if(!b)return null;const o=URL.createObjectURL(b);clipMem.set(u,o);return o;}).catch(()=>{clipWait.delete(u);return null;}));return clipWait.get(u);};
 function browserVoice(t){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t));}catch(err){}}
 function sayNow(){
   hush();const run=sayRun;let got;
@@ -1081,22 +1087,28 @@ function sayNow(){
   const parts=got.parts;if(!parts.length){log('read aloud','nothing to read');return;}
   try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(err){}
   if(!sayEl){sayEl=new Audio();sayEl.preload='auto';sayEl.setAttribute('playsinline','');}
-  const el=sayEl;let i=0,played=0,miss=0;
-  if(/^http/.test(location.protocol))parts.slice(1).forEach(t=>{try{fetch(clipURL(t)).catch(()=>{});}catch(err){}});
+  const el=sayEl,urls=parts.map(clipURL),web=/^http/.test(location.protocol);let i=0,played=0,miss=0;
+  if(web)urls.forEach(clipGet);
+  sayMark(true);
+  const start=(t,src)=>{let settled=false;
+    const fin=ok=>{if(settled||run!==sayRun)return;settled=true;if(ok)played++;else{miss++;log('read aloud: no clip',t);}setTimeout(step,ok?40:0);};
+    el.onended=()=>fin(true);el.onerror=()=>fin(false);
+    try{el.src=src;const p=el.play();if(p&&p.catch)p.catch(err=>{if(!err||err.name!=='AbortError')fin(false);});}catch(err){fin(false);}};
   const step=()=>{
     if(run!==sayRun)return;
-    if(i>=parts.length){el.onended=el.onerror=null;
+    if(i>=parts.length){el.onended=el.onerror=null;sayMark(false);
       if(played)log('read aloud',(got.card?'card, ':'')+played+' clips'+(miss?', '+miss+' without a clip':''));
       else{log('read aloud','browser voice, no clips found');browserVoice(parts.join(' '));}
       return;}
-    const t=parts[i++];let settled=false;
-    const fin=ok=>{if(settled||run!==sayRun)return;settled=true;if(ok)played++;else{miss++;log('read aloud: no clip',t);}setTimeout(step,ok?40:0);};
-    el.onended=()=>fin(true);el.onerror=()=>fin(false);
-    try{el.src=clipURL(t);const p=el.play();if(p&&p.catch)p.catch(err=>{if(!err||err.name!=='AbortError')fin(false);});}catch(err){fin(false);}
+    const k=i++,u=urls[k];
+    /* the first clip starts inside the tap itself, as phones require; later ones wait for their fetched copy */
+    if(k===0||!web||clipMem.has(u)){start(parts[k],clipMem.get(u)||u);return;}
+    clipGet(u).then(o=>{if(run===sayRun)start(parts[k],o||u);});
   };
   step();
 }
-document.getElementById('sayBtn').addEventListener('click',sayNow);
+function sayToggle(){if(sayOn){hush();log('read aloud stopped');return;}sayNow();}
+document.getElementById('sayBtn').addEventListener('click',sayToggle);
 /* the part list and Start over ask first when saved answers would be replaced */
 function eraseCount(p0){
   const [p,pt]=String(p0).split(':'),n=a=>(a||[]).length,ph=a=>(a||[]).filter(r=>r.ph===p).length;
