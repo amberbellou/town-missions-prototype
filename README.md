@@ -36,4 +36,5 @@ Open the live page: https://amberbellou.github.io/town-missions-prototype/
 
 - All missions are samples and will be replaced.
 - The AI is scripted. No names are asked. Answers stay in the open browser tab and are gone when it closes, unless a data file is downloaded. The only outside request the page makes is for two fonts from Google Fonts.
-- It is one HTML file with no build step.
+- Read aloud plays short clips in a computer-made child voice, recorded for this demo. The study would use a human recording or a licensed voice.
+- It is one HTML file plus an `audio` folder of read-aloud clips, with no build step.

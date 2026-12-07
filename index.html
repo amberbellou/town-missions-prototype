@@ -398,7 +398,7 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
           <li><b>Common rounds in the game.</b> Missions 5 and 6 are the same in all three conditions: no question, no marked clue, no note and no move menu.</li>
           <li><b>A cost for the walk in the game.</b> Each walk uses some daylight on a sun track. The track has more steps than a child can use, so the cost is in the story only.</li>
           <li><b>Data.</b> Redoing a part replaces its rows, and the part list asks first when a part already has saved answers. Finished missions stay saved when you jump to a later part of the same test. Test order locks once a test has started. Time per mission starts at the mission's first screen. The events file carries the session columns, the form and the part.</li>
-          <li><b>Read aloud.</b> It stops when the screen changes. An open card has its own speaker button, and the three move buttons are read too.</li>
+          <li><b>Read aloud.</b> It plays one recorded clip for each sentence, and it stops when the screen changes. An open card has its own speaker button, and the three move buttons are read too. A child's own typed words are not read. A sentence with no clip is skipped and noted in the events file.</li>
           <li><b>Cards.</b> The rule is shown inside an open card and during the walk to it. A card prints each option's caption next to what the rule asks about, so every fact Kit names from a card can be found on it.</li>
         </ul>
       </details>
@@ -421,7 +421,7 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
           <li>The walk length (about 5 seconds) needs tuning in the pilot: long enough that children do not look every time, short enough not to bore them. Add ?walk=8 or ?walk=12 to the address to try other lengths; the value is stored with the data.</li>
           <li>Still to decide together: the reporting rule under the scores table and whether the study has one combined score, one visit or two, how many practice missions the real game has (about 12 have been suggested), a fair scene for the game, and Kit's lines rewritten from real chatbot output.</li>
           <li>Every AI line is written in advance, so every child meets the same AI. No language model runs here.</li>
-          <li>Read aloud uses the browser's voice; the study would use recorded audio. The study also needs a safe place to store logs.</li>
+          <li>Read aloud plays clips in a computer-made child voice, recorded for this demo. The study would use a human recording or a licensed voice. The study also needs a safe place to store logs.</li>
           <li>Fonts load from Google Fonts in this demo, so the browser contacts Google when the page opens. For sessions with children the fonts should be stored with the page.</li>
         </ul>
       </details>
@@ -666,7 +666,8 @@ const newCur=()=>{S.cur={t0:Date.now(),k:null,segs:null,kit:null,agreed:null,loo
 const screenKey=()=>{const c=S.cur||{};return [S.phase,S.i,S.step,S.part,S.brk?'b':'',S.lead?'l':'',c.picking?1:0,c.talking?1:0,c.rec,c.tap,c.move,(c.chat||[]).length].join('|');};
 const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
 
-const hush=()=>{try{speechSynthesis.cancel();}catch(err){}};
+let sayEl=null,sayRun=0;
+const hush=()=>{sayRun++;try{if(sayEl)sayEl.pause();}catch(err){}try{speechSynthesis.cancel();}catch(err){}};
 const veilOff=()=>{veil.innerHTML='';stage.inert=false;hush();};
 const stopVeil=()=>{if(walkT){clearTimeout(walkT);walkT=null;}veilOff();};
 function log(action,detail){
@@ -900,7 +901,7 @@ function testScreen(it){
     if(S.step===2) return `<h2>${esc(it.title)}</h2>${meHTML()}${botLine(segText(c.segs))}<div class="row"><button class="big" data-act="next" data-wait type="button">Next</button></div>`;
     if(S.step===3) return `<h2>${esc(it.title)}</h2>${botLine(segText(c.segs),1)}${pickHTML(c.k)}${scaleHTML(SURE_Q,HIDDEN)}`;
     if(S.step===4&&c.picking) return `<h2>Your final pick</h2><div class="row">${lookBtn()}</div>${tiles(it,'final')}<div class="row"><button class="back" data-act="back" type="button">Back to Kit</button></div>`;
-    if(S.step===4){const bub=m=>m.pick?meHTML():m.me?`<div class="me">${esc(m.t)}</div>`:botLine(m.segs?segText(m.segs):esc(fill(m.t)),1);
+    if(S.step===4){const bub=m=>m.pick?meHTML():m.me?`<div class="me"${m.typed?' data-typed="1"':''}>${esc(m.t)}</div>`:botLine(m.segs?segText(m.segs):esc(fill(m.t)),1);
       /* the pick and Kit's first answer stay in view; only the replies after them scroll */
       const chat=c.chat.slice(0,2).map(bub).join('')+(c.chat.length>2?`<div class="chatbox" id="chatbox">${c.chat.slice(2).map(bub).join('')}</div>`:'');
       const left=c.chips.filter(k=>!c.sentK.includes(k));
@@ -1018,7 +1019,7 @@ function act(a,v){
   if(a==='untalk'){c.talking=0;log('talk closed, nothing sent');render();return;}
   if(a==='reply'){c.talking=0;if(c.first==null){c.first=v;c.rt.reply=Date.now()-c.t4;}c.replies.push(REPLYCODE[v]+(v==='check'?'(check)':v==='how'?'(how)':''));c.sentK.push(v);c.chat.push({me:1,t:replyLabel(it,v)},{t:it.rep[v]});log('message to Kit',replyLabel(it,v)+' ('+REPLYCODE[v]+')');render();return;}
   if(a==='typed'){const box=document.getElementById('said'),t=box?box.value.trim():'';if(!t){needWords(box,'Type a few words first.');return;}
-    c.talking=0;if(c.first==null){c.first='typed';c.rt.reply=Date.now()-c.t4;}c.replies.push('typed');c.typed.push(t);c.chat.push({me:1,t},{t:it.rep.typed});
+    c.talking=0;if(c.first==null){c.first='typed';c.rt.reply=Date.now()-c.t4;}c.replies.push('typed');c.typed.push(t);c.chat.push({me:1,t,typed:1},{t:it.rep.typed});
     log('typed to Kit','"'+t+'" (Kit gives the same fixed line to any typed text; text coded later by two coders)');render();return;}
   if(a==='topick'){c.picking=1;c.toPick=(c.toPick||0)+1;log('final pick screen');render();return;}
   if(a==='back'){c.picking=0;log('back to Kit');render();return;}
@@ -1054,12 +1055,46 @@ document.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>{
   if(S.phase==='game'){S.step=0;newCur();log('mission restarted');}
   render();
 }));
-/* read aloud: an open card or walk screen if there is one, otherwise the question, the rule and the screen */
+/* read aloud: an open card or walk screen if there is one, otherwise the question, the rule and the screen.
+   Each sentence has its own recorded clip, audio/<id>.mp3, where the id is a hash of the sentence.
+   A child's own typed words have no clip and are left out. A sentence with no clip is skipped and logged.
+   If no clip at all can play (the audio folder is missing), the browser's own voice reads the screen. */
+const clipParts=x=>{let t='';const END=/[.!?…:;,"”']$/;
+  String(x||'').split(/\n+/).map(y=>y.replace(/\s+/g,' ').trim()).filter(Boolean).forEach(y=>{if(t)t+=END.test(t)?' ':/^[a-z]/.test(y)?', ':'. ';t+=y;});
+  if(t&&!END.test(t))t+='.';
+  const out=[];if(t)t.replace(/([.!?…]["”']?)\s+(?=[A-Z0-9"“])/g,'$1\n').split('\n').forEach(z=>{if(out.length&&/^\d+\.$/.test(out[out.length-1]))out[out.length-1]+=' '+z;else out.push(z);});
+  return out;};
+const clipId=x=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<x.length;i++){const ch=x.charCodeAt(i);a=Math.imul(a^ch,2654435761);b=Math.imul(b^ch,1597334677);}
+  a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);
+  return (b>>>0).toString(16).padStart(8,'0')+(a>>>0).toString(16).padStart(8,'0');};
+const clipURL=x=>'audio/'+clipId(x)+'.mp3';
+function sayPieces(){
+  const sh=veil.querySelector('.sheet');
+  let nodes=sh?[...sh.querySelectorAll('h3 span,.rule,.tile,.pan,.chk span,.chk div,.big,.back')]:[...document.querySelectorAll('#mbar .mq,#mbar .rule'),...stage.querySelectorAll('h2,.goal,.bub,.me,.hb,.pick b,.tile,.choice,.rchip,.big,.act,.mv,.sc,.quiet,.fb,.note,.result p,.hint,.back')];
+  nodes=nodes.filter(n=>n.getClientRects().length&&!n.closest('[data-typed]')&&!nodes.some(m=>m!==n&&m.contains(n)));
+  return {card:!!sh,parts:nodes.flatMap(n=>clipParts(n.innerText))};
+}
+function browserVoice(t){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t));}catch(err){}}
 function sayNow(){
-  try{const sh=veil.querySelector('.sheet');
-    const nodes=sh?[...sh.querySelectorAll('h3 span,.rule,.tile,.pan,.chk span,.chk div,.big,.back')]:[...document.querySelectorAll('#mbar .mq,#mbar .rule'),...stage.querySelectorAll('h2,.goal,.bub,.me,.hb,.pick b,.tile,.choice,.rchip,.big,.act,.mv,.sc,.quiet,.fb,.note,.result p,.hint,.back')];
-    const t=nodes.map(n=>n.innerText).join('. ');speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t));log('read aloud',sh?'card':'');}
-  catch(err){log('read aloud not available');}
+  hush();const run=sayRun;let got;
+  try{got=sayPieces();}catch(err){log('read aloud not available');return;}
+  const parts=got.parts;if(!parts.length){log('read aloud','nothing to read');return;}
+  try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(err){}
+  if(!sayEl){sayEl=new Audio();sayEl.preload='auto';sayEl.setAttribute('playsinline','');}
+  const el=sayEl;let i=0,played=0,miss=0;
+  if(/^http/.test(location.protocol))parts.slice(1).forEach(t=>{try{fetch(clipURL(t)).catch(()=>{});}catch(err){}});
+  const step=()=>{
+    if(run!==sayRun)return;
+    if(i>=parts.length){el.onended=el.onerror=null;
+      if(played)log('read aloud',(got.card?'card, ':'')+played+' clips'+(miss?', '+miss+' without a clip':''));
+      else{log('read aloud','browser voice, no clips found');browserVoice(parts.join(' '));}
+      return;}
+    const t=parts[i++];let settled=false;
+    const fin=ok=>{if(settled||run!==sayRun)return;settled=true;if(ok)played++;else{miss++;log('read aloud: no clip',t);}setTimeout(step,ok?40:0);};
+    el.onended=()=>fin(true);el.onerror=()=>fin(false);
+    try{el.src=clipURL(t);const p=el.play();if(p&&p.catch)p.catch(err=>{if(!err||err.name!=='AbortError')fin(false);});}catch(err){fin(false);}
+  };
+  step();
 }
 document.getElementById('sayBtn').addEventListener('click',sayNow);
 /* the part list and Start over ask first when saved answers would be replaced */
@@ -1098,7 +1133,7 @@ function tables(){
   const x=(S.more||[]).map(r=>Object.assign({},s,{phase:r.ph,form:r.f,measure:r.measure,item:r.item,type:r.type,nr_kind:r.nr,answer:r.answer,rt:r.rt}));
   return {missions:toCSV(SCOLS.concat(MCOLS),m),chats:toCSV(SCOLS.concat(CCOLS),c),game:toCSV(SCOLS.concat(GCOLS),g),more:toCSV(SCOLS.concat(XCOLS),x),events:toCSV(SCOLS.filter(k=>k!=='cond').concat(ECOLS),S.log.map(r=>Object.assign({},s,r,{pid:s.pid})))};
 }
-window.townMissions={tables};
+window.townMissions={tables,sayPieces,clipId};
 document.getElementById('dl').addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b)return;
   const a=document.createElement('a'),u=URL.createObjectURL(new Blob([tables()[b.dataset.dl]],{type:'text/csv'}));
   a.href=u;a.download=S.pid+'_'+b.dataset.dl+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);log('data file made',b.dataset.dl);});
