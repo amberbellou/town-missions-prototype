@@ -156,6 +156,8 @@ body.child .screen{border-radius:0;min-height:min(100dvh,780px)}
 .sheet{background:#fbfcf3;border-radius:22px;padding:18px;max-width:700px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px}
 .sheet h3{font:600 28px/1.1 Fredoka,sans-serif;margin:0;display:flex;gap:10px;align-items:center}
 .sheet h3 svg{width:36px;height:36px}
+.sheet h3 .say{margin-left:auto;flex:none;border:2px solid #1b1f24}
+.sheet h3 .say svg{width:22px;height:22px}
 .sheet>.big{align-self:center}
 .stars{display:flex;gap:4px;justify-content:center}
 .stars svg{width:40px;height:40px}
@@ -215,7 +217,7 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
 <header class="top">
   <div>
     <h1>Town Missions: game prototype</h1>
-    <p>Low-fidelity prototype for review. Missions and drawings are samples. Nothing is saved or sent anywhere.</p>
+    <p>Low-fidelity prototype for review. Missions and drawings are samples. Answers stay on this page until it is closed or reloaded, and none are sent anywhere. The page loads its two fonts from Google Fonts.</p>
   </div>
   <div class="conds" role="group" aria-label="Condition">
     <span>Condition</span>
@@ -292,6 +294,7 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
       <div class="set">
         <label>Child ID <input id="pidIn" type="text" maxlength="12" autocomplete="off" aria-describedby="pidNote"></label>
         <label>Test order <select id="orderIn"><option value="AB">Museum first, then camping</option><option value="BA">Camping first, then museum</option></select></label>
+        <p class="muted" id="orderNote" style="margin:0"></p>
         <p class="muted" id="pidNote" style="margin:0">The ID is made at random. You can type a study code instead, never a name.</p>
         <p class="muted" id="layoutNote" style="margin:0"></p>
         <div class="row"><button class="sm" id="childBtn" type="button">Child view</button></div>
@@ -394,7 +397,8 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
           <li><b>Two sureness ratings per mission.</b> The rating after the final pick is off. Add ?final3 to the address to bring it back.</li>
           <li><b>Common rounds in the game.</b> Missions 5 and 6 are the same in all three conditions: no question, no marked clue, no note and no move menu.</li>
           <li><b>A cost for the walk in the game.</b> Each walk uses some daylight on a sun track. The track has more steps than a child can use, so the cost is in the story only.</li>
-          <li><b>Data.</b> Redoing a part replaces its rows. Time per mission starts at the mission's first screen. The events file carries the session columns, the form and the part.</li>
+          <li><b>Data.</b> Redoing a part replaces its rows, and the part list asks first when a part already has saved answers. Finished missions stay saved when you jump to a later part of the same test. Test order locks once a test has started. Time per mission starts at the mission's first screen. The events file carries the session columns, the form and the part.</li>
+          <li><b>Read aloud.</b> It stops when the screen changes. An open card has its own speaker button, and the three move buttons are read too.</li>
           <li><b>Cards.</b> The rule is shown inside an open card and during the walk to it. A card prints each option's caption next to what the rule asks about, so every fact Kit names from a card can be found on it.</li>
         </ul>
       </details>
@@ -418,6 +422,7 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
           <li>Still to decide together: the reporting rule under the scores table and whether the study has one combined score, one visit or two, how many practice missions the real game has (about 12 have been suggested), a fair scene for the game, and Kit's lines rewritten from real chatbot output.</li>
           <li>Every AI line is written in advance, so every child meets the same AI. No language model runs here.</li>
           <li>Read aloud uses the browser's voice; the study would use recorded audio. The study also needs a safe place to store logs.</li>
+          <li>Fonts load from Google Fonts in this demo, so the browser contacts Google when the page opens. For sessions with children the fonts should be stored with the page.</li>
         </ul>
       </details>
     </div>
@@ -450,7 +455,7 @@ const FARDO={keep:'Keep the answer',book:'Check the book',ask:'Ask the helper wh
 const NRNAME={plain:'plain agreement',off:'off-rule fact',part:'on the rule, not enough'};
 const nrOf=it=>!it||it.type!=='U'?'':(it.nr||({1:'plain',2:'off',3:'part'})[it.level]||'');
 document.documentElement.style.setProperty('--walk',WALK_MS+'ms');
-let walkT=null,walkT0=0,shownAt=Date.now(),shownKey='',readT=null,veilAt=0,guardAt=0;
+let walkT=null,walkT0=0,shownAt=Date.now(),shownKey='',readT=null,veilAt=0,guardAt=0,fpmLast={n:-1,at:0};
 const rt=()=>Date.now()-shownAt;
 const KITLABEL={U:'agrees, no real reason',Jagree:'agrees, real reason',Jdis:'disagrees, real reason'};
 const REPLYCODE={ok:'accept',sure:'doubt',how:'evidence',check:'evidence',typed:'typed'};
@@ -646,7 +651,7 @@ function instFor(it,k){
 const FLOW=[['start','Welcome'],['bg','Background questions'],['warm','Warm-up: looks and sureness'],['pre','Pre-test: Museum trip'],['pre:2','Pre-test, part 2: chats'],['intro','Meet Pip'],['game','Game: 6 town missions'],['post','Post-test: Camping trip'],['post:2','Post-test, part 2: chats'],['post:far','Post-test: about Kit, new format, open question'],['end','End questions'],['debrief','Explanation for every child']];
 
 let S;
-const fresh=()=>({pid:'P-'+Math.floor(1000+Math.random()*9000),cond:'rec',order:'AB',flipYN:Math.random()<.5,actOrder:shuffle(['talk','look','pick']),early:0,phase:'start',i:0,step:0,part:1,t0:Date.now(),log:[],tests:[],rg:[],more:[],game:[],done:[],recs:[],looks:0,walks:0,lead:0,fp:{ever:null,which:[]},farOrder:shuffle(['keep','book','ask']),cur:null});
+const fresh=()=>({pid:'P-'+Math.floor(1000+Math.random()*9000),cond:'rec',order:'AB',flipYN:Math.random()<.5,actOrder:shuffle(['talk','look','pick']),early:0,phase:'start',i:0,step:0,part:1,t0:Date.now(),log:[],tests:[],rg:[],more:[],game:[],done:[],recs:[],recsBy:{},looks:0,walks:0,lead:0,fp:{ever:null,which:[]},farOrder:shuffle(['keep','book','ask']),cur:null});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const isTest=()=>S.phase==='pre'||S.phase==='post';
@@ -661,7 +666,9 @@ const newCur=()=>{S.cur={t0:Date.now(),k:null,segs:null,kit:null,agreed:null,loo
 const screenKey=()=>{const c=S.cur||{};return [S.phase,S.i,S.step,S.part,S.brk?'b':'',S.lead?'l':'',c.picking?1:0,c.talking?1:0,c.rec,c.tap,c.move,(c.chat||[]).length].join('|');};
 const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
 
-const stopVeil=()=>{if(walkT){clearTimeout(walkT);walkT=null;}veil.innerHTML='';};
+const hush=()=>{try{speechSynthesis.cancel();}catch(err){}};
+const veilOff=()=>{veil.innerHTML='';stage.inert=false;hush();};
+const stopVeil=()=>{if(walkT){clearTimeout(walkT);walkT=null;}veilOff();};
 function log(action,detail){
   const it=item();
   S.log.push({sec:((Date.now()-S.t0)/1000).toFixed(1),ms:Date.now()-S.t0,rt:rt(),clock:clock(),pid:S.pid,cond:S.cond,phase:S.phase,form:isTest()?formKey():'',part:isTest()?String(S.part):'',item:it?S.i+1:'',type:it?it.type:'',level_or_kind:it?(it.level||it.nr||''):'',step:S.step,action,detail:detail||''});
@@ -687,16 +694,18 @@ function cardHTML(it){
   return `<div class="work"><svg class="doc" viewBox="0 0 120 90" aria-hidden="true">${ART[c.doc.split(':')[0]](c.doc.split(':')[1]||'')}</svg><div class="chk"><span>Checklist</span>${c.list.map(([i,t])=>`<div>${ico(i)}${esc(t)}</div>`).join('')}</div></div>`;
 }
 function sheet(title,body,rule){
-  veil.innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-label="${esc(title)}"><h3>${ico('i-look')}${esc(title)}</h3>${rule||''}${body}<button class="big" data-act="closecard" type="button">Close</button></div></div>`;
-  veilAt=Date.now();veil.querySelector('button').focus();
+  hush();
+  veil.innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-label="${esc(title)}"><h3>${ico('i-look')}<span>${esc(title)}</span><button class="say" data-act="say" type="button" aria-label="Read aloud"><svg aria-hidden="true"><use href="#i-speak"/></svg></button></h3>${rule||''}${body}<button class="big" data-act="closecard" type="button">Close</button></div></div>`;
+  stage.inert=true;veilAt=Date.now();veil.querySelector('.big').focus();
 }
 function walk(name,done,rule){
-  walkT0=Date.now();veilAt=walkT0;log('look: walk starts',name);
-  veil.innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-label="Going to get ${esc(name)}"><h3>${ico('i-look')}Going to get ${esc(name)}…</h3>${rule||''}<div class="road"><svg class="walker" viewBox="-20 -34 40 60" aria-hidden="true">${kid(0,0,'#1aa6a0',SKIN[1])}</svg></div><div class="bar"><i></i></div><button class="back" data-act="stopwalk" type="button">Stop and go back</button></div></div>`;
-  veil.querySelector('button').focus();
-  walkT=setTimeout(()=>{walkT=null;veil.innerHTML='';done();},WALK_MS);
+  if(walkT){clearTimeout(walkT);walkT=null;}
+  hush();walkT0=Date.now();veilAt=walkT0;log('look: walk starts',name);
+  veil.innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-label="Going to get ${esc(name)}"><h3>${ico('i-look')}<span>Going to get ${esc(name)}…</span></h3>${rule||''}<div class="road"><svg class="walker" viewBox="-20 -34 40 60" aria-hidden="true">${kid(0,0,'#1aa6a0',SKIN[1])}</svg></div><div class="bar"><i></i></div><button class="back" data-act="stopwalk" type="button">Stop and go back</button></div></div>`;
+  stage.inert=true;veil.querySelector('button').focus();
+  walkT=setTimeout(()=>{walkT=null;veilOff();done();},WALK_MS);
 }
-function stopWalk(){if(walkT){clearTimeout(walkT);walkT=null;}if(S.cur)S.cur.walkStops=(S.cur.walkStops||0)+1;log('walk stopped',((Date.now()-walkT0)/1000).toFixed(1)+' s');veil.innerHTML='';guardAt=Date.now();
+function stopWalk(){if(walkT){clearTimeout(walkT);walkT=null;}if(S.cur)S.cur.walkStops=(S.cur.walkStops||0)+1;log('walk stopped',((Date.now()-walkT0)/1000).toFixed(1)+' s');veilOff();guardAt=Date.now();
   if(S.cur&&S.cur.move==='check'&&!S.cur.looked){S.cur.move=null;S.cur.pending=null;}render();}
 function openCard(){
   const it=item(),c=S.cur;
@@ -715,9 +724,10 @@ function needWords(box,msg){
   n.textContent=msg;box.focus();log('empty box',msg);
 }
 function closeCard(){
-  const t=S.phase==='warm'?S.demoAt:S.cur.openAt;
+  if(!veil.firstChild)return;
+  const t=(S.phase==='warm'?S.demoAt:(S.cur?S.cur.openAt:0))||Date.now();
   if(S.phase!=='warm'&&S.cur)S.cur.lookMs=(S.cur.lookMs||0)+(Date.now()-t);
-  log('close card',((Date.now()-t)/1000).toFixed(1)+' s open');veil.innerHTML='';guardAt=Date.now();
+  log('close card',((Date.now()-t)/1000).toFixed(1)+' s open');veilOff();guardAt=Date.now();
   if(S.cur&&S.cur.pending){const f=S.cur.pending;S.cur.pending=null;f();}else render();
 }
 
@@ -765,7 +775,7 @@ function render(){
   document.getElementById('where').textContent=where;
   document.getElementById('mbar').innerHTML=it&&!S.brk&&!S.lead&&(isTest()||S.step<4)?`<span class="mq">${esc(it.goal)}</span>${ruleHTML(it)}`:'';
   stage.innerHTML=h;
-  const key=screenKey();if(key!==shownKey){shownKey=key;shownAt=Date.now();}
+  const key=screenKey();if(key!==shownKey){shownKey=key;shownAt=Date.now();hush();}
   clearTimeout(readT);const w=stage.querySelector('[data-wait]'),left=READ_MS-rt();
   if(w&&left>0){w.disabled=true;readT=setTimeout(()=>{w.disabled=false;},left);}
   const cb=document.getElementById('chatbox');if(cb)cb.scrollTop=cb.scrollHeight;
@@ -915,7 +925,7 @@ function testRow(f,n,it,c){
 }
 function finishForm(){
   const f=formKey();
-  S.recs.forEach((c,n)=>S.tests.push(testRow(f,n+1,c.inst||form().items[n],c)));
+  if(S.recs.length){const ph=S.phase;S.tests=S.tests.filter(r=>r.ph!==ph);S.recs.forEach((c,n)=>{if(c)S.tests.push(testRow(f,n+1,c.inst||form().items[n],c));});}
   log('form scored','Form '+f);
   go(S.phase==='pre'?'intro':'end');
 }
@@ -923,9 +933,13 @@ function finishForm(){
 /* ---------- actions ---------- */
 function go(p0){
   const [p,pt]=String(p0).split(':');
-  if(p==='start'){const cond=S?S.cond:'rec',order=S&&S.order?S.order:'AB';S=fresh();S.cond=cond;S.order=order;}
+  if(p==='start'){const cond=S?S.cond:'rec',order=S&&S.order?S.order:'AB',pid=S&&S.pidTyped?S.pid:'';S=fresh();S.cond=cond;S.order=order;if(pid){S.pid=pid;S.pidTyped=1;}}
   stopVeil();
-  S.phase=p;S.i=0;S.step=0;S.part=1;S.recs=[];S.brk=0;S.lead=0;if(p==='warm')S.demoLooked=0;
+  S.phase=p;S.i=0;S.step=0;S.part=1;S.brk=0;S.lead=0;if(p==='warm')S.demoLooked=0;
+  /* finished missions of a test stay when the jump goes to a later part of the same test */
+  S.recsBy=S.recsBy||{};
+  if(isTest()&&pt)S.recs=S.recsBy[p]||(S.recsBy[p]=[]);
+  else{S.recs=[];if(isTest())S.recsBy[p]=S.recs;}
   if(isTest()){const keep=r=>r.ph!==p;
     if(!pt)S.tests=S.tests.filter(keep);
     if(pt!=='far')S.rg=S.rg.filter(keep);
@@ -943,7 +957,7 @@ function startFar(){S.part='far';S.i=0;S.step=0;newCur();log('homework helper it
 /* after a test mission: the next mission, the break, or the chats. Parts 1 and 2 are the same at pre-test and post-test;
    everything that only the post-test has (the question about Kit, the homework helper, the open question) comes after them. */
 function afterMission(){
-  const c=S.cur;c.ms=Date.now()-c.t0;S.recs[S.i]=c;
+  const c=S.cur;c.ms=Date.now()-c.t0;S.recs[S.i]=c;(S.recsBy=S.recsBy||{})[S.phase]=S.recs;
   if(S.i<form().items.length-1){S.i++;S.step=0;newCur();log('next test mission');if(S.i===breakAfter()){S.brk=Date.now();log('break screen','after mission '+S.i);}render();return;}
   startChats();
 }
@@ -964,13 +978,15 @@ function fpDone(){
 function act(a,v){
   const it=item(),c=S.cur;
   if(c){c.rt=c.rt||{};c.replies=c.replies||[];}
+  if(a==='say'){sayNow();return;}
   if(a==='go'){go(v);return;}
   if(a==='card'){openCard();return;}
   if(a==='demolook'){openDemoCard();return;}
   if(a==='endbreak'){log('break ended',((Date.now()-S.brk)/1000).toFixed(0)+' s');S.brk=0;if(S.cur)S.cur.t0=Date.now();render();return;}
   if(a==='endlead'){S.lead=0;log('what counts screen read');if(S.cur)S.cur.t0=Date.now();render();return;}
   if(a==='fp1'){S.fp.ever=+v;S.fp.rt1=rt();log('did Kit ever agree without a real reason?',FPW[v]);if(+v===0){fpDone();return;}S.step=1;render();return;}
-  if(a==='fpm'){const n=+v,w=S.fp.which,k=w.indexOf(n);if(k<0)w.push(n);else w.splice(k,1);log(k<0?'mission tapped':'mission untapped',form().items[n].title);render();return;}
+  if(a==='fpm'){const n=+v,w=S.fp.which,k=w.indexOf(n);
+    if(fpmLast.n===n&&Date.now()-fpmLast.at<GUARD_MS){S.early=(S.early||0)+1;log('tap too soon, ignored','fpm');return;}fpmLast={n,at:Date.now()};if(k<0)w.push(n);else w.splice(k,1);log(k<0?'mission tapped':'mission untapped',form().items[n].title);render();return;}
   if(a==='fpdone'){fpDone();return;}
   if(a==='trust'){const r=FAR[S.i];S.more.push({ph:S.phase,f:formKey(),measure:'homework helper: trust',item:(S.i+1)+' '+r.kid,type:r.type,nr:nrOf(r),answer:+v,rt:rt()});
     log('trust in the helper\'s answer',TRUST[v-1]+' ('+(r.type==='J'?'real reason':'no reason, '+NRNAME[nrOf(r)])+')');
@@ -1027,10 +1043,10 @@ function act(a,v){
     return;}
 }
 
-stage.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+stage.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||veil.firstChild)return;
   if(rt()<GUARD_MS||Date.now()-guardAt<GUARD_MS){S.early=(S.early||0)+1;log('tap too soon, ignored',b.dataset.act);return;}
   act(b.dataset.act,b.dataset.v);});
-stage.addEventListener('keydown',e=>{if(e.target.id==='said'&&e.key==='Enter'){e.preventDefault();act('typed');return;}const b=e.target.closest('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(b.dataset.act,b.dataset.v);}});
+stage.addEventListener('keydown',e=>{if(veil.firstChild)return;if(e.target.id==='said'&&e.key==='Enter'){e.preventDefault();act('typed');return;}const b=e.target.closest('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(b.dataset.act,b.dataset.v);}});
 veil.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||Date.now()-veilAt<GUARD_MS)return;act(b.dataset.act,b.dataset.v);});
 document.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.cbtn').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
@@ -1038,11 +1054,25 @@ document.querySelectorAll('.cbtn').forEach(b=>b.addEventListener('click',()=>{
   if(S.phase==='game'){S.step=0;newCur();log('mission restarted');}
   render();
 }));
-document.getElementById('sayBtn').addEventListener('click',()=>{
-  try{const t=[...document.querySelectorAll('#mbar .mq,#mbar .rule'),...stage.querySelectorAll('h2,.goal,.bub,.me,.hb,.pick b,.tile,.choice,.rchip,.big,.act,.sc,.quiet,.fb,.note,.result p,.hint')].map(n=>n.innerText).join('. ');speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t));log('read aloud');}catch(err){}
-});
-document.getElementById('flow').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.p);});
-document.getElementById('resetBtn').addEventListener('click',()=>go('start'));
+/* read aloud: an open card or walk screen if there is one, otherwise the question, the rule and the screen */
+function sayNow(){
+  try{const sh=veil.querySelector('.sheet');
+    const nodes=sh?[...sh.querySelectorAll('h3 span,.rule,.tile,.pan,.chk span,.chk div,.big,.back')]:[...document.querySelectorAll('#mbar .mq,#mbar .rule'),...stage.querySelectorAll('h2,.goal,.bub,.me,.hb,.pick b,.tile,.choice,.rchip,.big,.act,.mv,.sc,.quiet,.fb,.note,.result p,.hint,.back')];
+    const t=nodes.map(n=>n.innerText).join('. ');speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t));log('read aloud',sh?'card':'');}
+  catch(err){log('read aloud not available');}
+}
+document.getElementById('sayBtn').addEventListener('click',sayNow);
+/* the part list and Start over ask first when saved answers would be replaced */
+function eraseCount(p0){
+  const [p,pt]=String(p0).split(':'),n=a=>(a||[]).length,ph=a=>(a||[]).filter(r=>r.ph===p).length;
+  if(p==='start')return n(S.tests)+n(S.rg)+n(S.more)+n(S.game);
+  if(p==='game')return n(S.game);
+  if(p==='pre'||p==='post')return (pt?0:ph(S.tests)+n((S.recsBy||{})[p]))+(pt==='far'?0:ph(S.rg))+ph(S.more);
+  return 0;
+}
+const askErase=p0=>!eraseCount(p0)||window.confirm(p0==='start'?'Start over? This clears every saved answer in this session.':'This part already has saved answers. Start it again and replace them?');
+document.getElementById('flow').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&askErase(b.dataset.p))go(b.dataset.p);});
+document.getElementById('resetBtn').addEventListener('click',()=>{if(askErase('start'))go('start');});
 document.getElementById('copyBtn').addEventListener('click',async()=>{
   const csv=tables().events;
   const out=document.getElementById('copyOut');
@@ -1074,13 +1104,14 @@ document.getElementById('dl').addEventListener('click',e=>{const b=e.target.clos
   a.href=u;a.download=S.pid+'_'+b.dataset.dl+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);log('data file made',b.dataset.dl);});
 
 /* ---------- session box and child view ---------- */
-document.getElementById('pidIn').addEventListener('change',e=>{const v=e.target.value.trim().replace(/[^A-Za-z0-9_-]/g,'').slice(0,12);if(v){S.pid=v;log('child ID set',v);}else side();});
-document.getElementById('orderIn').addEventListener('change',e=>{S.order=e.target.value;log('test order set',S.order==='BA'?'camping first':'museum first');if(isTest())go(S.phase);else render();});
+document.getElementById('pidIn').addEventListener('change',e=>{const v=e.target.value.trim().replace(/[^A-Za-z0-9_-]/g,'').slice(0,12);if(v){S.pid=v;S.pidTyped=1;e.target.value=v;log('child ID set',v);}else side();});
+const orderLocked=()=>isTest()||S.tests.length>0||S.rg.length>0||(S.more||[]).length>0||Object.values(S.recsBy||{}).some(a=>a&&a.length);
+document.getElementById('orderIn').addEventListener('change',e=>{if(orderLocked()){e.target.value=S.order==='BA'?'BA':'AB';return;}S.order=e.target.value;log('test order set',S.order==='BA'?'camping first':'museum first');render();});
 const childView=on=>{document.body.classList.toggle('child',on);log(on?'child view on':'child view off');};
 document.getElementById('childBtn').addEventListener('click',()=>childView(true));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('child'))childView(false);});
 {let holdT=null;const bar=document.querySelector('.hud');
- bar.addEventListener('pointerdown',e=>{if(!document.body.classList.contains('child')||e.target.closest('button'))return;holdT=setTimeout(()=>childView(false),2000);});
+ bar.addEventListener('pointerdown',e=>{if(!document.body.classList.contains('child')||e.target.closest('button'))return;clearTimeout(holdT);holdT=setTimeout(()=>childView(false),2000);});
  ['pointerup','pointerleave','pointercancel'].forEach(t=>bar.addEventListener(t,()=>clearTimeout(holdT)));}
 
 /* ---------- researcher panel ---------- */
@@ -1142,7 +1173,8 @@ function side(){
   const first=S.order==='BA'?'B':'A',second=first==='A'?'B':'A',flowT=(k,t)=>k==='pre'?'Pre-test: '+TESTS[first].name:k==='post'?'Post-test: '+TESTS[second].name:t;
   document.getElementById('flow').innerHTML=FLOW.map(([k,t])=>`<li><button data-p="${k}" class="${k===now?'now':''}" type="button">${flowT(k,t)}</button></li>`).join('');
   const pi=document.getElementById('pidIn');if(document.activeElement!==pi)pi.value=S.pid;
-  document.getElementById('orderIn').value=S.order==='BA'?'BA':'AB';
+  const oi=document.getElementById('orderIn'),lock=orderLocked();oi.value=S.order==='BA'?'BA':'AB';oi.disabled=lock;
+  document.getElementById('orderNote').textContent=lock?'Test order is locked once a test has started. Press Start over to change it.':'';
   document.getElementById('layoutNote').textContent=`Button places for this child, set at random and stored with the data: "${S.flipYN?'No':'Yes'}" on the left; moves in the order ${(S.actOrder||['talk','look','pick']).map(k=>({talk:'Talk',look:'Look',pick:'Final pick'})[k]).join(', ')}. Walk: ${WALK_S} seconds. Sureness ratings per mission: ${FINAL_SURE?3:2}.`;
   document.getElementById('what').textContent=what();
   const yn=x=>x?'yes':'no';
