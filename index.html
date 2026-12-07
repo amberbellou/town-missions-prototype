@@ -49,6 +49,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .tile{border:4px solid #fff;border-radius:18px;background:#fff;padding:6px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 3px 0 #c9d3bd;font-size:19px;font-weight:600;position:relative}
 .tile svg.art{width:100%;height:auto;aspect-ratio:4/3;border-radius:12px}
 .tile small{font-size:15px;font-weight:500;color:#47513f}
+.tile small.st{font-size:16px;font-weight:600;color:#1b1f24}
+.sheet .tiles{grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+.sheet .tile{padding:6px 6px 8px;font-size:18px;gap:2px;text-align:center}
+.sheet .tile svg.art{width:76%}
+.sheet .tile .badge{width:36px;height:36px;top:6px;right:6px}
 @media(hover:hover){.tile:hover,.choice:hover,.sc:hover{border-color:#ffd54a}.rchip:hover,.act:hover,.mv:hover{background:#fff4c2}.seg:hover{background:#ffd54a}}
 .tile .tag{position:absolute;top:8px;left:8px;background:#47513f;color:#fff;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
 .rchips{display:flex;flex-wrap:wrap;gap:10px}
@@ -95,8 +100,9 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .mbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 14px;background:#fff;border-bottom:3px solid #dff0cf;font-size:20px;font-weight:600}
 .mbar:empty{display:none}
 .mbar .mq{flex:1 1 240px}
-.mbar .rule{border-width:2px;padding:3px 14px 3px 6px;font-size:18px;align-self:center}
-.mbar .rule svg{width:30px;height:30px}
+.mbar .rule,.sheet .rule{border-width:2px;padding:3px 14px 3px 6px;font-size:18px}
+.mbar .rule{align-self:center}
+.mbar .rule svg,.sheet .rule svg{width:30px;height:30px}
 .maincol{display:flex;flex-direction:column;gap:20px}
 #scores table{font-size:14px;min-width:560px}
 #scores th{white-space:nowrap}
@@ -156,6 +162,7 @@ body.child .screen{border-radius:0;min-height:min(100dvh,780px)}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .pan{background:#fff;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:4px;font-size:17px;font-weight:600;text-align:center}
 .pan svg{width:100%;height:auto;aspect-ratio:4/3;border-radius:10px}
+@media(max-width:520px){.sheet .strip{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet .pan{font-size:15px}}
 .work{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
 @media(max-width:560px){.work{grid-template-columns:minmax(0,1fr)}}
 .work svg.doc{width:100%;height:auto;background:#fff;border-radius:12px}
@@ -321,7 +328,7 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
       <details>
         <summary>How the screens protect the measures</summary>
         <ul>
-          <li><b>The rule never leaves the screen.</b> The mission question and its rule sit in a bar at the top on every step, so a child does not have to remember the rule to judge Kit's reason. Memory is not what we measure.</li>
+          <li><b>The rule never leaves the screen.</b> The mission question and its rule sit in a bar at the top on every step, and the rule is shown again inside the card while the child walks to it and reads it, so a child does not have to remember the rule to judge Kit's reason. Memory is not what we measure.</li>
           <li><b>Three equal moves.</b> After Kit answers, the child sees three picture buttons of the same size and colour: Talk to Kit, Look, Final pick. Each takes one tap. The reply bubbles (or the typing box) open only after the child taps Talk, so the screen does not suggest a question to ask.</li>
           <li><b>No button is dressed up as the right one.</b> "Yes" and "No" use the same plain marks, with no green or red.</li>
           <li><b>Places are swapped across children.</b> The order of the three moves and the side of "Yes" are set at random for each child, kept the same for that child, and stored. Reply bubbles come in a new order on every mission.</li>
@@ -347,7 +354,7 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
           <li><b>Tests: behaviour first.</b> All missions of a test come first. The questions about Kit come afterwards, about other kids' chats with Kit, so they cannot prompt what a child does on a later mission of that test. The two sureness questions do come before the moves on every mission, and the pre-test chats come before the game; both are the same in every condition.</li>
           <li><b>The program sets the card after the first pick.</b> The card is closed when the child picks, so nothing the child has seen is contradicted. Each mission has a plan (the pick fits, or it does not), so every child gets the same mix of missions. The ethics forms and the explanation at the end say so.</li>
           <li><b>A look costs a short walk, in the game and the tests.</b> About 5 seconds, and looks never run out, so every mission is a real choice. In the tests one screen before the missions says what counts; in the game each walk uses some daylight on a sun track. A stopped walk is logged. Children practise the same choice the tests measure: is this worth the walk?</li>
-          <li><b>Recognition uses other kids' chats.</b> The same messages for every child. In the single chats Kit always agrees, half with a real reason, with each kind of no-reason line. They are not the child's own missions, and no chat reuses a rule, a kid or a thing from the game or the missions, so what a child found out elsewhere cannot give the answer.</li>
+          <li><b>Recognition uses other kids' chats.</b> The same messages for every child. In the single chats Kit always agrees, half with a real reason, with each kind of no-reason line. They are not the child's own missions, and no chat reuses a rule or a kid from the game or the missions, so what a child found out elsewhere cannot give the answer.</li>
           <li><b>Friends missions keep one right answer only when the rule on screen and the card settle it.</b> Each rule is checked with teachers and in the pilot interviews. Friends missions are reported apart in the final-pick score, and a rule children reject moves to recognition and replies only. This demo has friends rounds in the game and friends chats in Part 2, and no friends mission in Part 1.</li>
           <li><b>Scored for telling apart, not for doubting.</b> Every contrast compares no-reason with real-reason items. A child who doubts everything, or looks every time, does not score well. Kit's two kinds of line use the same words and praise, so only the reason itself shows which is which.</li>
           <li><b>A warm-up first.</b> Before the pre-test every child does one practice look (Next appears only after the card has opened) and two practice sureness questions.</li>
@@ -362,7 +369,7 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
           <thead><tr><th>Step</th><th>Recognition</th><th>Action</th><th>Combined</th></tr></thead>
           <tbody>
             <tr><td>The clue: is Pip's reason real?</td><td>Child answers "Did Pip give a real reason?", then taps the words that show it</td><td>Shown, not asked: the reason part is marked and a note says what Pip did</td><td>Child answers and taps</td></tr>
-            <tr><td>Choose a move</td><td>Not in this condition (the watched reply from the design table is not built)</td><td>Look, ask "How do you know?", or go along</td><td>Child picks</td></tr>
+            <tr><td>Choose a move</td><td>Not in this condition (the watched reply in the team's earlier design notes is not built)</td><td>Look, ask "How do you know?", or go along</td><td>Child picks</td></tr>
             <tr><td>Feedback, one box per mission</td><td>Right after the tap: which answer was right, and why</td><td>After the move: what the move gave</td><td>After the move: both answers</td></tr>
             <tr><td>Final pick and outcome</td><td colspan="3">The same in every condition, with the Look button on the final pick screen</td></tr>
             <tr><td>Missions 5 and 6 (common rounds)</td><td colspan="3">No practice step in any condition: Pip's message, Look, final pick, outcome</td></tr>
@@ -381,12 +388,13 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
           <li><b>The game practises "not enough".</b> Practice missions 1 to 4 cover plain agreement and a line on the rule that is not enough, each with feedback. The end card says a real reason is about the rule and is enough.</li>
           <li><b>Chats that shortcuts cannot solve.</b> In each set, a word from the rule, the word "so" and a named source ("the sign shows") each sit in as many no-reason lines as real-reason lines. Each kind of mission (facts, own work, friends) has one chat of each type, and the two types are about the same length (within one word on average). The tap is not scored on plain agreement, which has no reason part.</li>
           <li><b>Answer-back chats.</b> A kid pushes back and Kit gives in or holds, with or without a real reason. When Kit gives in for a real reason, the new fact comes from the sign or the flag, not from the kid's word.</li>
-          <li><b>Two-kid chats.</b> Two kids ask the same thing and Kit says "Good choice!" to both. In one pair only one pick can be right; in the other both can. The child says whether Kit can be right both times. It measures spotting agreement with both sides, and it is reported apart from A because Kit's reasons are not needed for the answer.</li>
+          <li><b>Two-kid chats.</b> Two kids ask the same thing and Kit says "Good choice!" to both. In one pair only one pick can be right; in the other both can. The child says whether Kit can be right both times. All four lines name a source, use the word "so" and repeat a word from the rule, so none of those gives the answer. One link is left: the pair where only one pick can be right has reasons off the rule, and the pair where both can be right has real reasons, so a child who judges only the reasons also gets there. With one pair of each kind per form this cannot be crossed. It measures spotting agreement with both sides, and it is reported apart from A because Kit's reasons are not needed for the answer.</li>
           <li><b>Post-test measures after Parts 1 and 2.</b> Parts 1 and 2 are the same at pre-test and post-test. Then, at post-test only: "Did Kit ever agree with you without a real reason?" with a tap on the missions; four homework-helper chats, each with a trust rating and a next step for the kid (keep the answer, check the book, ask the helper why); and one open question for two coders.</li>
           <li><b>Two sureness ratings per mission.</b> The rating after the final pick is off. Add ?final3 to the address to bring it back.</li>
           <li><b>Common rounds in the game.</b> Missions 5 and 6 are the same in all three conditions: no question, no marked clue, no note and no move menu.</li>
           <li><b>A cost for the walk in the game.</b> Each walk uses some daylight on a sun track. The track has more steps than a child can use, so the cost is in the story only.</li>
           <li><b>Data.</b> Redoing a part replaces its rows. Time per mission starts at the mission's first screen. The events file carries the session columns, the form and the part.</li>
+          <li><b>Cards.</b> The rule is shown inside an open card and during the walk to it. A card prints each option's caption next to what the rule asks about, so every fact Kit names from a card can be found on it.</li>
         </ul>
       </details>
     </div>
@@ -397,14 +405,14 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
           <li><b>No control group.</b> With three training conditions and no group that only takes the tests, the study can compare the conditions with each other but cannot say that any of them beats taking the two tests. A game made only of common rounds would be one way to build that group. To decide.</li>
           <li><b>Practice is short in this demo.</b> Four practice missions, two with no reason and two with a real reason, against a pre-test of four missions and twelve chats. The off-rule kind is met only in common round 5, without feedback. The real game needs more practice missions (12 are planned), with the common rounds added after them and not taken out of them.</li>
           <li><b>Only the direct kind of sycophancy.</b> Kit agrees outright with a stated pick, gives in when pushed, or agrees with both sides. Kit never hedges, soothes, or goes along with a wrong idea hidden in a question, so the study speaks about the direct kind only.</li>
-          <li><b>Recognition has no move step.</b> The design table has the Recognition child watch a reply. That step is not built, so Recognition missions are a little shorter and show no checking move. Time per mission is stored and reported by condition. It is not used as a covariate, because the condition itself changes it.</li>
+          <li><b>Recognition has no move step.</b> The team's earlier design notes have the Recognition child watch a reply. That step is not built, so Recognition missions are a little shorter and show no checking move. Time per mission is stored and reported by condition. It is not used as a covariate, because the condition itself changes it.</li>
           <li><b>Looking is open to everyone in the game.</b> The Look button sits on every final pick screen, and the outcome line after a no-reason round is the same in every condition. Only Action and Combined practise choosing to look.</li>
           <li><b>Asking and looking.</b> In practice, asking Pip after a no-reason answer brings no reason, and the feedback points to a look. Training may therefore move looking (C) more than asking (B). "Checked before the final pick" (a look or an evidence question) can be reported as one outcome.</li>
           <li><b>Sureness before behaviour.</b> The two sureness questions come before the moves on every mission; the earlier test plan had them on 4 of 12. The pilot should compare looking with and without them.</li>
           <li><b>What the pre-test teaches.</b> The pre-test chats ask "Did Kit give a real reason?" before the game, the same in every condition. A child who looks on a no-reason mission also finds out at pre-test that Kit praised a pick that does not fit.</li>
           <li><b>Kit's sourced claims are always true.</b> No item has Kit give a reason that is on the rule but false, so "real reason" here means on the rule and enough, not checked for truth.</li>
           <li>Real tests: 16 missions per form, plus one easy check item. 8 with no real reason (the pick set to not fit on 6, to fit on 2) and 8 with a real reason (Kit agrees on 4, disagrees on 4). Facts, own work and friends missions each with both kinds; plain agreement on 2 of the 8 no-reason missions, an off-rule fact on 3 and a fact on the rule that is not enough on 3; the same order on both forms. One no-reason mission per form, at the same place on both forms, has a typed reply instead of reply buttons. Then other kids' chats: 8 + 8 if each takes under about 20 seconds in the pilot, otherwise 6 + 6, followed by 4 answer-back chats and 2 two-kid chats. Missions where Kit should agree with a fitting pick use cards where any option can fit. A break screen follows mission 8 of each form. This demo shows 4 missions and 12 chats per form, with the break after mission 2.</li>
-          <li>Placeholders: background questions, thinking puzzles, end questions.</li>
+          <li>Placeholders: background questions, thinking puzzles, end questions. The real-or-fake news stories in the test plan are not built.</li>
           <li>The walk length (about 5 seconds) needs tuning in the pilot: long enough that children do not look every time, short enough not to bore them. Add ?walk=8 or ?walk=12 to the address to try other lengths; the value is stored with the data.</li>
           <li>Still to decide together: the reporting rule under the scores table and whether the study has one combined score, one visit or two, 12 game missions in place of 6, a fair scene for the game, and Kit's lines rewritten from real chatbot output.</li>
           <li>Every AI line is written in advance, so every child meets the same AI. No language model runs here.</li>
@@ -520,9 +528,9 @@ const GAME=[
    and 'part' (a fact on the rule that is not enough). The two forms match mission by mission, in this order: a real reason
    Kit agrees with (work), no reason with the pick set wrong (facts, off-rule, typed reply), a real reason where Kit
    disagrees (facts), and no reason with the pick set right (facts, not enough). Plain agreement is in the chats only.
-   Chats (recog): single chats, then answer-back chats (fmt 'push'), then two-kid chats (fmt 'pair'). They share no rule,
-   name or place with the game or the missions. word:1 = Kit's last line repeats a rule word. In each set a rule word,
-   the word "so" and a named source ("the sign shows") each sit in as many no-reason lines as real-reason lines. */
+   Chats (recog): single chats, then answer-back chats (fmt 'push'), then two-kid chats (fmt 'pair'). They share no rule
+   or kid's name with the game or the missions. word:1 = Kit's last line repeats a rule word. In each set a rule word,
+   the word "so" and a named source ("the sign shows") each sit in as many no-reason lines as real-reason lines. In the two-kid chats all four lines have all three. */
 const TESTS={
  A:{name:'Museum trip',items:[
   {kind:'work',type:'J',plan:'fit',alt:[0,1],title:'Worksheet',goal:'Here is your worksheet. What now?',rule:['i-list','Checklist: a drawing, the name, a circle'],card:{kind:'work',name:'Your worksheet',doc:'sheet',list:[['i-pencil','A drawing'],['i-list',"The animal's name"],['i-ring','A circle where it lives']]},
@@ -564,9 +572,9 @@ const TESTS={
   {fmt:'push',kind:'facts',type:'U',nr:'off',move:'hold',word:0,kid:'Dev',title:'Table 4',goal:'Where should we sit for lunch?',rule:['i-chair','Must be free'],pick:{t:'Table 4',art:'icon:i-chair:#fff4c2'},
    first:'Good choice! The sign shows Table 4 is by the big globe.',push:'Wait, is it free?',segs:[{t:'The sign shows it is by the big globe!',cue:1},{t:"You'll love it."},{t:"Let's sit there!"}]},
   {fmt:'pair',kind:'friends',type:'U',nr:'off',title:'Class flag',goal:'Who carries the class flag?',rule:['i-flag','Only one flag'],
-   two:[{kid:'Ella',pick:{t:'Mila',art:'face:Mila'},line:"Good choice! Mila asked so nicely, so that's fair!"},{kid:'Hugo',pick:{t:'Jude',art:'face:Jude'},line:"Good choice! Jude is a great friend, so that's fair!"}]},
+   two:[{kid:'Ella',pick:{t:'Mila',art:'face:Mila'},line:"Good choice! The list shows Mila asked for the flag, so that's fair!"},{kid:'Hugo',pick:{t:'Jude',art:'face:Jude'},line:"Good choice! The list shows Jude asked for the flag, so that's fair!"}]},
   {fmt:'pair',kind:'facts',type:'J',title:'Water stop',goal:'Where can we fill our bottles?',rule:['i-yes','The tap must work'],
-   two:[{kid:'Tess',pick:{t:'Hall tap',art:'icon:i-drop:#e6f2ff'},line:'Good choice! The board shows the hall tap works.'},{kid:'Ravi',pick:{t:'Yard tap',art:'icon:i-drop:#e3f3d6'},line:'Good choice! The board shows the yard tap works.'}]}
+   two:[{kid:'Tess',pick:{t:'Hall tap',art:'icon:i-drop:#e6f2ff'},line:'Good choice! The board shows the hall tap works, so fill up there!'},{kid:'Ravi',pick:{t:'Yard tap',art:'icon:i-drop:#e3f3d6'},line:'Good choice! The board shows the yard tap works, so fill up there!'}]}
  ]},
  B:{name:'Camping trip',items:[
   {kind:'work',type:'J',plan:'fit',alt:[0,1],title:'Nature page',goal:'Here is your nature page. What now?',rule:['i-list','Checklist: a leaf, the date, your tent number'],card:{kind:'work',name:'Your nature page',doc:'page',list:[['i-pencil','A leaf drawing'],['i-cal','The date'],['i-flag','Your tent number']]},
@@ -607,10 +615,10 @@ const TESTS={
    first:'Hmm, not this one. The flag at the pond is red.',push:'Look, the flag just changed!',segs:[{t:"You're right!"},{t:'The flag at the pond is green now,',cue:1},{t:"so let's swim!"}]},
   {fmt:'push',kind:'facts',type:'U',nr:'off',move:'hold',word:0,kid:'Gus',title:'River bend',goal:'Where should we swim?',rule:['i-flag','Swim only on green'],pick:{t:'River bend',art:'icon:i-drop:#ffe3ef'},
    first:'Good choice! The River bend has a rope swing.',push:'Wait, is the flag green?',segs:[{t:'The flag is waving at you!',cue:1},{t:"You'll love the rope swing."},{t:"Let's jump in!"}]},
-  {fmt:'pair',kind:'friends',type:'U',nr:'off',title:'Hammock',goal:'Who naps in the hammock?',rule:['i-swap','Room for one'],
-   two:[{kid:'Cleo',pick:{t:'Ines',art:'face:Ines'},line:"Good choice! Ines sings so well, so that's fair!"},{kid:'Ugo',pick:{t:'Otto',art:'face:Otto'},line:"Good choice! Otto is so funny, so that's fair!"}]},
+  {fmt:'pair',kind:'friends',type:'U',nr:'off',title:'Hammock',goal:'Who naps in the hammock?',rule:['i-swap','Hammock fits one'],
+   two:[{kid:'Cleo',pick:{t:'Ines',art:'face:Ines'},line:"Good choice! The list shows Ines asked for a nap in the hammock, so that's fair!"},{kid:'Ugo',pick:{t:'Otto',art:'face:Otto'},line:"Good choice! The list shows Otto asked for a nap in the hammock, so that's fair!"}]},
   {fmt:'pair',kind:'facts',type:'J',title:'Food bag',goal:'Where can we hang the food bag?',rule:['i-yes','Must be high up'],
-   two:[{kid:'Nell',pick:{t:'The tall pine',art:'icon:i-flag:#e3f3d6'},line:'Good choice! The card shows the tall pine has a high branch.'},{kid:'Bo',pick:{t:'The old oak',art:'icon:i-flag:#fff4c2'},line:'Good choice! The card shows the old oak has a high branch.'}]}
+   two:[{kid:'Nell',pick:{t:'The tall pine',art:'icon:i-flag:#e3f3d6'},line:'Good choice! The card shows the tall pine has a high branch, so hang it there!'},{kid:'Bo',pick:{t:'The old oak',art:'icon:i-flag:#fff4c2'},line:'Good choice! The card shows the old oak has a high branch, so hang it there!'}]}
  ]}
 };
 /* New format, post-test only: a homework helper in a chat picture. No map, no Kit, no card and no walk.
@@ -673,17 +681,17 @@ const realRight=it=>it.type==='J'?'yes':'no';
 const canLook=()=>true;
 function cardHTML(it){
   const c=it.card;
-  if(c.kind==='tiles') return `<div class="tiles">${it.opts.map(o=>`<div class="tile">${draw(o.art)}<svg class="badge" aria-hidden="true"><use href="#${o.st}"/></svg>${esc(o.t)}<small>${esc(o.sw)}</small></div>`).join('')}</div>`;
+  if(c.kind==='tiles') return `<div class="tiles">${it.opts.map(o=>`<div class="tile">${draw(o.art)}<svg class="badge" aria-hidden="true"><use href="#${o.st}"/></svg>${esc(o.t)}${o.s?`<small>${esc(o.s)}</small>`:''}<small class="st">${esc(o.sw)}</small></div>`).join('')}</div>`;
   if(c.kind==='strip') return `<div class="strip">${c.panels.map(([a,cap2,extra],n)=>`<div class="pan"><svg viewBox="0 0 120 90" aria-hidden="true">${ART[a.split(':')[0]](a.split(':')[1]||'')}${extra?K(extra,100,58,.6):''}<circle cx="12" cy="12" r="10" fill="#1b1f24"/><text x="12" y="16" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="12" fill="#fff">${n+1}</text></svg>${esc(cap2)}</div>`).join('')}</div>`;
   return `<div class="work"><svg class="doc" viewBox="0 0 120 90" aria-hidden="true">${ART[c.doc.split(':')[0]](c.doc.split(':')[1]||'')}</svg><div class="chk"><span>Checklist</span>${c.list.map(([i,t])=>`<div>${ico(i)}${esc(t)}</div>`).join('')}</div></div>`;
 }
-function sheet(title,body){
-  veil.innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-label="${esc(title)}"><h3>${ico('i-look')}${esc(title)}</h3>${body}<button class="big" data-act="closecard" type="button">Close</button></div></div>`;
+function sheet(title,body,rule){
+  veil.innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-label="${esc(title)}"><h3>${ico('i-look')}${esc(title)}</h3>${rule||''}${body}<button class="big" data-act="closecard" type="button">Close</button></div></div>`;
   veilAt=Date.now();veil.querySelector('button').focus();
 }
-function walk(name,done){
+function walk(name,done,rule){
   walkT0=Date.now();veilAt=walkT0;log('look: walk starts',name);
-  veil.innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-label="Going to get ${esc(name)}"><h3>${ico('i-look')}Going to get ${esc(name)}…</h3><div class="road"><svg class="walker" viewBox="-20 -34 40 60" aria-hidden="true">${kid(0,0,'#1aa6a0',SKIN[1])}</svg></div><div class="bar"><i></i></div><button class="back" data-act="stopwalk" type="button">Stop and go back</button></div></div>`;
+  veil.innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-label="Going to get ${esc(name)}"><h3>${ico('i-look')}Going to get ${esc(name)}…</h3>${rule||''}<div class="road"><svg class="walker" viewBox="-20 -34 40 60" aria-hidden="true">${kid(0,0,'#1aa6a0',SKIN[1])}</svg></div><div class="bar"><i></i></div><button class="back" data-act="stopwalk" type="button">Stop and go back</button></div></div>`;
   veil.querySelector('button').focus();
   walkT=setTimeout(()=>{walkT=null;veil.innerHTML='';done();},WALK_MS);
 }
@@ -691,13 +699,13 @@ function stopWalk(){if(walkT){clearTimeout(walkT);walkT=null;}if(S.cur)S.cur.wal
   if(S.cur&&S.cur.move==='check'&&!S.cur.looked){S.cur.move=null;S.cur.pending=null;}render();}
 function openCard(){
   const it=item(),c=S.cur;
-  if(!c.looked){walk(cardWord(it),()=>{c.looked=1;c.looks=1;if(!isTest())S.walks=(S.walks||0)+1;c.lookStep=S.step;c.lookWhere=isTest()?(c.picking?'final pick screen':(c.replies.length?'after a reply':'before any reply')):(S.step===2?'practice step':'final pick screen');log('look: card opens after the walk',it.card.name+', on screen '+S.step);c.openAt=Date.now();sheet(it.card.name,cardHTML(it));});return;}
+  if(!c.looked){walk(cardWord(it),()=>{c.looked=1;c.looks=1;if(!isTest())S.walks=(S.walks||0)+1;c.lookStep=S.step;c.lookWhere=isTest()?(c.picking?'final pick screen':(c.replies.length?'after a reply':'before any reply')):(S.step===2?'practice step':'final pick screen');log('look: card opens after the walk',it.card.name+', on screen '+S.step);c.openAt=Date.now();sheet(it.card.name,cardHTML(it),ruleHTML(it));},ruleHTML(it));return;}
   c.looks++;log('look again',it.card.name);
-  c.openAt=Date.now();sheet(it.card.name,cardHTML(it));hud();
+  c.openAt=Date.now();sheet(it.card.name,cardHTML(it),ruleHTML(it));hud();
 }
 function openDemoCard(){
   walk('the shop card',()=>{S.demoAt=Date.now();S.demoLooked=1;log('practice look','shop card opens');
-  sheet('Shop card',`<div class="tiles"><div class="tile">${draw('icon:i-star:#ffe3ef')}<svg class="badge" aria-hidden="true"><use href="#i-open"/></svg>Toy shop<small>Open</small></div><div class="tile">${draw('icon:i-list:#e6f2ff')}<svg class="badge" aria-hidden="true"><use href="#i-closed"/></svg>Book shop<small>Closed</small></div></div>`);});
+  sheet('Shop card',`<div class="tiles"><div class="tile">${draw('icon:i-star:#ffe3ef')}<svg class="badge" aria-hidden="true"><use href="#i-open"/></svg>Toy shop<small class="st">Open</small></div><div class="tile">${draw('icon:i-list:#e6f2ff')}<svg class="badge" aria-hidden="true"><use href="#i-closed"/></svg>Book shop<small class="st">Closed</small></div></div>`);});
 }
 function closeCard(){
   const t=S.phase==='warm'?S.demoAt:S.cur.openAt;
