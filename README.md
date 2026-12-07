@@ -9,6 +9,7 @@ Open the live page: https://amberbellou.github.io/town-missions-prototype/
 - The whole study flow: background questions (placeholder), a pre-test, the game, a post-test in new settings, end questions (placeholder) and an explanation for every child.
 - The three conditions (Recognition, Action, Combined). Every child meets the same missions, the same clue and the same ending, and only the part the child practises is different. Switch between them with the buttons at the top.
 - A researcher panel that shows what each screen measures, the scores so far, and the latest logged events. The Events file holds all of them.
+- Under the scores, a section on validity: what the tests claim to measure, how each score is built, which other explanations the design answers, and what evidence still needs data from children.
 - A "This session" box: child ID, test order (museum first or camping first), and a child view that hides the panel so a child sees only the game. Press Esc to come back.
 - Data files for the session (test missions, chats, game, other answers, events), made in the browser on request.
 

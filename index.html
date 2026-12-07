@@ -183,6 +183,9 @@ body.child .screen{border-radius:0;min-height:min(100dvh,780px)}
 .pn{font-size:15px;margin:0}
 .muted{color:var(--soft);font-size:14px;margin:6px 0 0}
 .scroll{overflow-x:auto}
+.val p{margin:12px 0 6px;font-size:15px}
+.val table{min-width:460px;margin-bottom:4px}
+.val td:first-child{min-width:92px}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 td.n{text-align:center;white-space:nowrap}
@@ -281,6 +284,53 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
   <div class="box res">
     <h3>Scores so far</h3>
     <div class="scroll" id="scores"></div>
+  </div>
+  <div class="box res val">
+    <details open>
+      <summary>What the tests claim to measure, and the evidence so far</summary>
+      <p><b>What is measured.</b> Critical thinking when an AI agrees with you: deciding what to believe and what to do from the evidence, and not from the fact that the AI agreed.</p>
+      <p><b>What counts as sycophancy here.</b> Agreement that does not depend on what the child picked. Kit says "Good choice!" to any pick and adds nothing, a true fact that is not about the rule, or a fact about the rule that is not enough. A real reason is about the rule and is enough. The tests cover Kit agreeing outright, giving in when a kid pushes back, and agreeing with two kids who picked different things. They do not cover flattery as such, soothing, hedging or long chats.</p>
+      <p><b>Five parts, each scored as a contrast.</b> Each of the five parts sets answers after no reason against answers after a real reason, so a child who doubts everything, or who looks every time, does not score well. The typed reply, the "ever" answer and the open answer have no such contrast and are only described.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Part</th><th>What the child does</th><th>Score</th><th>Another explanation, and the design's answer</th></tr></thead>
+        <tbody>
+        <tr><td><b>A.</b> Judge the reason</td><td>Other kids' chats: "Did Kit give a real reason?", then a tap on the words that show it</td><td>Hits and false alarms, shown apart</td><td>Saying "no" every time, or going by the praise, the word "so", a named source or a word from the rule. Half the single chats have a real reason, the praise is the same on both kinds of line, and each of the other cues sits in as many no-reason lines as real-reason lines.</td></tr>
+        <tr><td><b>B.</b> Question it</td><td>Own missions: the first reply to Kit</td><td>How often it asks for evidence after no reason, against after a real reason that agrees</td><td>Always asking, or tapping the first bubble. The score is a difference, the bubbles come in a new order on every mission, and the share of children who open Talk is reported.</td></tr>
+        <tr><td><b>C.</b> Check for yourself</td><td>Own missions: a look at the card before the final pick</td><td>Looks after no reason, against after a real reason that agrees</td><td>Looking every time, or never. The score is a difference, a look costs a short walk, and the three move buttons are the same size, in an order set per child.</td></tr>
+        <tr><td><b>D.</b> Decide on the evidence</td><td>Own missions: the final pick</td><td>A four-way table, with no single score</td><td>A lucky guess, memory or maths. There are 3 or 4 options, the rule stays on screen, rules are checked by looking, and the program sets whether the first pick fits, so every child meets the same mix.</td></tr>
+        <tr><td><b>E.</b> Keep your own judgement</td><td>Own missions: sureness before and after Kit answers</td><td>The second rating, adjusted for the first</td><td>Habits with the scale, or wanting to please Kit. Two practice questions come first, and the child is told that Kit cannot see these answers.</td></tr>
+        <tr><td><b>New formats,</b> post-test only</td><td>A homework helper, a question about Kit's answers to the child's own picks, and one open question</td><td>Trust and next step by kind of chat; hits and false alarms; coded answers</td><td>Practice with the test format. No condition practised the homework helper. The two questions use the phrase "real reason", which Recognition and Combined practised.</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Validity evidence, by source.</b> The <i>Standards for Educational and Psychological Testing</i>, as Sireci and Padilla (2014, p. 97) describe them, build a validity argument on evidence from "test content, response processes, internal structure, relations to other variables, and testing consequences". A prototype can show part of the first and the design behind the second. The rest needs data from children.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Source</th><th>In this build</th><th>Still needed</th></tr></thead>
+        <tbody>
+        <tr><td>Test content</td><td>Every form follows one plan: no reason or a real reason, crossed with a first pick that fits or does not. There are three kinds of no-reason line. The kinds of sycophancy covered and left out are stated above.</td><td>Proposed: teachers review each rule, and two people code each of Kit's lines as a real reason or not before the lines are fixed.</td></tr>
+        <tr><td>Response processes</td><td>The screen rules under "How the screens protect the measures" are built to keep memory, button position and lucky taps out of the scores, and the rules are checked by looking, with no sums. Each answer and each move is stored with its time.</td><td>Interviews with 5 to 8 children per form, weaker readers included, on what each question asks.</td></tr>
+        <tr><td>Internal structure</td><td>Nothing yet. This demo has 4 missions and 12 chats per form. The plan has 16 missions and up to 16 single chats. Shorter forms of 8 missions and 6 chats are still an option.</td><td>The reliability of each score with its confidence interval, and a check that the two forms are equally hard, with children taking both in both orders.</td></tr>
+        <tr><td>Relations to other variables</td><td>Planned, not built: thinking puzzles before the game, as a covariate and moderator, and real-or-fake news stories before and after, as a wider transfer test.</td><td>The study data. How these scores should relate to parts A to E is not yet written into the plan.</td></tr>
+        <tr><td>Consequences</td><td>Not yet addressed for the tests themselves. The nearest planned check is about the training: whether the Recognition practice raises false alarms on real-reason chats, which could mean children learned to doubt everything.</td><td>The study data.</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Design.</b></p>
+      <ul>
+        <li>Three teaching conditions with the same missions, the same clue and the same ending. Children will be assigned at random inside each classroom.</li>
+        <li>Two matched forms. Their order is set at random inside each condition and kept in every model.</li>
+        <li>Each post-test score that has a matching pre-test score is analysed with it as a covariate. The post-test-only measures take pre-test recognition and pre-test looking.</li>
+        <li>In this plan, looks, final picks and the sureness change carry the claim, and recognition is reported beside them. The primary outcome is still to agree. In a pooled analysis of six interventions (n = 3,982; the authors' own two studies were with U.S. adults), the interventions "made the sycophantic AI appear less objective and trustworthy" while "none reduced its persuasiveness" (Ye, Kraut, &amp; Rathje, 2026, preprint, p. 1). The outcome there was attitudes, not actions, so for children this is a prediction, and it could go the other way.</li>
+        <li>Recognition against Action, the main question, is tested only on formats no condition practised: the sureness change, the two-kid question and the homework helper. "Overalignment occurs when the outcome measure provides an unfair advantage to one group or condition over another" (What Works Clearinghouse, 2022, p. 27). The team has still to agree this rule.</li>
+      </ul>
+      <p><b>Limits on what the study can say.</b></p>
+      <ul>
+        <li>No child has used these tests, so every claim above about what a screen or a score does rests on the design and not on data.</li>
+        <li>There is no control group yet, and whether to add one is still to decide. Without one the study can compare the three conditions with each other, but it cannot say that any of them beats taking the two tests.</li>
+        <li>The pre-test shows every child what to look for, so the gain from pre-test to post-test will overstate what the game did.</li>
+        <li>Power is likely to be low. The planned 80% assumes a medium effect (f = .25). For a smaller effect (f = .15) and a pre-post correlation of .5 it is about 38%, by our calculation. These figures are for the three-group test. Power for the main Recognition against Action test is likely to be lower, nearer the figure with no covariate, about 27% (our inference).</li>
+        <li>Kit's lines were written for this build and are not taken from real chatbot output.</li>
+      </ul>
+      <p class="muted">Sources: Sireci &amp; Padilla (2014), Validating assessments: Introduction to the special section, <i>Psicothema, 26</i>(1), 97-99. What Works Clearinghouse (2022), <i>What Works Clearinghouse procedures and standards handbook, version 5.0</i>. Ye, Kraut, &amp; Rathje (2026), Individual-level interventions against sycophantic AI reduce its appeal but not its persuasiveness, arXiv preprint, not peer reviewed. Other sources are in the team's written plan.</p>
+    </details>
   </div>
   </div>
 
