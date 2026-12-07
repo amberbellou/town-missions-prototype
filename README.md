@@ -7,10 +7,23 @@ Open the live page: https://amberbellou.github.io/town-missions-prototype/
 ## What the page shows
 
 - The whole study flow: background questions (placeholder), a pre-test, the game, a post-test in new settings, end questions (placeholder) and an explanation for every child.
-- The three conditions (Recognition, Action, Combined). Switch between them with the buttons at the top.
-- A researcher panel that shows what each screen measures, the scores so far, and every logged event.
+- The three conditions (Recognition, Action, Combined). Every child meets the same missions, the same clue and the same ending, and only the part the child practises is different. Switch between them with the buttons at the top.
+- A researcher panel that shows what each screen measures, the scores so far, and the latest logged events. The Events file holds all of them.
 - A "This session" box: child ID, test order (museum first or camping first), and a child view that hides the panel so a child sees only the game. Press Esc to come back.
-- Data files for the session (test missions, chats, game, events), made in the browser on request.
+- Data files for the session (test missions, chats, game, other answers, events), made in the browser on request.
+
+## What the tests measure
+
+- Part 1, missions with a second scripted AI (Kit): the reply the child picks or types, whether the child looks at the card, the final pick, and how sure the child is before and after Kit answers.
+- Part 2, other kids' chats with Kit: did Kit give a real reason (single chats and answer-back chats), and can Kit be right both times (two-kid chats).
+- Post-test only: a question about Kit's answers to the child's own picks, four homework-helper chats in a new format (a trust rating and a next step), and one open question.
+- Every contrast compares answers after no reason with answers after a real reason, so doubting everything does not score well.
+
+## Limits stated on the page
+
+- No control group yet, and only four practice missions in this demo.
+- Kit agrees outright, gives in when pushed, or agrees with both sides. Quieter kinds of agreement are not tested.
+- Which measures can fairly compare Recognition with Action is written under the scores table and is still to agree.
 
 ## How the screens protect the measures
 
@@ -22,5 +35,5 @@ Open the live page: https://amberbellou.github.io/town-missions-prototype/
 ## Notes
 
 - All missions are samples and will be replaced.
-- The AI is scripted. Nothing is saved or sent anywhere, and no names are asked.
+- The AI is scripted. No names are asked. Answers stay in the open browser tab and are gone when it closes, unless a data file is downloaded. The only outside request the page makes is for two fonts from Google Fonts.
 - It is one HTML file with no build step.
