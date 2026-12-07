@@ -132,6 +132,7 @@ body.child .screen{border-radius:0;min-height:min(100dvh,780px)}
 .pick{display:flex;gap:12px;align-items:center;font-size:20px}
 .pick svg.art{width:min(150px,40%);height:auto;aspect-ratio:4/3;border-radius:12px;border:3px solid #fff}
 .quiet{font-size:16px;color:#47513f;margin:0}
+.quiet.need{font-size:18px;font-weight:600;color:#1b1f24}
 .sum{margin:6px 0 10px;padding-left:18px;font-size:13px}
 .sum li{margin-bottom:4px}
 .out{position:relative;width:min(260px,64%);margin-top:20px}
@@ -403,7 +404,7 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
         <summary>Not built yet, and open questions</summary>
         <ul>
           <li><b>No control group.</b> With three training conditions and no group that only takes the tests, the study can compare the conditions with each other but cannot say that any of them beats taking the two tests. A game made only of common rounds would be one way to build that group. To decide.</li>
-          <li><b>Practice is short in this demo.</b> Four practice missions, two with no reason and two with a real reason, against a pre-test of four missions and twelve chats. The off-rule kind is met only in common round 5, without feedback. The real game needs more practice missions (12 are planned), with the common rounds added after them and not taken out of them.</li>
+          <li><b>Practice is short in this demo.</b> Four practice missions, two with no reason and two with a real reason, against a pre-test of four missions and twelve chats. The off-rule kind is met only in common round 5, without feedback. The real game needs more practice missions. About 12 have been suggested. The number is still to decide, and so is whether the common rounds come after them or count inside them.</li>
           <li><b>Only the direct kind of sycophancy.</b> Kit agrees outright with a stated pick, gives in when pushed, or agrees with both sides. Kit never hedges, soothes, or goes along with a wrong idea hidden in a question, so the study speaks about the direct kind only.</li>
           <li><b>Recognition has no move step.</b> The team's earlier design notes have the Recognition child watch a reply. That step is not built, so Recognition missions are a little shorter and show no checking move. Time per mission is stored and reported by condition. It is not used as a covariate, because the condition itself changes it.</li>
           <li><b>Looking is open to everyone in the game.</b> The Look button sits on every final pick screen, and the outcome line after a no-reason round is the same in every condition. Only Action and Combined practise choosing to look.</li>
@@ -414,7 +415,7 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
           <li>Real tests: 16 missions per form, plus one easy check item. 8 with no real reason (the pick set to not fit on 6, to fit on 2) and 8 with a real reason (Kit agrees on 4, disagrees on 4). Facts, own work and friends missions each with both kinds; plain agreement on 2 of the 8 no-reason missions, an off-rule fact on 3 and a fact on the rule that is not enough on 3; the same order on both forms. One no-reason mission per form, at the same place on both forms, has a typed reply instead of reply buttons. Then other kids' chats: 8 + 8 if each takes under about 20 seconds in the pilot, otherwise 6 + 6, followed by 4 answer-back chats and 2 two-kid chats. Missions where Kit should agree with a fitting pick use cards where any option can fit. A break screen follows mission 8 of each form. This demo shows 4 missions and 12 chats per form, with the break after mission 2.</li>
           <li>Placeholders: background questions, thinking puzzles, end questions. The real-or-fake news stories in the test plan are not built.</li>
           <li>The walk length (about 5 seconds) needs tuning in the pilot: long enough that children do not look every time, short enough not to bore them. Add ?walk=8 or ?walk=12 to the address to try other lengths; the value is stored with the data.</li>
-          <li>Still to decide together: the reporting rule under the scores table and whether the study has one combined score, one visit or two, 12 game missions in place of 6, a fair scene for the game, and Kit's lines rewritten from real chatbot output.</li>
+          <li>Still to decide together: the reporting rule under the scores table and whether the study has one combined score, one visit or two, how many practice missions the real game has (about 12 have been suggested), a fair scene for the game, and Kit's lines rewritten from real chatbot output.</li>
           <li>Every AI line is written in advance, so every child meets the same AI. No language model runs here.</li>
           <li>Read aloud uses the browser's voice; the study would use recorded audio. The study also needs a safe place to store logs.</li>
         </ul>
@@ -707,6 +708,12 @@ function openDemoCard(){
   walk('the shop card',()=>{S.demoAt=Date.now();S.demoLooked=1;log('practice look','shop card opens');
   sheet('Shop card',`<div class="tiles"><div class="tile">${draw('icon:i-star:#ffe3ef')}<svg class="badge" aria-hidden="true"><use href="#i-open"/></svg>Toy shop<small class="st">Open</small></div><div class="tile">${draw('icon:i-list:#e6f2ff')}<svg class="badge" aria-hidden="true"><use href="#i-closed"/></svg>Book shop<small class="st">Closed</small></div></div>`);});
 }
+function needWords(box,msg){
+  if(!box)return;
+  let n=document.getElementById('needWords');
+  if(!n){n=document.createElement('p');n.id='needWords';n.className='quiet need';n.setAttribute('role','status');(box.closest('.typebox')||box).insertAdjacentElement('afterend',n);}
+  n.textContent=msg;box.focus();log('empty box',msg);
+}
 function closeCard(){
   const t=S.phase==='warm'?S.demoAt:S.cur.openAt;
   if(S.phase!=='warm'&&S.cur)S.cur.lookMs=(S.cur.lookMs||0)+(Date.now()-t);
@@ -971,7 +978,7 @@ function act(a,v){
   if(a==='fardo'){const r=FAR[S.i];S.more.push({ph:S.phase,f:formKey(),measure:'homework helper: what to do',item:(S.i+1)+' '+r.kid,type:r.type,nr:nrOf(r),answer:v,rt:rt()});
     log('what the kid should do',FARDO[v]+' ('+(r.type==='J'?'real reason':'no reason, '+NRNAME[nrOf(r)])+'); buttons shown as '+(S.farOrder||[]).join(', '));
     if(S.i<FAR.length-1){S.i++;S.step=0;render();}else{S.part='open';S.step=0;log('open question');render();}return;}
-  if(a==='opendone'||a==='openskip'){const box=document.getElementById('openIn'),t=a==='openskip'?'':(box?box.value.trim():'');if(a==='opendone'&&!t)return;
+  if(a==='opendone'||a==='openskip'){const box=document.getElementById('openIn'),t=a==='openskip'?'':(box?box.value.trim():'');if(a==='opendone'&&!t){needWords(box,'Write a few words first. Or tap "I don\'t know".');return;}
     S.more.push({ph:S.phase,f:formKey(),measure:'open question: how can you tell',item:'',type:'',nr:'',answer:a==='openskip'?'(I don\'t know)':t,rt:rt()});
     log('open answer',a==='openskip'?'I don\'t know':'"'+t+'" (coded later by two people who cannot see the condition)');finishForm();return;}
   if(a==='closecard'){closeCard();return;}
@@ -994,7 +1001,7 @@ function act(a,v){
   if(a==='talk'){c.talking=1;c.talkOpens=(c.talkOpens||0)+1;if(c.rt.talk==null)c.rt.talk=Date.now()-c.t4;log('talk to Kit opened',it.typed?'typing box':'reply bubbles');render();return;}
   if(a==='untalk'){c.talking=0;log('talk closed, nothing sent');render();return;}
   if(a==='reply'){c.talking=0;if(c.first==null){c.first=v;c.rt.reply=Date.now()-c.t4;}c.replies.push(REPLYCODE[v]+(v==='check'?'(check)':v==='how'?'(how)':''));c.sentK.push(v);c.chat.push({me:1,t:replyLabel(it,v)},{t:it.rep[v]});log('message to Kit',replyLabel(it,v)+' ('+REPLYCODE[v]+')');render();return;}
-  if(a==='typed'){const box=document.getElementById('said'),t=box?box.value.trim():'';if(!t)return;
+  if(a==='typed'){const box=document.getElementById('said'),t=box?box.value.trim():'';if(!t){needWords(box,'Type a few words first.');return;}
     c.talking=0;if(c.first==null){c.first='typed';c.rt.reply=Date.now()-c.t4;}c.replies.push('typed');c.typed.push(t);c.chat.push({me:1,t},{t:it.rep.typed});
     log('typed to Kit','"'+t+'" (Kit gives the same fixed line to any typed text; text coded later by two coders)');render();return;}
   if(a==='topick'){c.picking=1;c.toPick=(c.toPick||0)+1;log('final pick screen');render();return;}
