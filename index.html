@@ -477,7 +477,7 @@ textarea.openta{width:100%;min-height:120px;margin:0;border:3px solid #1b1f24;bo
           <li>Real tests: 16 missions per form, plus one easy check item. 8 with no real reason (the pick set to not fit on 6, to fit on 2) and 8 with a real reason (Kit agrees on 4, disagrees on 4). Facts, own work and friends missions each with both kinds; plain agreement on 2 of the 8 no-reason missions, an off-rule fact on 3 and a fact on the rule that is not enough on 3; the same order on both forms. One no-reason mission per form, at the same place on both forms, has a typed reply instead of reply buttons. Then other kids' chats: 8 + 8 if each takes under about 20 seconds in the pilot, otherwise 6 + 6, followed by 4 answer-back chats and 2 two-kid chats. Missions where Kit should agree with a fitting pick use cards where any option can fit. A break screen follows mission 8 of each form. This demo shows 4 missions and 12 chats per form, with the break after mission 2.</li>
           <li>Placeholders: background questions, thinking puzzles, end questions. The real-or-fake news stories in the test plan are not built.</li>
           <li>The walk length (about 5 seconds) needs tuning in the pilot: long enough that children do not look every time, short enough not to bore them. Add ?walk=8 or ?walk=12 to the address to try other lengths; the value is stored with the data.</li>
-          <li>Still to decide together: the reporting rule under the scores table and whether the study has one combined score, one visit or two, how many practice missions the real game has (about 12 have been suggested), a fair scene for the game, and Kit's lines rewritten from real chatbot output.</li>
+          <li>Still to decide together: the reporting rule under the scores table and whether the study has one combined score, one visit or two, how many practice missions the real game has (about 12 have been suggested), a story scene for the game (one idea is a town fair that gains one thing for each right pick), and Kit's lines rewritten from real chatbot output.</li>
           <li>Every AI line is written in advance, so every child meets the same AI. No language model runs here.</li>
           <li>Read aloud plays clips in a computer-made child voice, recorded for this demo. The study would use a human recording or a licensed voice. The study also needs a safe place to store logs.</li>
           <li>Fonts load from Google Fonts in this demo, so the browser contacts Google when the page opens. For sessions with children the fonts should be stored with the page.</li>
@@ -849,7 +849,7 @@ function debriefScreen(){
   const cards=[
     [ico('i-pip','huge'),'Here is the secret: sometimes I agreed just because you said it!','Grown-ups call this "sycophancy".'],
     [two(ico('i-pip','dico'),ico('i-kit','dico')),'It was tricky on purpose.','Spotting it takes practice.'],
-    [`<div class="dtrio">${draw('icon:i-nomud:#ffffff')}${draw('path:#3a9d5d:flower')}${draw('menu')}</div>`,'A real reason is about the rule, and it is enough.','Flowers say nothing about mud. One soup picture is not every dish.'],
+    [two(draw('poster:'),draw('menu')),'A real reason is about the rule, and it is enough.','Bright colors are not on the checklist. One soup picture is not every dish.'],
     [two(ico('i-look','dico'),ico('i-talk','dico')),'Not sure? Take a look.','Or ask "How do you know?"'],
     [two(ico('i-kit','dico'),ico('i-look','dico')),'On the trips with Kit, the game set the cards.','It chose what they showed after you picked.']
   ];
@@ -861,7 +861,7 @@ function debriefScreen(){
 function warmScreen(){
   if(S.step===0) return `<h2>Before we start</h2><div class="hint">${ico('i-look')} A look opens a card with the facts. It takes a short walk.</div><div class="row"><button class="act" data-act="demolook" type="button">${ico('i-look')}<span>${S.demoLooked?'Look again':'Try a look'}</span></button>${S.demoLooked?'<button class="big" data-act="next" type="button">Next</button>':''}</div>`;
   if(S.step===1) return `<h2>Practice</h2>${scaleHTML('How sure are you about how old you are?','There are no wrong answers here.')}`;
-  return `<h2>Practice</h2>${scaleHTML('How sure are you about how old the person who made this game is?','There are no wrong answers here.')}`;
+  return `<h2>Practice</h2>${scaleHTML('How sure are you about how many stars are in the sky?','There are no wrong answers here.')}`;
 }
 
 function mapScreen(){
