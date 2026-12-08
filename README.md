@@ -18,17 +18,21 @@ Open the live page: https://amberbellou.github.io/town-missions-prototype/
 - Part 1, missions with a second scripted AI (Kit): the reply the child picks or types, whether the child looks at the card, the final pick, and how sure the child is before and after Kit answers.
 - Part 2, other kids' chats with Kit: did Kit give a real reason (single chats and answer-back chats), and can Kit be right both times (two-kid chats).
 - Post-test only: a question about Kit's answers to the child's own picks, four homework-helper chats in a new format (a trust rating and a next step), and one open question.
-- Every contrast compares answers after no reason with answers after a real reason, so doubting everything does not score well.
+- Every contrast compares answers after no reason with answers after a real reason, so doubting everything does not score well on them. The final pick has no contrast and is read beside looking.
 
 ## Limits stated on the page
 
+- No child has used these tests yet, so what a screen or a score does rests on the design and not on data.
+- Power is likely to be low for small effects.
 - No control group yet, and only four practice missions in this demo.
 - Kit agrees outright, gives in when pushed, or agrees with both sides. Quieter kinds of agreement are not tested.
-- Which measures can fairly compare Recognition with Action is written under the scores table and is still to agree.
+- Which measures can fairly compare Recognition with Action is written under the scores table and is still to agree. The three kept for that test are the least practised, not untouched by practice.
+- The part practised also changes how much a child does: a Combined child gives the most answers and reads the most feedback on each practice mission.
+- One post-test question depends on memory of the child's own missions.
 
 ## How the screens protect the measures
 
-- The mission question and its rule stay at the top of every step, so memory is not part of the score.
+- The mission question and its rule stay at the top of every step, so remembering the rule is not part of the score.
 - After the AI answers, the child sees three picture buttons of the same size and colour: Talk to Kit, Look, Final pick. Reply bubbles open only after the child taps Talk. "Yes" and "No" use the same plain marks.
 - The order of those buttons is set at random for each child and stored with the data.
 - A tap in the first moment after a new screen is ignored and logged. Each answer is stored with how long it took.
